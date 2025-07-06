@@ -5,7 +5,7 @@ export default function Navigation() {
   const [location] = useLocation();
 
   const navItems = [
-    { id: "planning", label: "Planning", icon: Edit, path: "/" },
+    { id: "planning", label: "Inputs", icon: Edit, path: "/" },
     { id: "analysis", label: "Analysis", icon: ServerCog, path: "/analysis" },
     { id: "insights", label: "Insights", icon: ChartLine, path: "/insights" },
   ];
