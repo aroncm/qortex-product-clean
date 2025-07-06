@@ -140,15 +140,15 @@ export default function Planning() {
     setCurrentStep(Math.max(1, currentStep - 1));
   };
 
-  const canProceed = () => {
+  const canProceed = (): boolean => {
     switch (currentStep) {
       case 1:
         const { name, advertiser, objective, flightStart, flightEnd } = form.getValues();
-        return name && advertiser && objective && flightStart && flightEnd;
+        return Boolean(name && advertiser && objective && flightStart && flightEnd);
       case 2:
-        return form.getValues().brandBrief.length > 0;
+        return Boolean(form.getValues().brandBrief && form.getValues().brandBrief.length > 0);
       case 3:
-        return uploadedFiles.length > 0;
+        return Boolean(uploadedFiles && uploadedFiles.length > 0);
       default:
         return false;
     }

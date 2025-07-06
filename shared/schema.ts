@@ -62,6 +62,10 @@ export const insertCampaignSchema = createInsertSchema(campaigns).omit({
   createdAt: true,
   updatedAt: true,
   userId: true,
+}).extend({
+  flightStart: z.string().or(z.date()).transform((val) => new Date(val)),
+  flightEnd: z.string().or(z.date()).transform((val) => new Date(val)),
+  budget: z.string().or(z.number()).nullable().transform((val) => val ? val.toString() : null),
 });
 
 export const insertCreativeAssetSchema = createInsertSchema(creativeAssets).omit({
