@@ -117,14 +117,14 @@ export default function Planning() {
     return () => subscription.unsubscribe();
   }, [form.watch, campaignId]);
 
-  const onNext = () => {
+  const onNext = async () => {
     if (currentStep === 1) {
-      const step1Valid = form.trigger(['name', 'advertiser', 'objective', 'flightStart', 'flightEnd']);
+      const step1Valid = await form.trigger(['name', 'advertiser', 'objective', 'flightStart', 'flightEnd']);
       if (step1Valid) {
         setCurrentStep(2);
       }
     } else if (currentStep === 2) {
-      const step2Valid = form.trigger(['brandBrief']);
+      const step2Valid = await form.trigger(['brandBrief']);
       if (step2Valid) {
         setCurrentStep(3);
       }
@@ -169,6 +169,53 @@ export default function Planning() {
         <p className="text-gray-600">
           Create a new campaign and upload your video creatives for AI-powered insights.
         </p>
+        
+        {/* Demo Data Link */}
+        <div className="mt-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+          <h3 className="text-sm font-medium text-blue-900 mb-2">Try the Demo</h3>
+          <p className="text-sm text-blue-700 mb-3">
+            See a complete example with sample video analysis and AI-generated insights.
+          </p>
+          <div className="flex space-x-3">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setLocation('/insights/demo_campaign_2025')}
+              className="text-blue-700 border-blue-300 hover:bg-blue-100"
+            >
+              View Demo Insights
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                // Load demo campaign data into form
+                form.setValue('name', 'TechFlow Pro Q1 Launch Campaign');
+                form.setValue('advertiser', 'TechFlow Inc.');
+                form.setValue('objective', 'Brand Awareness');
+                form.setValue('flightStart', '2025-02-01');
+                form.setValue('flightEnd', '2025-03-31');
+                form.setValue('budget', '250000');
+                form.setValue('brandBrief', 'TechFlow Pro is a revolutionary productivity platform designed for modern remote teams. Our target audience includes project managers, team leads, and productivity-focused professionals aged 25-45 who work in fast-paced environments.\n\nKey messaging focuses on efficiency, collaboration, and work-life balance. We want to position TechFlow Pro as the essential tool that transforms chaotic workflows into streamlined processes.');
+                setCampaignId('demo_campaign_2025');
+                setUploadedFiles([{
+                  id: 'demo_video_001',
+                  fileName: 'TechFlow_User_Testimonials_30s.mp4',
+                  fileSize: '24.4 MB',
+                  duration: '30s',
+                  resolution: '1920x1080'
+                }]);
+                toast({
+                  title: "Demo data loaded",
+                  description: "Sample campaign data has been loaded into the form.",
+                });
+              }}
+              className="text-green-700 border-green-300 hover:bg-green-100"
+            >
+              Load Demo Data
+            </Button>
+          </div>
+        </div>
       </div>
 
       <CampaignStepper
