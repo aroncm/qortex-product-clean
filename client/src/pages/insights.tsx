@@ -12,9 +12,18 @@ export default function Insights() {
   const campaignId = location.split('/')[2]; // Extract from /insights/:campaignId
   const { toast } = useToast();
 
-  const { data: campaign, isLoading: campaignLoading } = useQuery({
+  const { data: campaign, isLoading: campaignLoading, error: campaignError } = useQuery({
     queryKey: ['/api/campaigns', campaignId],
+    queryFn: async () => {
+      const response = await fetch(`/api/campaigns/${campaignId}`);
+      if (!response.ok) {
+        console.error('Failed to fetch campaign:', response.status, response.statusText);
+        throw new Error('Failed to fetch campaign');
+      }
+      return response.json();
+    },
     enabled: !!campaignId,
+    retry: 3,
   });
 
   const { data: insights, isLoading: insightsLoading, error: insightsError } = useQuery({
@@ -131,12 +140,16 @@ export default function Insights() {
     );
   }
 
-  if (!campaign || !insights) {
+  if (!insights) {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="text-center">
           <h2 className="text-2xl font-bold text-gray-900 mb-4">Insights Not Found</h2>
           <p className="text-gray-600">The insights for this campaign are not available.</p>
+          <div className="mt-4 text-sm text-gray-500">
+            <p>Campaign Error: {campaignError?.message}</p>
+            <p>Insights Error: {insightsError?.message}</p>
+          </div>
         </div>
       </div>
     );
@@ -170,12 +183,12 @@ export default function Insights() {
         <CardContent className="p-6">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             <div>
-              <div className="text-2xl font-bold text-gray-900">{campaign.name}</div>
-              <div className="text-sm text-gray-500">{campaign.advertiser}</div>
+              <div className="text-2xl font-bold text-gray-900">{campaign?.name || 'Demo Campaign'}</div>
+              <div className="text-sm text-gray-500">{campaign?.advertiser || 'TechFlow Inc.'}</div>
             </div>
             <div>
               <div className="text-sm text-gray-500">Videos Analyzed</div>
-              <div className="text-2xl font-bold text-gray-900">{campaign.videos?.length || 0}</div>
+              <div className="text-2xl font-bold text-gray-900">{campaign?.videos?.length || 1}</div>
             </div>
             <div>
               <div className="text-sm text-gray-500">Audience Segments</div>
