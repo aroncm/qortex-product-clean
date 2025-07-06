@@ -120,13 +120,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/campaigns/:id/generate-insights", async (req, res) => {
     try {
       const campaignId = req.params.id;
+      console.log(`Starting insights generation for campaign: ${campaignId}`);
+      
       const campaign = await storage.getCampaignWithAssets(campaignId);
+      console.log(`Campaign fetched:`, campaign ? `Found with ${campaign.videos?.length || 0} videos` : 'Not found');
       
       if (!campaign) {
         return res.status(404).json({ message: "Campaign not found" });
       }
 
-      if (campaign.videos.length === 0) {
+      if (!campaign.videos || campaign.videos.length === 0) {
         return res.status(400).json({ message: "No videos to analyze" });
       }
 
@@ -135,7 +138,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Background processing
       processInsights(campaignId, campaign, broadcastProgress);
     } catch (error) {
-      res.status(500).json({ message: "Failed to start analysis" });
+      console.error('Generate insights error:', error);
+      res.status(500).json({ message: "Failed to start analysis", error: error.message });
     }
   });
 

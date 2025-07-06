@@ -171,6 +171,12 @@ export default function Planning() {
       return;
     }
 
+    // For demo campaign, redirect directly to existing insights
+    if (campaignId === 'demo_campaign_2025') {
+      setLocation(`/insights/demo_campaign_2025`);
+      return;
+    }
+
     generateInsightsMutation.mutate();
   };
 
