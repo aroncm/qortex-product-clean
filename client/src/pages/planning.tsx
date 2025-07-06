@@ -380,12 +380,28 @@ export default function Planning() {
               )}
 
               {/* Step 3: Video Upload */}
-              {currentStep === 3 && campaignId && (
-                <FileUpload
-                  campaignId={campaignId}
-                  uploadedFiles={uploadedFiles}
-                  onFilesChange={setUploadedFiles}
-                />
+              {currentStep === 3 && (
+                <div>
+                  {/* Debug info */}
+                  <div className="mb-4 p-3 bg-gray-100 rounded text-sm">
+                    <p>Debug: Campaign ID: {campaignId || 'Not set'}</p>
+                    <p>Debug: Files uploaded: {uploadedFiles.length}</p>
+                    <p>Debug: Can proceed: {canProceed().toString()}</p>
+                    <p>Debug: Is last step: {(currentStep === 3).toString()}</p>
+                  </div>
+                  
+                  {campaignId ? (
+                    <FileUpload
+                      campaignId={campaignId}
+                      uploadedFiles={uploadedFiles}
+                      onFilesChange={setUploadedFiles}
+                    />
+                  ) : (
+                    <div className="text-center py-8">
+                      <p className="text-gray-500">Creating campaign...</p>
+                    </div>
+                  )}
+                </div>
               )}
             </form>
           </Form>
