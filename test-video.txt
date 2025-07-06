@@ -1,0 +1,5 @@
+This is a placeholder for a test video file.
+In a real scenario, you would upload an actual video file (MP4, MOV, AVI).
+The AI would then transcribe the audio and analyze the creative content.
+
+For demonstration purposes, let's imagine this represents a 30-second promotional video for a tech startup that showcases their new productivity app with upbeat music and testimonials from satisfied users.
