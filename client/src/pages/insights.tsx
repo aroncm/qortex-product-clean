@@ -1,0 +1,233 @@
+import { useQuery } from "@tanstack/react-query";
+import { useLocation } from "wouter";
+import { Download, Share, Users, FileText } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { useToast } from "@/hooks/use-toast";
+import AudienceCard from "@/components/audience-card";
+import ContentProfileTable from "@/components/content-profile-table";
+
+export default function Insights() {
+  const [location] = useLocation();
+  const campaignId = location.split('/')[2]; // Extract from /insights/:campaignId
+  const { toast } = useToast();
+
+  const { data: campaign, isLoading: campaignLoading } = useQuery({
+    queryKey: ['/api/campaigns', campaignId],
+    enabled: !!campaignId,
+  });
+
+  const { data: insights, isLoading: insightsLoading } = useQuery({
+    queryKey: ['/api/campaigns', campaignId, 'insights'],
+    queryFn: async () => {
+      const response = await fetch(`/api/campaigns/${campaignId}/insights`);
+      if (!response.ok) throw new Error('Failed to fetch insights');
+      return response.json();
+    },
+    enabled: !!campaignId,
+  });
+
+  const handleExportAudiences = async () => {
+    try {
+      const response = await fetch(`/api/campaigns/${campaignId}/export/audiences`);
+      if (!response.ok) throw new Error('Export failed');
+      
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.style.display = 'none';
+      a.href = url;
+      a.download = 'audiences.csv';
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      
+      toast({
+        title: "Export successful",
+        description: "Audiences CSV downloaded successfully.",
+      });
+    } catch (error) {
+      toast({
+        title: "Export failed",
+        description: "Failed to export audiences.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleExportContent = async () => {
+    try {
+      const response = await fetch(`/api/campaigns/${campaignId}/export/content`);
+      if (!response.ok) throw new Error('Export failed');
+      
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.style.display = 'none';
+      a.href = url;
+      a.download = 'content-profiles.csv';
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      
+      toast({
+        title: "Export successful",
+        description: "Content profiles CSV downloaded successfully.",
+      });
+    } catch (error) {
+      toast({
+        title: "Export failed",
+        description: "Failed to export content profiles.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleCopyJSON = () => {
+    if (insights) {
+      navigator.clipboard.writeText(JSON.stringify({
+        audiences: insights.audiences,
+        content: insights.content
+      }, null, 2));
+      toast({
+        title: "Copied to clipboard",
+        description: "Insights JSON copied to clipboard.",
+      });
+    }
+  };
+
+  const handleShareInsights = () => {
+    const shareUrl = window.location.href;
+    navigator.clipboard.writeText(shareUrl);
+    toast({
+      title: "Link copied",
+      description: "Insights dashboard link copied to clipboard.",
+    });
+  };
+
+  if (campaignLoading || insightsLoading) {
+    return (
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="animate-pulse">
+          <div className="h-8 bg-gray-200 rounded w-1/3 mb-4"></div>
+          <div className="h-4 bg-gray-200 rounded w-1/2 mb-8"></div>
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            {[...Array(4)].map((_, i) => (
+              <div key={i} className="h-48 bg-gray-200 rounded"></div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!campaign || !insights) {
+    return (
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="text-center">
+          <h2 className="text-2xl font-bold text-gray-900 mb-4">Insights Not Found</h2>
+          <p className="text-gray-600">The insights for this campaign are not available.</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="mb-8">
+        <div className="flex justify-between items-start">
+          <div>
+            <h2 className="text-3xl font-bold text-gray-900 mb-2">Campaign Insights</h2>
+            <p className="text-gray-600">
+              AI-generated audience and content recommendations based on your campaign.
+            </p>
+          </div>
+          <div className="flex space-x-3">
+            <Button variant="outline" onClick={handleExportAudiences}>
+              <Download className="w-4 h-4 mr-2" />
+              Export All
+            </Button>
+            <Button onClick={handleShareInsights}>
+              <Share className="w-4 h-4 mr-2" />
+              Share
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      {/* Campaign Summary */}
+      <Card className="mb-8">
+        <CardContent className="p-6">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div>
+              <div className="text-2xl font-bold text-gray-900">{campaign.name}</div>
+              <div className="text-sm text-gray-500">{campaign.advertiser}</div>
+            </div>
+            <div>
+              <div className="text-sm text-gray-500">Videos Analyzed</div>
+              <div className="text-2xl font-bold text-gray-900">{campaign.videos?.length || 0}</div>
+            </div>
+            <div>
+              <div className="text-sm text-gray-500">Audience Segments</div>
+              <div className="text-2xl font-bold text-gray-900">{insights.audiences?.length || 0}</div>
+            </div>
+            <div>
+              <div className="text-sm text-gray-500">Content Profiles</div>
+              <div className="text-2xl font-bold text-gray-900">{insights.content?.length || 0}</div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Audience Recommendations */}
+      <div className="mb-8">
+        <div className="flex justify-between items-center mb-6">
+          <h3 className="text-xl font-semibold text-gray-900">
+            <Users className="w-5 h-5 mr-2 inline text-primary" />
+            Recommended Audience Segments
+          </h3>
+          <Button variant="outline" size="sm" onClick={handleExportAudiences}>
+            <Download className="w-4 h-4 mr-2" />
+            Export Audiences CSV
+          </Button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {insights.audiences?.map((audience: any, index: number) => (
+            <AudienceCard
+              key={index}
+              name={audience.name}
+              rationale={audience.rationale}
+              demographics={audience.demographics}
+              matchLevel={audience.matchLevel}
+              icon={audience.icon}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* Content Profile Table */}
+      <div className="mb-8">
+        <div className="flex justify-between items-center mb-6">
+          <h3 className="text-xl font-semibold text-gray-900">
+            <FileText className="w-5 h-5 mr-2 inline text-secondary" />
+            Content Profile Recommendations
+          </h3>
+        </div>
+
+        <ContentProfileTable
+          profiles={insights.content || []}
+          onExportCSV={handleExportContent}
+          onCopyJSON={handleCopyJSON}
+          onExportProfile={(profile) => {
+            toast({
+              title: "Profile exported",
+              description: `${profile.name} profile details copied to clipboard.`,
+            });
+            navigator.clipboard.writeText(JSON.stringify(profile, null, 2));
+          }}
+        />
+      </div>
+    </main>
+  );
+}

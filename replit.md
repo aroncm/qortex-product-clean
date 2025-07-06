@@ -1,0 +1,96 @@
+# AVIIG - Agentic Video Intelligence Insights Generator
+
+## Overview
+
+AVIIG is an enterprise-grade web application that analyzes video content and brand briefs to generate actionable marketing insights. The system uses AI (OpenAI GPT-4o and Whisper) to process video creatives and provide audience targeting recommendations with algorithmic relevance scoring.
+
+## System Architecture
+
+### Frontend Architecture
+- **Framework**: React 18 with TypeScript
+- **Routing**: Wouter for client-side routing
+- **UI Components**: shadcn/ui component library with Radix UI primitives
+- **Styling**: TailwindCSS with CSS variables for theming
+- **State Management**: TanStack Query for server state, React Hook Form for form state
+- **Build Tool**: Vite with hot module replacement
+
+### Backend Architecture
+- **Runtime**: Node.js with Express.js REST API
+- **Database ORM**: Drizzle ORM with PostgreSQL dialect
+- **Database Provider**: Neon serverless PostgreSQL
+- **File Processing**: Multer for file uploads with local storage
+- **AI Integration**: OpenAI SDK for GPT-4o and Whisper API calls
+- **Real-time Updates**: WebSocket server for progress tracking
+
+### Database Schema
+- **campaigns**: Stores campaign metadata, brand briefs, and flight information
+- **creative_assets**: Video files with metadata, transcripts, and AI summaries
+- **insights**: Generated audience segments and content profiles with scores
+- **users**: Basic user management (minimal implementation)
+
+## Key Components
+
+### Three-Phase Workflow
+1. **Planning** (`/`): Multi-step campaign form with brand brief and video upload
+2. **Analysis** (`/analysis/:campaignId`): AI processing pipeline with real-time progress
+3. **Insights** (`/insights/:campaignId`): Dashboard displaying audience segments and content profiles
+
+### AI Processing Pipeline
+1. Video upload and metadata extraction
+2. Audio transcription using OpenAI Whisper
+3. Creative analysis using GPT-4o for themes, emotions, CTAs
+4. Audience and content profile generation
+5. Algorithmic relevance scoring (0-100 scale)
+
+### UI Component System
+- Consistent design system with shadcn/ui components
+- Responsive design with mobile-first approach
+- Real-time progress tracking with WebSocket integration
+- Export functionality for CSV and JSON formats
+
+## Data Flow
+
+1. **Input**: Users enter campaign details, brand brief, and upload video files
+2. **Processing**: Background job pipeline processes videos through AI services
+3. **Storage**: Results stored in PostgreSQL with Drizzle ORM
+4. **Output**: Interactive dashboard with exportable insights and scores
+
+## External Dependencies
+
+### Core Dependencies
+- **OpenAI**: GPT-4o for content analysis, Whisper for transcription
+- **Neon Database**: Serverless PostgreSQL hosting
+- **Radix UI**: Accessible component primitives
+- **TanStack Query**: Server state management and caching
+
+### Development Tools
+- **TypeScript**: Type safety across full stack
+- **ESBuild**: Fast backend bundling
+- **Drizzle Kit**: Database migrations and schema management
+- **Replit**: Development environment and deployment platform
+
+## Deployment Strategy
+
+### Development Environment
+- Vite dev server with HMR for frontend
+- tsx for TypeScript execution in development
+- Replit cartographer plugin for enhanced development experience
+
+### Production Build
+- Frontend: Vite build to static assets
+- Backend: ESBuild bundle to single Node.js file
+- Database: Drizzle migrations for schema deployment
+- Environment: Replit deployments for hosting
+
+### Environment Variables
+- `DATABASE_URL`: Neon PostgreSQL connection string
+- `OPENAI_API_KEY`: OpenAI API authentication
+- `NODE_ENV`: Environment configuration
+
+## Changelog
+
+- July 06, 2025. Initial setup
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.

@@ -1,0 +1,299 @@
+import type { Express } from "express";
+import { createServer, type Server } from "http";
+import { WebSocketServer, WebSocket } from "ws";
+import { storage } from "./storage";
+import { insertCampaignSchema, insertCreativeAssetSchema } from "@shared/schema";
+import { transcribeVideo, summarizeCreative, generateInsights } from "./openai";
+import multer from "multer";
+import path from "path";
+import fs from "fs";
+
+const upload = multer({ 
+  dest: 'uploads/',
+  limits: { fileSize: 500 * 1024 * 1024 } // 500MB limit
+});
+
+export async function registerRoutes(app: Express): Promise<Server> {
+  const httpServer = createServer(app);
+  
+  // WebSocket server for real-time progress updates
+  const wss = new WebSocketServer({ server: httpServer, path: '/ws' });
+  const wsClients = new Map<string, WebSocket>();
+  
+  wss.on('connection', (ws, req) => {
+    const campaignId = new URL(req.url!, `http://${req.headers.host}`).searchParams.get('campaignId');
+    if (campaignId) {
+      wsClients.set(campaignId, ws);
+      ws.on('close', () => wsClients.delete(campaignId));
+    }
+  });
+
+  function broadcastProgress(campaignId: string, progress: any) {
+    const client = wsClients.get(campaignId);
+    if (client && client.readyState === WebSocket.OPEN) {
+      client.send(JSON.stringify(progress));
+    }
+  }
+
+  // Campaign routes
+  app.get("/api/campaigns/:id", async (req, res) => {
+    try {
+      const campaign = await storage.getCampaignWithAssets(req.params.id);
+      if (!campaign) {
+        return res.status(404).json({ message: "Campaign not found" });
+      }
+      res.json(campaign);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch campaign" });
+    }
+  });
+
+  app.post("/api/campaigns", async (req, res) => {
+    try {
+      const campaignData = insertCampaignSchema.parse(req.body);
+      const campaign = await storage.createCampaign(campaignData);
+      res.json(campaign);
+    } catch (error) {
+      res.status(400).json({ message: "Invalid campaign data" });
+    }
+  });
+
+  app.patch("/api/campaigns/:id", async (req, res) => {
+    try {
+      const campaign = await storage.updateCampaign(req.params.id, req.body);
+      res.json(campaign);
+    } catch (error) {
+      res.status(400).json({ message: "Failed to update campaign" });
+    }
+  });
+
+  // File upload route
+  app.post("/api/campaigns/:id/videos", upload.single('video'), async (req, res) => {
+    try {
+      if (!req.file) {
+        return res.status(400).json({ message: "No video file uploaded" });
+      }
+
+      const campaignId = req.params.id;
+      const campaign = await storage.getCampaign(campaignId);
+      if (!campaign) {
+        return res.status(404).json({ message: "Campaign not found" });
+      }
+
+      // Create asset record
+      const assetData = {
+        url: req.file.path,
+        fileName: req.file.originalname,
+        fileSize: req.file.size.toString(),
+        campaignId,
+      };
+
+      const asset = await storage.createCreativeAsset(assetData);
+      res.json(asset);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to upload video" });
+    }
+  });
+
+  app.delete("/api/assets/:id", async (req, res) => {
+    try {
+      const asset = await storage.getCreativeAsset(req.params.id);
+      if (!asset) {
+        return res.status(404).json({ message: "Asset not found" });
+      }
+
+      // Delete file from disk
+      if (fs.existsSync(asset.url)) {
+        fs.unlinkSync(asset.url);
+      }
+
+      await storage.deleteCreativeAsset(req.params.id);
+      res.json({ success: true });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to delete asset" });
+    }
+  });
+
+  // Generate insights route
+  app.post("/api/campaigns/:id/generate-insights", async (req, res) => {
+    try {
+      const campaignId = req.params.id;
+      const campaign = await storage.getCampaignWithAssets(campaignId);
+      
+      if (!campaign) {
+        return res.status(404).json({ message: "Campaign not found" });
+      }
+
+      if (campaign.videos.length === 0) {
+        return res.status(400).json({ message: "No videos to analyze" });
+      }
+
+      res.json({ message: "Analysis started", campaignId });
+
+      // Background processing
+      processInsights(campaignId, campaign, broadcastProgress);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to start analysis" });
+    }
+  });
+
+  // Get insights
+  app.get("/api/campaigns/:id/insights", async (req, res) => {
+    try {
+      const insight = await storage.getInsight(req.params.id);
+      if (!insight) {
+        return res.status(404).json({ message: "Insights not found" });
+      }
+      res.json(insight);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch insights" });
+    }
+  });
+
+  // Export routes
+  app.get("/api/campaigns/:id/export/audiences", async (req, res) => {
+    try {
+      const insight = await storage.getInsight(req.params.id);
+      if (!insight) {
+        return res.status(404).json({ message: "Insights not found" });
+      }
+
+      const csv = convertAudiencesToCSV(insight.audiences as any[]);
+      res.setHeader('Content-Type', 'text/csv');
+      res.setHeader('Content-Disposition', 'attachment; filename=audiences.csv');
+      res.send(csv);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to export audiences" });
+    }
+  });
+
+  app.get("/api/campaigns/:id/export/content", async (req, res) => {
+    try {
+      const insight = await storage.getInsight(req.params.id);
+      if (!insight) {
+        return res.status(404).json({ message: "Insights not found" });
+      }
+
+      const csv = convertContentToCSV(insight.content as any[]);
+      res.setHeader('Content-Type', 'text/csv');
+      res.setHeader('Content-Disposition', 'attachment; filename=content-profiles.csv');
+      res.send(csv);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to export content profiles" });
+    }
+  });
+
+  return httpServer;
+}
+
+async function processInsights(campaignId: string, campaign: any, broadcastProgress: Function) {
+  try {
+    broadcastProgress(campaignId, { 
+      step: "starting", 
+      progress: 0, 
+      message: "Starting analysis..." 
+    });
+
+    let allTranscripts = "";
+    let allSummaries = "";
+
+    // Process each video
+    for (let i = 0; i < campaign.videos.length; i++) {
+      const video = campaign.videos[i];
+      
+      broadcastProgress(campaignId, {
+        step: "transcribing",
+        progress: (i / campaign.videos.length) * 50,
+        message: `Transcribing video ${i + 1} of ${campaign.videos.length}...`
+      });
+
+      // Transcribe audio
+      const transcription = await transcribeVideo(video.url);
+      allTranscripts += transcription.text + "\n\n";
+
+      // Update asset with transcript
+      await storage.updateCreativeAsset(video.id, {
+        transcript: transcription.text,
+        duration: transcription.duration?.toString()
+      });
+
+      broadcastProgress(campaignId, {
+        step: "analyzing",
+        progress: 50 + (i / campaign.videos.length) * 30,
+        message: `Analyzing creative themes for video ${i + 1}...`
+      });
+
+      // Summarize creative
+      const summary = await summarizeCreative(transcription.text);
+      allSummaries += summary + "\n\n";
+
+      await storage.updateCreativeAsset(video.id, {
+        summary
+      });
+    }
+
+    broadcastProgress(campaignId, {
+      step: "generating",
+      progress: 80,
+      message: "Generating audience and content insights..."
+    });
+
+    // Generate insights
+    const insights = await generateInsights(campaign.brandBrief, allSummaries);
+
+    broadcastProgress(campaignId, {
+      step: "scoring",
+      progress: 90,
+      message: "Calculating relevance scores..."
+    });
+
+    // Save insights
+    await storage.createInsight({
+      campaignId,
+      audiences: insights.audiences,
+      content: insights.content
+    });
+
+    broadcastProgress(campaignId, {
+      step: "complete",
+      progress: 100,
+      message: "Analysis complete!"
+    });
+
+  } catch (error) {
+    broadcastProgress(campaignId, {
+      step: "error",
+      progress: 0,
+      message: "Analysis failed: " + (error as Error).message
+    });
+  }
+}
+
+function convertAudiencesToCSV(audiences: any[]): string {
+  const headers = ["Name", "Rationale", "Demographics", "Match Level"];
+  const rows = audiences.map(a => [
+    a.name || "",
+    a.rationale || "",
+    a.demographics || "",
+    a.matchLevel || ""
+  ]);
+  
+  return [headers, ...rows].map(row => 
+    row.map(field => `"${field.replace(/"/g, '""')}"`).join(",")
+  ).join("\n");
+}
+
+function convertContentToCSV(content: any[]): string {
+  const headers = ["Profile Name", "Score", "Category", "Rationale", "Description"];
+  const rows = content.map(c => [
+    c.name || "",
+    c.score?.toString() || "0",
+    c.category || "",
+    c.rationale || "",
+    c.description || ""
+  ]);
+  
+  return [headers, ...rows].map(row => 
+    row.map(field => `"${field.replace(/"/g, '""')}"`).join(",")
+  ).join("\n");
+}
