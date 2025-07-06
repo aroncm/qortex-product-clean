@@ -54,7 +54,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const campaign = await storage.createCampaign(campaignData);
       res.json(campaign);
     } catch (error) {
-      res.status(400).json({ message: "Invalid campaign data" });
+      console.error("Campaign creation error:", error);
+      res.status(400).json({ message: "Invalid campaign data", error: error.message });
     }
   });
 
@@ -63,7 +64,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const campaign = await storage.updateCampaign(req.params.id, req.body);
       res.json(campaign);
     } catch (error) {
-      res.status(400).json({ message: "Failed to update campaign" });
+      console.error("Campaign update error:", error);
+      res.status(400).json({ message: "Failed to update campaign", error: error.message });
     }
   });
 

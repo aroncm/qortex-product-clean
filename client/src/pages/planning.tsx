@@ -99,8 +99,13 @@ export default function Planning() {
     },
   });
 
-  // Auto-save every 5 seconds
+  // Auto-save every 5 seconds (disabled for demo)
   useEffect(() => {
+    if (campaignId === 'demo_campaign_2025') {
+      // Skip auto-save for demo campaign
+      return;
+    }
+    
     const subscription = form.watch((data) => {
       const timeout = setTimeout(() => {
         if (data.name && data.advertiser) {

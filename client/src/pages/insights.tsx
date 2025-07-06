@@ -17,15 +17,25 @@ export default function Insights() {
     enabled: !!campaignId,
   });
 
-  const { data: insights, isLoading: insightsLoading } = useQuery({
+  const { data: insights, isLoading: insightsLoading, error: insightsError } = useQuery({
     queryKey: ['/api/campaigns', campaignId, 'insights'],
     queryFn: async () => {
       const response = await fetch(`/api/campaigns/${campaignId}/insights`);
-      if (!response.ok) throw new Error('Failed to fetch insights');
+      if (!response.ok) {
+        console.error('Failed to fetch insights:', response.status, response.statusText);
+        throw new Error('Failed to fetch insights');
+      }
       return response.json();
     },
     enabled: !!campaignId,
+    retry: 3,
   });
+
+  // Debug logging
+  console.log('Campaign ID:', campaignId);
+  console.log('Campaign data:', campaign);
+  console.log('Insights data:', insights);
+  console.log('Insights error:', insightsError);
 
   const handleExportAudiences = async () => {
     try {
