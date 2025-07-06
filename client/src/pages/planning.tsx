@@ -144,11 +144,18 @@ export default function Planning() {
     switch (currentStep) {
       case 1:
         const { name, advertiser, objective, flightStart, flightEnd } = form.getValues();
-        return Boolean(name && advertiser && objective && flightStart && flightEnd);
+        const step1Valid = Boolean(name && advertiser && objective && flightStart && flightEnd);
+        console.log('Step 1 validation:', { name, advertiser, objective, flightStart, flightEnd, valid: step1Valid });
+        return step1Valid;
       case 2:
-        return Boolean(form.getValues().brandBrief && form.getValues().brandBrief.length > 0);
+        const brandBrief = form.getValues().brandBrief;
+        const step2Valid = Boolean(brandBrief && brandBrief.length > 0);
+        console.log('Step 2 validation:', { brandBrief: brandBrief?.substring(0, 50) + '...', valid: step2Valid });
+        return step2Valid;
       case 3:
-        return Boolean(uploadedFiles && uploadedFiles.length > 0);
+        const step3Valid = Boolean(uploadedFiles && uploadedFiles.length > 0);
+        console.log('Step 3 validation:', { uploadedFiles: uploadedFiles.length, valid: step3Valid });
+        return step3Valid;
       default:
         return false;
     }
@@ -200,6 +207,7 @@ export default function Planning() {
                 form.setValue('objective', 'Brand Awareness');
                 form.setValue('flightStart', '2025-02-01');
                 form.setValue('flightEnd', '2025-03-31');
+                console.log('Demo data loaded, form values:', form.getValues());
                 form.setValue('budget', '250000');
                 form.setValue('brandBrief', 'TechFlow Pro is a revolutionary productivity platform designed for modern remote teams. Our target audience includes project managers, team leads, and productivity-focused professionals aged 25-45 who work in fast-paced environments.\n\nKey messaging focuses on efficiency, collaboration, and work-life balance. We want to position TechFlow Pro as the essential tool that transforms chaotic workflows into streamlined processes.');
                 setCampaignId('demo_campaign_2025');
