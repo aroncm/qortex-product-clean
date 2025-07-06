@@ -1,0 +1,143 @@
+Prompt for Replit
+
+App Overview
+
+You are developing an enterprise-grade web application on Replit named “Agentic Video Intelligence Insights Generator” (AVIIG). The mission of AVIIG is to deliver actionable planning & measurement insights to media planners, strategists, buyers, and analytics teams at advertising agencies and brand-side marketers.
+
+The app must:
+	1.	Ingest campaign context (plain-text brand brief) and upload video creatives.
+	2.	Analyse both inputs with OpenAI (GPT-4o & Whisper) plus internal scoring logic to extract:
+	•	Recommended audience segments to target.
+	•	Recommended content profiles most likely to resonate.
+	•	An algorithmic relevance score (0-100) for each content profile.
+	3.	Display results in an intuitive, exportable Insights Dashboard.
+	4.	Remain platform-agnostic (insights can be applied to YouTube, The Trade Desk, TikTok, CTV, Web, DOOH, etc.).
+	5.	Use a modern, secure full-stack hosted on Replit: Next.js 14 + React (shadcn/ui) + TailwindCSS + Supabase Postgres + Supabase Storage + tRPC / REST routes + Prisma + Replit Deployments. Leverage Replit Nix environment, Secrets Manager, and built-in logging/observability.
+
+Homepage Note: There is no separate marketing landing page. The index route (/) is the first step of the workflow—the Planning phase. Users land directly on the multi-step Campaign Form.
+
+⸻
+
+Key User Roles
+	•	Planner / Strategist – enters briefs & creatives during Planning.
+	•	Trader / Buyer – consumes Insights to set up campaigns.
+	•	Measurement / Analytics Lead – exports Insights & Scores to compare with in-flight results.
+
+⸻
+
+Three-Phase Product Flow
+
+1 · Planning (Home)
+
+Route: /  ← default entry point
+	1.	CampaignForm (multi-step):
+	•	Step 1: Campaign Name, Advertiser, Objective, Flight Dates, Budget.
+	•	Step 2: Brand Brief – large multiline <Textarea>.
+	•	Step 3: Video Upload – drag-and-drop <FileUpload accept="video/*" multiple> (store to Supabase Storage, capture metadata in DB).
+	2.	Persist draft via React Hook Form + Zod validation; autosave every 5 s.
+
+2 · Analysis
+
+Route: /analysis/:campaignId
+	1.	Show ProcessingProgress card once user clicks “Generate Insights”.
+	2.	Backend job pipeline (Replit background worker):
+	•	For each video:
+a. Generate transcript via OpenAI Whisper.
+b. Summarise creative themes, emotions & CTAs using GPT-4o.
+	•	Combine creative summary with Brand Brief → feed to GPT-4o system prompt:
+“Given BRAND_BRIEF and CREATIVE_SUMMARY, return top 8 audience archetypes and top 10 content profiles. Then calculate content_score (0-100) using formula: score = (relevance0.6 + novelty0.2 + emotion_fit0.2). Return JSON.”*
+	•	Persist returned JSON to Insights table.
+	3.	Emit server-sent events (SSE) / Pusher channel for realtime progress updates.
+
+3 · Insights
+
+Route: /insights/:campaignId
+	1.	AudienceRecommendations – grid of cards; each card: Archetype Name, Rationale, icon, CTA “Export as CSV”.
+	2.	ContentProfileTable – sortable <DataTable> (Profile Name | Score 0-100 | Rationale). Conditional formatting bars for Score.
+	3.	Download & Share
+	•	“Export Audiences CSV”
+	•	“Export Content Profiles CSV”
+	•	“Copy to Clipboard (JSON)”
+
+⸻
+
+Data Model (Prisma)
+
+model Campaign {
+  id           String   @id @default(cuid())
+  name         String
+  advertiser   String
+  objective    String
+  flightStart  DateTime
+  flightEnd    DateTime
+  budget       Decimal?
+  brandBrief   String   @db.Text
+  videos       CreativeAsset[]
+  insights     Insight?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  userId       String
+}
+
+model CreativeAsset {
+  id          String   @id @default(cuid())
+  url         String
+  transcript  String?  @db.Text
+  summary     String?  @db.Text
+  campaignId  String
+  createdAt   DateTime @default(now())
+}
+
+model Insight {
+  id          String   @id @default(cuid())
+  audiences   Json
+  content     Json
+  campaignId  String   @unique
+  createdAt   DateTime @default(now())
+}
+
+
+⸻
+
+Core API / Server Actions (tRPC examples)
+
+// POST /api/generate-insights
+export const generateInsights = protectedProcedure
+  .input(z.object({ campaignId: z.string() }))
+  .mutation(async ({ input, ctx }) => {
+    // 1. Fetch campaign & assets
+    // 2. Transcribe via OpenAI Whisper
+    // 3. Summarize via GPT-4o
+    // 4. Call GPT-4o with combined prompt to get JSON
+    // 5. Save to DB; stream progress via SSE
+  });
+
+
+⸻
+
+Front-End Components (src/components)
+	•	CampaignStepper – tracks phase progress.
+	•	FileUpload – wrapper around @uploadthing/react configured for Supabase Storage.
+	•	ProgressBar – shows % done based on SSE.
+	•	AudienceCard – recommendation card using shadcn/ui Card.
+	•	ContentProfileTable – table with score column.
+
+⸻
+
+Non-Functional Requirements
+	•	Enterprise security: Supabase RLS, JWT auth, env-var-based secrets (Replit Secrets).
+	•	Scalability: Replit Deployments with autoscaling; background workers for video processing.
+	•	Observability: Replit Logs, Sentry, Logflare.
+	•	Accessibility & Responsive design.
+	•	CI/CD: Replit’s GitHub integration → Replit Deployments preview.
+
+⸻
+
+Stretch Features (future sprints)
+	1.	Direct Platform Push – send audiences to Google Ads / TTD via APIs.
+	2.	Creative Variant Comparison – multi-video comparison matrix.
+	3.	Embeddings Search – semantically search past campaign insights.
+
+⸻
+
+End of Prompt
