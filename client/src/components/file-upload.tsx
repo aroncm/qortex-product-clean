@@ -1,6 +1,7 @@
 import { useState, useCallback } from "react";
-import { CloudUpload, X, Video, Trash2, Check } from "lucide-react";
+import { CloudUpload, X, Video, Trash2, Check, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 
@@ -10,6 +11,7 @@ interface UploadedFile {
   fileSize: string;
   duration?: string;
   resolution?: string;
+  url?: string;
 }
 
 interface FileUploadProps {
@@ -147,96 +149,113 @@ export default function FileUpload({ campaignId, uploadedFiles, onFilesChange }:
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <div>
-          <label className="block text-sm font-medium text-foreground mb-2">Video Creative Uploads *</label>
-          <p className="text-sm text-muted-foreground">
-            Upload your video creatives. Our AI will transcribe audio and analyze visual elements to generate insights.
-          </p>
-        </div>
-        <div className="text-sm text-muted-foreground">
-          {uploadedFiles.length}/5 videos uploaded
-        </div>
-      </div>
-      
-      {/* File Upload Zone */}
-      <div
-        className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors ${
-          isDragging
-            ? "border-primary bg-primary/5"
-            : uploadedFiles.length > 0
-            ? "border-green-500 bg-green-500/5"
-            : "border-border bg-muted/50 hover:border-primary/50"
-        }`}
-        onDragOver={handleDragOver}
-        onDragLeave={handleDragLeave}
-        onDrop={handleDrop}
-      >
-        <div className="mb-4">
-          <CloudUpload className="mx-auto h-12 w-12 text-muted-foreground" />
-        </div>
-        <p className="text-lg font-medium text-foreground mb-2">
-          Drag and drop video files here
-        </p>
-        <p className="text-sm text-muted-foreground mb-4">or click to browse</p>
-        <input
-          type="file"
-          id="video-upload"
-          multiple
-          accept="video/*"
-          className="hidden"
-          onChange={handleFileSelect}
-          disabled={uploading || uploadedFiles.length >= 5}
-        />
-        <Button
-          onClick={() => document.getElementById('video-upload')?.click()}
-          disabled={uploading || uploadedFiles.length >= 5}
-        >
-          <CloudUpload className="w-4 h-4 mr-2" />
-          {uploading ? "Uploading..." : uploadedFiles.length >= 5 ? "Limit Reached" : "Select Videos"}
-        </Button>
-        <p className="text-xs text-muted-foreground mt-2">
-          Supports MP4, MOV, AVI up to 500MB each • {5 - uploadedFiles.length} uploads remaining
-        </p>
-      </div>
-
-      {/* Uploaded Files List */}
+      {/* Uploaded Files Section - Above upload zone */}
       {uploadedFiles.length > 0 && (
-        <div className="mt-6 space-y-3">
-          {uploadedFiles.map((file) => (
-            <div
-              key={file.id}
-              className="flex items-center justify-between p-3 bg-muted/50 rounded-md border border-border"
-            >
-              <div className="flex items-center space-x-3">
-                <Video className="h-5 w-5 text-primary" />
-                <div>
-                  <p className="text-sm font-medium text-foreground">{file.fileName}</p>
-                  <p className="text-xs text-muted-foreground">
-                    {file.fileSize}
-                    {file.duration && ` • ${file.duration}`}
-                    {file.resolution && ` • ${file.resolution}`}
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-center space-x-2">
-                <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-500/10 text-green-400">
-                  <Check className="w-3 h-3 mr-1" />
-                  Uploaded
-                </span>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => handleDeleteFile(file.id)}
-                  className="text-muted-foreground hover:text-destructive"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </Button>
-              </div>
-            </div>
-          ))}
+        <div>
+          <h4 className="text-lg font-medium text-foreground mb-4">Uploaded Videos ({uploadedFiles.length})</h4>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {uploadedFiles.map((file) => (
+              <Card key={file.id} className="card-shadow">
+                <CardContent className="p-4">
+                  <div className="flex items-start space-x-4">
+                    {/* Video Preview */}
+                    <div className="flex-shrink-0 w-24 h-16 bg-muted rounded-lg overflow-hidden">
+                      {file.url ? (
+                        <video
+                          src={file.url}
+                          className="w-full h-full object-cover"
+                          muted
+                          preload="metadata"
+                        />
+                      ) : (
+                        <div className="w-full h-full bg-muted flex items-center justify-center">
+                          <Video className="w-6 h-6 text-muted-foreground" />
+                        </div>
+                      )}
+                    </div>
+                    
+                    {/* File Details */}
+                    <div className="flex-1 min-w-0">
+                      <h5 className="text-sm font-medium text-foreground truncate">{file.fileName}</h5>
+                      <div className="flex items-center space-x-4 mt-1">
+                        <span className="text-xs text-muted-foreground">{file.fileSize}</span>
+                        {file.duration && <span className="text-xs text-muted-foreground">{file.duration}</span>}
+                        {file.resolution && <span className="text-xs text-muted-foreground">{file.resolution}</span>}
+                      </div>
+                    </div>
+                    
+                    {/* Remove Button */}
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => handleDeleteFile(file.id)}
+                      className="text-muted-foreground hover:text-destructive"
+                    >
+                      <X className="w-4 h-4" />
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
         </div>
       )}
+
+      {/* File Upload Zone - Smaller and below uploaded files */}
+      <div>
+        <div className="flex justify-between items-center mb-4">
+          <div>
+            <label className="block text-sm font-medium text-foreground mb-1">Upload Video Creatives</label>
+            <p className="text-xs text-muted-foreground">
+              Upload your video creatives. Our AI will transcribe audio and analyze visual elements.
+            </p>
+          </div>
+          <div className="text-xs text-muted-foreground">
+            {uploadedFiles.length}/5 videos uploaded
+          </div>
+        </div>
+        
+        <div
+          className={`border-2 border-dashed rounded-lg p-6 text-center transition-colors ${
+            isDragging
+              ? "border-primary bg-primary/5"
+              : uploadedFiles.length > 0
+              ? "border-green-500 bg-green-500/5"
+              : "border-border bg-muted/50 hover:border-primary/50"
+          }`}
+          onDragOver={handleDragOver}
+          onDragLeave={handleDragLeave}
+          onDrop={handleDrop}
+        >
+          <div className="mb-3">
+            <CloudUpload className="mx-auto h-8 w-8 text-muted-foreground" />
+          </div>
+          <p className="text-sm font-medium text-foreground mb-1">
+            Drag and drop video files here
+          </p>
+          <p className="text-xs text-muted-foreground mb-3">or click to browse</p>
+          <input
+            type="file"
+            id="video-upload"
+            multiple
+            accept="video/*"
+            className="hidden"
+            onChange={handleFileSelect}
+            disabled={uploading || uploadedFiles.length >= 5}
+          />
+          <Button
+            size="sm"
+            onClick={() => document.getElementById('video-upload')?.click()}
+            disabled={uploading || uploadedFiles.length >= 5}
+          >
+            <CloudUpload className="w-4 h-4 mr-2" />
+            {uploading ? "Uploading..." : uploadedFiles.length >= 5 ? "Limit Reached" : "Select Videos"}
+          </Button>
+          <p className="text-xs text-muted-foreground mt-2">
+            Supports MP4, MOV, AVI up to 500MB each • {5 - uploadedFiles.length} uploads remaining
+          </p>
+        </div>
+      </div>
     </div>
   );
 }

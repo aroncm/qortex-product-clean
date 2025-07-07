@@ -219,7 +219,8 @@ export default function Planning() {
                   fileName: 'TechFlow_User_Testimonials_30s.mp4',
                   fileSize: '24.4 MB',
                   duration: '30s',
-                  resolution: '1920x1080'
+                  resolution: '1920x1080',
+                  url: '/placeholder-video.mp4' // Demo video preview
                 }]);
                 toast({
                   title: "Demo data loaded",

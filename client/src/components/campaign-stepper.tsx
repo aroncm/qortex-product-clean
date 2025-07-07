@@ -86,7 +86,7 @@ export default function CampaignStepper({
             )}
           </div>
           <div>
-            {!isLastStep ? (
+            {!isLastStep && (
               <Button
                 onClick={onNext}
                 disabled={!canProceed}
@@ -94,17 +94,6 @@ export default function CampaignStepper({
                 Next: {steps[currentStep]?.title}
                 <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
-            ) : (
-              <div>
-
-                <Button
-                  onClick={onGenerateInsights}
-                  disabled={!canProceed}
-                  className="bg-primary hover:bg-primary/90 text-primary-foreground"
-                >
-                  Generate Insights
-                </Button>
-              </div>
             )}
           </div>
         </div>
