@@ -321,28 +321,67 @@ export async function registerRoutes(app: Express): Promise<Server> {
             "TV: CNBC's Squawk Box morning business segments",
             "Podcast: https://tim.blog/ - The Tim Ferriss Show productivity episodes",
             "Website: https://linkedin.com/learning - LinkedIn Learning productivity courses",
-            "Blog: https://zapier.com/blog/productivity - Zapier Productivity Blog"
+            "Blog: https://zapier.com/blog/productivity - Zapier Productivity Blog",
+            "YouTube: https://youtube.com/@ThomasFrank - Thomas Frank Study Tips & Productivity",
+            "Website: https://todoist.com/productivity-methods - Todoist Productivity Methods",
+            "Podcast: https://relay.fm/focused - Focused Podcast on Productivity",
+            "Website: https://asana.com/resources/articles/productivity - Asana Productivity Articles",
+            "Blog: https://blog.rescuetime.com/ - RescueTime Productivity Blog",
+            "YouTube: https://youtube.com/@MattDAvella - Matt D'Avella Productivity Videos",
+            "Website: https://www.notion.so/templates - Notion Productivity Templates",
+            "Podcast: https://cortexfm.relay.fm/ - Cortex Podcast on Working",
+            "Website: https://blog.trello.com/productivity - Trello Productivity Blog"
           ] : index === 1 ? [
             "YouTube: https://youtube.com/@slack - Slack's official channel collaboration videos",
             "Website: https://atlassian.com/team-playbook - Atlassian Team Collaboration Guides", 
             "TV: Bloomberg Technology remote work segments",
             "Podcast: https://mastersofscale.com/ - Masters of Scale team building episodes",
             "Website: https://medium.com/tag/remote-work - Medium Remote Work Articles",
-            "Platform: https://microsoft.com/teams - Microsoft Teams Resources"
+            "Platform: https://microsoft.com/teams - Microsoft Teams Resources",
+            "YouTube: https://youtube.com/@zoom - Zoom Official Channel",
+            "Website: https://buffer.com/resources/remote-work - Buffer Remote Work Resources",
+            "Podcast: https://distributed.fm/ - Distributed Podcast on Remote Work",
+            "Website: https://monday.com/blog/productivity/team-collaboration - Monday Team Collaboration",
+            "Blog: https://blog.hubspot.com/service/what-is-team-collaboration - HubSpot Team Collaboration",
+            "YouTube: https://youtube.com/@asana - Asana Team Management Videos",
+            "Website: https://clickup.com/blog/team-collaboration - ClickUp Team Collaboration",
+            "Platform: https://discord.com/safety/360043651191-how-to-use-discord-for-your-classroom-or-other-communities - Discord for Teams",
+            "Website: https://basecamp.com/guides - Basecamp Team Guides",
+            "Podcast: https://changelog.com/founderstalk - Founders Talk on Team Building"
           ] : index === 2 ? [
             "YouTube: https://youtube.com/@AJSmart - AJ&Smart UI/UX Design Channel",
             "Website: https://dribbble.com/shots - Dribbble Design Inspiration",
             "TV: Apple Keynote design presentations",
             "Instagram: https://instagram.com/ui.gradient - @ui.gradient design inspiration",
             "Website: https://behance.net/galleries/ui-ux - Behance Product Design Showcases",
-            "Platform: https://figma.com/community - Figma Community Resources"
+            "Platform: https://figma.com/community - Figma Community Resources",
+            "YouTube: https://youtube.com/@TheDesignSquiggle - The Design Squiggle",
+            "Website: https://uxplanet.org/ - UX Planet Design Articles",
+            "Podcast: https://designbetter.co/podcast - Design Better Podcast",
+            "Website: https://www.awwwards.com/ - Awwwards Design Excellence",
+            "Instagram: https://instagram.com/designsystems_ - @designsystems_ inspiration",
+            "YouTube: https://youtube.com/@CharliMarieTV - CharliMarieTV Design Content",
+            "Website: https://material.io/design - Google Material Design Guidelines",
+            "Platform: https://www.sketch.com/blog/ - Sketch Design Blog",
+            "Website: https://designspiration.com/ - Designspiration Gallery",
+            "Podcast: https://spec.fm/podcasts/design-details - Design Details Podcast"
           ] : [
             "YouTube: https://youtube.com/@zapier - Zapier automation tutorials",
             "Website: https://techcrunch.com/category/apps/ - TechCrunch App Integration News",
             "TV: CNET tech review segments",
             "Podcast: https://softwareengineeringdaily.com/ - Software Engineering Daily API episodes",
             "Platform: https://github.com/integrations - GitHub Integration Documentation",
-            "Website: https://zapier.com/apps - Zapier App Directory"
+            "Website: https://zapier.com/apps - Zapier App Directory",
+            "YouTube: https://youtube.com/@mulesoft - MuleSoft Integration Videos",
+            "Website: https://developers.google.com/workspace/guides/create-credentials - Google Workspace API Docs",
+            "Podcast: https://changelog.com/gotime - Go Time Developer Podcast",
+            "Website: https://developers.salesforce.com/docs/apis - Salesforce API Documentation",
+            "Blog: https://blog.postman.com/ - Postman API Testing Blog",
+            "YouTube: https://youtube.com/@mongodb - MongoDB Database Videos",
+            "Website: https://docs.microsoft.com/en-us/graph/ - Microsoft Graph API",
+            "Platform: https://platform.openai.com/docs - OpenAI API Documentation",
+            "Website: https://stripe.com/docs/api - Stripe Payment API Docs",
+            "Podcast: https://talkpython.fm/ - Talk Python Developer Podcast"
           ]
         }));
       }

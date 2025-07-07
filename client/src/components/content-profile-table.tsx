@@ -1,6 +1,8 @@
-import { ArrowUpDown, Download, Copy } from "lucide-react";
+import { ArrowUpDown, Download, Copy, Eye, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Table,
   TableBody,
@@ -127,15 +129,66 @@ export default function ContentProfileTable({
                   </TableCell>
                   <TableCell>
                     <div className="text-xs text-gray-600 max-w-sm">
-                      {profile.contentPieces ? (
-                        <ul className="space-y-1">
-                          {profile.contentPieces.slice(0, 2).map((piece, idx) => (
-                            <li key={idx} className="truncate">• {piece}</li>
-                          ))}
-                          {profile.contentPieces.length > 2 && (
-                            <li className="text-gray-500 italic">+{profile.contentPieces.length - 2} more</li>
-                          )}
-                        </ul>
+                      {profile.contentPieces && profile.contentPieces.length > 0 ? (
+                        <div className="space-y-2">
+                          <ul className="space-y-1">
+                            {profile.contentPieces.slice(0, 2).map((piece, idx) => (
+                              <li key={idx} className="truncate">• {piece.split(' - ')[0]}</li>
+                            ))}
+                          </ul>
+                          <Dialog>
+                            <DialogTrigger asChild>
+                              <Button variant="link" size="sm" className="h-auto p-0 text-xs text-primary">
+                                <Eye className="w-3 h-3 mr-1" />
+                                View all {profile.contentPieces.length} recommendations
+                              </Button>
+                            </DialogTrigger>
+                            <DialogContent className="max-w-4xl max-h-[80vh]">
+                              <DialogHeader>
+                                <DialogTitle className="text-xl font-semibold">
+                                  Content Targeting: {profile.name}
+                                </DialogTitle>
+                              </DialogHeader>
+                              <ScrollArea className="h-[60vh] pr-4">
+                                <div className="space-y-4">
+                                  <div className="grid gap-3">
+                                    {profile.contentPieces.map((piece, idx) => {
+                                      const [platform, url, description] = piece.includes(' - ') 
+                                        ? [piece.split(':')[0], piece.split(' - ')[0].split(': ')[1], piece.split(' - ')[1]]
+                                        : [piece.split(':')[0], piece.split(': ')[1], ''];
+                                      return (
+                                        <div key={idx} className="border rounded-lg p-3 hover:bg-gray-50">
+                                          <div className="flex items-center justify-between">
+                                            <div className="flex-1">
+                                              <Badge variant="outline" className="mb-2 text-xs">
+                                                {platform}
+                                              </Badge>
+                                              <div className="text-sm font-medium text-gray-900">
+                                                {description || url}
+                                              </div>
+                                              {url && url.startsWith('http') && (
+                                                <div className="text-xs text-gray-500 mt-1 break-all">
+                                                  {url}
+                                                </div>
+                                              )}
+                                            </div>
+                                            {url && url.startsWith('http') && (
+                                              <Button variant="ghost" size="sm" asChild>
+                                                <a href={url} target="_blank" rel="noopener noreferrer">
+                                                  <ExternalLink className="w-4 h-4" />
+                                                </a>
+                                              </Button>
+                                            )}
+                                          </div>
+                                        </div>
+                                      );
+                                    })}
+                                  </div>
+                                </div>
+                              </ScrollArea>
+                            </DialogContent>
+                          </Dialog>
+                        </div>
                       ) : (
                         <span className="text-gray-400 italic">Content examples not available</span>
                       )}
