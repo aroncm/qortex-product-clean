@@ -143,39 +143,39 @@ export default function ContentProfileTable({
                                 View all {profile.contentPieces.length} recommendations
                               </Button>
                             </DialogTrigger>
-                            <DialogContent className="max-w-4xl max-h-[80vh]">
-                              <DialogHeader>
-                                <DialogTitle className="text-xl font-semibold">
+                            <DialogContent className="max-w-4xl max-h-[80vh] bg-white">
+                              <DialogHeader className="bg-white">
+                                <DialogTitle className="text-xl font-semibold text-gray-900 bg-white">
                                   Content Targeting: {profile.name}
                                 </DialogTitle>
                               </DialogHeader>
-                              <ScrollArea className="h-[60vh] pr-4">
-                                <div className="space-y-4">
+                              <ScrollArea className="h-[60vh] pr-4 bg-white">
+                                <div className="space-y-4 bg-white">
                                   <div className="grid gap-3">
                                     {profile.contentPieces.map((piece, idx) => {
                                       const [platform, url, description] = piece.includes(' - ') 
                                         ? [piece.split(':')[0], piece.split(' - ')[0].split(': ')[1], piece.split(' - ')[1]]
                                         : [piece.split(':')[0], piece.split(': ')[1], ''];
                                       return (
-                                        <div key={idx} className="border rounded-lg p-3 hover:bg-gray-50">
+                                        <div key={idx} className="border border-gray-200 rounded-lg p-3 hover:bg-gray-50 bg-white">
                                           <div className="flex items-center justify-between">
                                             <div className="flex-1">
-                                              <Badge variant="outline" className="mb-2 text-xs">
+                                              <Badge variant="outline" className="mb-2 text-xs bg-gray-100 border-gray-300 text-gray-700">
                                                 {platform}
                                               </Badge>
-                                              <div className="text-sm font-medium text-gray-900">
+                                              <div className="text-sm font-medium text-gray-900 bg-white">
                                                 {description || url}
                                               </div>
                                               {url && url.startsWith('http') && (
-                                                <div className="text-xs text-gray-500 mt-1 break-all">
+                                                <div className="text-xs text-gray-600 mt-1 break-all bg-white">
                                                   {url}
                                                 </div>
                                               )}
                                             </div>
                                             {url && url.startsWith('http') && (
-                                              <Button variant="ghost" size="sm" asChild>
+                                              <Button variant="ghost" size="sm" asChild className="bg-white hover:bg-gray-100">
                                                 <a href={url} target="_blank" rel="noopener noreferrer">
-                                                  <ExternalLink className="w-4 h-4" />
+                                                  <ExternalLink className="w-4 h-4 text-gray-700" />
                                                 </a>
                                               </Button>
                                             )}
@@ -195,12 +195,12 @@ export default function ContentProfileTable({
                     </div>
                   </TableCell>
                   <TableCell>
-                    <Badge variant="outline" className="text-xs">
+                    <Badge variant="outline" className="text-xs bg-white border-gray-300 text-gray-700">
                       {getMediaChannel(index)}
                     </Badge>
                   </TableCell>
                   <TableCell>
-                    <div className="text-sm text-gray-900 font-medium">
+                    <div className="text-sm text-gray-900 font-medium bg-white">
                       {getPlatform(index)}
                     </div>
                   </TableCell>
