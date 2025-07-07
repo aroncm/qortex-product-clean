@@ -1,16 +1,21 @@
 import { useQuery } from "@tanstack/react-query";
 import { useLocation, Link } from "wouter";
-import { Download, Share, Users, FileText, AlertTriangle, ArrowLeft } from "lucide-react";
+import { Download, Share, Users, FileText, AlertTriangle, ArrowLeft, Play, Video, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import AudienceCard from "@/components/audience-card";
 import ContentProfileTable from "@/components/content-profile-table";
+import { useState } from "react";
 
 export default function Insights() {
   const [location] = useLocation();
   const campaignId = location.split('/')[2]; // Extract from /insights/:campaignId
   const { toast } = useToast();
+  const [activeTab, setActiveTab] = useState("audience");
+  const [selectedVideoIndex, setSelectedVideoIndex] = useState(0);
 
   // Show error state if no campaign ID is provided
   if (!campaignId) {
@@ -272,70 +277,176 @@ export default function Insights() {
     );
   }
 
+  const videos = campaign?.videos || [];
+  const currentVideo = videos[selectedVideoIndex];
+
+  const nextVideo = () => {
+    setSelectedVideoIndex((prev) => (prev + 1) % videos.length);
+  };
+
+  const previousVideo = () => {
+    setSelectedVideoIndex((prev) => (prev - 1 + videos.length) % videos.length);
+  };
+
   return (
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <Card className="mb-8 card-shadow">
-        <CardContent className="p-6">
-          <div className="flex justify-between items-start">
-            <div>
-              <h2 className="text-4xl font-bold text-foreground mb-2">Campaign Insights</h2>
-              <p className="text-muted-foreground">
-                AI-generated audience and content recommendations based on your campaign.
-              </p>
-            </div>
-            <div className="flex space-x-3">
-              <Button variant="outline" onClick={handleExportAudiences}>
-                <Download className="w-4 h-4 mr-2" />
-                Export All
-              </Button>
-              <Button onClick={handleShareInsights}>
-                <Share className="w-4 h-4 mr-2" />
-                Share
-              </Button>
-            </div>
+      {/* Header Section */}
+      <div className="mb-8">
+        <div className="flex justify-between items-start mb-4">
+          <div>
+            <h1 className="text-4xl font-bold text-foreground mb-2">Campaign Insights</h1>
+            <p className="text-lg text-muted-foreground">
+              AI-generated audience and content recommendations for {campaign?.name || 'Demo Campaign'}
+            </p>
           </div>
-        </CardContent>
-      </Card>
-
-      {/* Campaign Summary */}
-      <Card className="mb-8 card-shadow-lg">
-        <CardContent className="p-6">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            <div>
-              <div className="text-2xl font-bold text-foreground">{campaign?.name || 'Demo Campaign'}</div>
-              <div className="text-sm text-muted-foreground">{campaign?.advertiser || 'TechFlow Inc.'}</div>
-            </div>
-            <div>
-              <div className="text-sm text-muted-foreground">Videos Analyzed</div>
-              <div className="text-2xl font-bold text-foreground">{campaign?.videos?.length || 1}</div>
-            </div>
-            <div>
-              <div className="text-sm text-muted-foreground">Audience Segments</div>
-              <div className="text-2xl font-bold text-foreground">{insights.audiences?.length || 0}</div>
-            </div>
-            <div>
-              <div className="text-sm text-muted-foreground">Content Profiles</div>
-              <div className="text-2xl font-bold text-foreground">{insights.content?.length || 0}</div>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Audience Recommendations */}
-      <Card className="mb-8 card-shadow-lg">
-        <CardContent className="p-6">
-          <div className="flex justify-between items-center mb-6">
-            <h3 className="text-2xl font-semibold text-foreground">
-              <Users className="w-5 h-5 mr-2 inline text-primary" />
-              Recommended Audience Segments
-            </h3>
-            <Button variant="outline" size="sm" onClick={handleExportAudiences}>
+          <div className="flex space-x-3">
+            <Button variant="outline" onClick={handleExportAudiences}>
               <Download className="w-4 h-4 mr-2" />
-              Export Audiences CSV
+              Export All
+            </Button>
+            <Button onClick={handleShareInsights}>
+              <Share className="w-4 h-4 mr-2" />
+              Share
             </Button>
           </div>
+        </div>
+        
+        {/* Campaign Stats */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <Card className="bg-card border border-border">
+            <CardContent className="p-4 text-center">
+              <div className="text-2xl font-bold text-foreground">{videos.length}</div>
+              <div className="text-sm text-muted-foreground">Videos</div>
+            </CardContent>
+          </Card>
+          <Card className="bg-card border border-border">
+            <CardContent className="p-4 text-center">
+              <div className="text-2xl font-bold text-primary">{insights.audiences?.length || 0}</div>
+              <div className="text-sm text-muted-foreground">Audiences</div>
+            </CardContent>
+          </Card>
+          <Card className="bg-card border border-border">
+            <CardContent className="p-4 text-center">
+              <div className="text-2xl font-bold text-secondary">{insights.content?.length || 0}</div>
+              <div className="text-sm text-muted-foreground">Content Profiles</div>
+            </CardContent>
+          </Card>
+          <Card className="bg-card border border-border">
+            <CardContent className="p-4 text-center">
+              <div className="text-2xl font-bold text-green-600">94%</div>
+              <div className="text-sm text-muted-foreground">AI Confidence</div>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* Video Creative Section */}
+      <Card className="mb-8 bg-gradient-to-r from-primary/5 to-secondary/5 border-primary/20">
+        <CardHeader className="pb-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-4">
+              <div className="p-2 bg-primary/10 rounded-lg">
+                <Video className="w-6 h-6 text-primary" />
+              </div>
+              <div>
+                <CardTitle className="text-xl text-foreground">Video Creative Analysis</CardTitle>
+                <p className="text-muted-foreground">Select a video to view corresponding insights</p>
+              </div>
+            </div>
+            {videos.length > 1 && (
+              <div className="flex items-center space-x-2">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={previousVideo}
+                  disabled={videos.length <= 1}
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </Button>
+                <span className="text-sm text-muted-foreground">
+                  {selectedVideoIndex + 1} of {videos.length}
+                </span>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={nextVideo}
+                  disabled={videos.length <= 1}
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </Button>
+              </div>
+            )}
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="flex items-start space-x-6">
+            {/* Video Preview */}
+            <div className="flex-shrink-0">
+              <div className="w-48 h-32 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg overflow-hidden relative">
+                <div className="absolute inset-0 bg-black/20"></div>
+                <div className="relative z-10 flex flex-col items-center justify-center text-white h-full">
+                  <Video className="w-8 h-8 mb-2" />
+                  <div className="text-xs font-bold tracking-wide">DEMO</div>
+                </div>
+                <div className="absolute inset-0 flex items-center justify-center hover:bg-black/20 transition-colors">
+                  <div className="bg-white/20 backdrop-blur-sm rounded-full p-2">
+                    <Play className="w-4 h-4 text-white fill-white" />
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            {/* Video Details */}
+            <div className="flex-1">
+              <h3 className="text-xl font-semibold text-foreground mb-2">
+                {currentVideo?.fileName || 'TechFlow_User_Testimonials_30s.mp4'}
+              </h3>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                <div>
+                  <span className="text-muted-foreground">Duration:</span>
+                  <div className="font-medium text-foreground">{currentVideo?.duration || '30s'}</div>
+                </div>
+                <div>
+                  <span className="text-muted-foreground">Resolution:</span>
+                  <div className="font-medium text-foreground">{currentVideo?.resolution || '1920x1080'}</div>
+                </div>
+                <div>
+                  <span className="text-muted-foreground">File Size:</span>
+                  <div className="font-medium text-foreground">{currentVideo?.fileSize ? (parseInt(currentVideo.fileSize) / (1024*1024)).toFixed(1) + ' MB' : '24.4 MB'}</div>
+                </div>
+                <div>
+                  <span className="text-muted-foreground">Format:</span>
+                  <div className="font-medium text-foreground">MP4</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Insights Tabs */}
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+        <TabsList className="grid w-full grid-cols-2 mb-8">
+          <TabsTrigger value="audience" className="text-lg py-3">
+            <Users className="w-5 h-5 mr-2" />
+            Audience Segments
+          </TabsTrigger>
+          <TabsTrigger value="content" className="text-lg py-3">
+            <FileText className="w-5 h-5 mr-2" />
+            Content Recommendations
+          </TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="audience" className="space-y-6">
+          <div className="flex justify-between items-center">
+            <h2 className="text-2xl font-semibold text-foreground">Recommended Audience Segments</h2>
+            <Button variant="outline" onClick={handleExportAudiences}>
+              <Download className="w-4 h-4 mr-2" />
+              Export CSV
+            </Button>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
             {insights.audiences?.map((audience: any, index: number) => (
               <AudienceCard
                 key={index}
@@ -347,19 +458,17 @@ export default function Insights() {
               />
             ))}
           </div>
-        </CardContent>
-      </Card>
+        </TabsContent>
 
-      {/* Content Profile Table */}
-      <Card className="mb-8 card-shadow-lg">
-        <CardContent className="p-6">
-          <div className="flex justify-between items-center mb-6">
-            <h3 className="text-2xl font-semibold text-foreground">
-              <FileText className="w-5 h-5 mr-2 inline text-secondary" />
-              Content Profile Recommendations
-            </h3>
+        <TabsContent value="content" className="space-y-6">
+          <div className="flex justify-between items-center">
+            <h2 className="text-2xl font-semibold text-foreground">Content Profile Recommendations</h2>
+            <Button variant="outline" onClick={handleExportContent}>
+              <Download className="w-4 h-4 mr-2" />
+              Export CSV
+            </Button>
           </div>
-
+          
           <ContentProfileTable
             profiles={insights.content || []}
             onExportCSV={handleExportContent}
@@ -372,8 +481,8 @@ export default function Insights() {
               navigator.clipboard.writeText(JSON.stringify(profile, null, 2));
             }}
           />
-        </CardContent>
-      </Card>
+        </TabsContent>
+      </Tabs>
     </main>
   );
 }

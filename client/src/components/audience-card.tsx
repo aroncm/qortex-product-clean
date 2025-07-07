@@ -32,58 +32,65 @@ export default function AudienceCard({
   const getMatchColor = (level: string) => {
     switch (level) {
       case "High Match":
-        return "bg-green-100 text-green-800";
+        return "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300";
       case "Medium Match":
-        return "bg-yellow-100 text-yellow-800";
+        return "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300";
       case "Low Match":
-        return "bg-red-100 text-red-800";
+        return "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300";
       default:
-        return "bg-gray-100 text-gray-800";
+        return "bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-300";
     }
   };
 
   const getIconColor = (level: string) => {
     switch (level) {
       case "High Match":
-        return "text-green-600 bg-green-100";
+        return "text-green-600 bg-green-100 dark:text-green-400 dark:bg-green-900/30";
       case "Medium Match":
-        return "text-yellow-600 bg-yellow-100";
+        return "text-yellow-600 bg-yellow-100 dark:text-yellow-400 dark:bg-yellow-900/30";
       case "Low Match":
-        return "text-red-600 bg-red-100";
+        return "text-red-600 bg-red-100 dark:text-red-400 dark:bg-red-900/30";
       default:
-        return "text-gray-600 bg-gray-100";
+        return "text-gray-600 bg-gray-100 dark:text-gray-400 dark:bg-gray-800";
     }
   };
 
   return (
-    <Card className="hover:shadow-md transition-shadow">
-      <CardContent className="p-5">
-        <div className="flex items-start justify-between mb-3">
-          <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${getIconColor(matchLevel)}`}>
-            <IconComponent className="w-5 h-5" />
+    <Card className="card-shadow hover:shadow-lg transition-all duration-200 border-border bg-card">
+      <CardContent className="p-6">
+        <div className="flex items-center justify-between mb-4">
+          <div className={`p-3 rounded-lg ${getIconColor(matchLevel)}`}>
+            <IconComponent className="w-6 h-6" />
           </div>
-          <Badge className={`text-xs font-medium ${getMatchColor(matchLevel)}`}>
+          <Badge className={`${getMatchColor(matchLevel)} font-medium border-0`}>
             {matchLevel}
           </Badge>
         </div>
         
-        <h4 className="font-semibold text-gray-900 mb-2">{name}</h4>
-        <p className="text-sm text-gray-600 mb-3">{rationale}</p>
+        <h3 className="text-lg font-semibold text-foreground mb-3 leading-tight">{name}</h3>
         
-        {demographics && (
-          <div className="text-xs text-gray-500 mb-3">
-            <span className="font-medium">Demographics:</span> {demographics}
+        <div className="space-y-3">
+          <div>
+            <h4 className="text-sm font-medium text-muted-foreground mb-1">Rationale</h4>
+            <p className="text-sm text-foreground leading-relaxed">{rationale}</p>
           </div>
+          
+          <div>
+            <h4 className="text-sm font-medium text-muted-foreground mb-1">Demographics</h4>
+            <p className="text-sm text-foreground leading-relaxed">{demographics}</p>
+          </div>
+        </div>
+
+        {onExport && (
+          <Button
+            variant="outline"
+            size="sm"
+            className="w-full mt-4"
+            onClick={onExport}
+          >
+            Export Details
+          </Button>
         )}
-        
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={onExport}
-          className="w-full text-xs bg-gray-50 hover:bg-gray-100 text-gray-700"
-        >
-          View Details
-        </Button>
       </CardContent>
     </Card>
   );
