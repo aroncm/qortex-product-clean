@@ -12,6 +12,7 @@ interface UploadedFile {
   duration?: string;
   resolution?: string;
   url?: string;
+  uploading?: boolean;
 }
 
 interface FileUploadProps {
@@ -87,6 +88,22 @@ export default function FileUpload({ campaignId, uploadedFiles, onFilesChange }:
           continue;
         }
 
+        // Create preview URL immediately for local preview
+        const previewUrl = URL.createObjectURL(file);
+        
+        // Add file to UI immediately with preview
+        const tempFile = {
+          id: `temp_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+          fileName: file.name,
+          fileSize: formatFileSize(file.size),
+          duration: undefined,
+          resolution: undefined,
+          url: previewUrl,
+          uploading: true,
+        };
+        
+        onFilesChange([...uploadedFiles, tempFile]);
+
         const formData = new FormData();
         formData.append('video', file);
 
@@ -98,14 +115,20 @@ export default function FileUpload({ campaignId, uploadedFiles, onFilesChange }:
 
         const uploadedFile = await response.json();
         
-        onFilesChange([...uploadedFiles, {
-          id: uploadedFile.id,
-          fileName: uploadedFile.fileName,
-          fileSize: formatFileSize(parseInt(uploadedFile.fileSize)),
-          duration: uploadedFile.duration ? `${Math.round(parseFloat(uploadedFile.duration))}s` : undefined,
-          resolution: uploadedFile.resolution,
-          url: URL.createObjectURL(file), // Add preview URL for uploaded files
-        }]);
+        // Update the temp file with real data
+        onFilesChange(prev => prev.map(f => 
+          f.id === tempFile.id 
+            ? {
+                id: uploadedFile.id,
+                fileName: uploadedFile.fileName,
+                fileSize: formatFileSize(parseInt(uploadedFile.fileSize)),
+                duration: uploadedFile.duration ? `${Math.round(parseFloat(uploadedFile.duration))}s` : undefined,
+                resolution: uploadedFile.resolution,
+                url: previewUrl, // Keep the preview URL
+                uploading: false,
+              }
+            : f
+        ));
 
         toast({
           title: "Upload successful",
@@ -171,18 +194,28 @@ export default function FileUpload({ campaignId, uploadedFiles, onFilesChange }:
                       {file.url ? (
                         <>
                           <video
+                            key={file.url} // Force re-render when URL changes
                             src={file.url}
                             className="w-full h-full object-cover"
                             muted
                             preload="metadata"
-                            onLoadedData={(e) => {
+                            playsInline
+                            onLoadedMetadata={(e) => {
                               // Set current time to get first frame as thumbnail
-                              e.currentTarget.currentTime = 1;
+                              e.currentTarget.currentTime = 0.5;
+                            }}
+                            onError={() => {
+                              console.log('Video load error for:', file.fileName);
                             }}
                           />
-                          <div className="absolute inset-0 flex items-center justify-center bg-black/20">
-                            <Play className="w-4 h-4 text-white" />
+                          <div className="absolute inset-0 flex items-center justify-center bg-black/20 hover:bg-black/40 transition-colors">
+                            <Play className="w-4 h-4 text-white drop-shadow-sm" />
                           </div>
+                          {file.uploading && (
+                            <div className="absolute top-1 right-1">
+                              <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div>
+                            </div>
+                          )}
                         </>
                       ) : (
                         <div className="w-full h-full bg-muted flex items-center justify-center">
