@@ -41,14 +41,16 @@ export default function FileUpload({ campaignId, uploadedFiles, onFilesChange }:
     setIsDragging(false);
     const files = Array.from(e.dataTransfer.files);
     handleFiles(files);
-  }, []);
+  }, [handleFiles]);
 
   const handleFileSelect = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []);
     handleFiles(files);
-  }, []);
+    // Reset the input value to allow selecting the same file again
+    e.target.value = '';
+  }, [handleFiles]);
 
-  const handleFiles = async (files: File[]) => {
+  const handleFiles = useCallback(async (files: File[]) => {
     const videoFiles = files.filter(file => file.type.startsWith('video/'));
     
     // Check if adding these files would exceed the 5-video limit
@@ -144,7 +146,7 @@ export default function FileUpload({ campaignId, uploadedFiles, onFilesChange }:
     } finally {
       setUploading(false);
     }
-  };
+  }, [campaignId, uploadedFiles, onFilesChange, toast]);
 
   const handleDeleteFile = async (fileId: string) => {
     try {

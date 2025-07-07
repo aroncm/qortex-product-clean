@@ -108,7 +108,8 @@ export default function Planning() {
     
     const subscription = form.watch((data) => {
       const timeout = setTimeout(() => {
-        if (data.name && data.advertiser) {
+        if (data.name && data.advertiser && currentStep === 1) {
+          // Only auto-save when on step 1 to prevent interference with file uploads
           if (campaignId) {
             updateCampaignMutation.mutate(data);
           } else {
@@ -120,7 +121,7 @@ export default function Planning() {
       return () => clearTimeout(timeout);
     });
     return () => subscription.unsubscribe();
-  }, [form.watch, campaignId]);
+  }, [form.watch, campaignId, currentStep]);
 
   const onNext = async () => {
     if (currentStep === 1) {
@@ -260,6 +261,7 @@ export default function Planning() {
                       size="sm"
                       onClick={() => {
                         form.reset();
+                        setCurrentStep(1); // Ensure we stay on step 1 when clearing
                         toast({
                           title: "Form cleared",
                           description: "All campaign details have been cleared.",
