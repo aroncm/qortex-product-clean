@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { useLocation } from "wouter";
-import { Download, Share, Users, FileText } from "lucide-react";
+import { useLocation, Link } from "wouter";
+import { Download, Share, Users, FileText, AlertTriangle, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
@@ -11,6 +11,35 @@ export default function Insights() {
   const [location] = useLocation();
   const campaignId = location.split('/')[2]; // Extract from /insights/:campaignId
   const { toast } = useToast();
+
+  // Show error state if no campaign ID is provided
+  if (!campaignId) {
+    return (
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <Card className="bg-destructive/10 border-destructive/20">
+          <CardContent className="pt-6">
+            <div className="flex items-center space-x-3 mb-4">
+              <AlertTriangle className="h-8 w-8 text-destructive" />
+              <div>
+                <h2 className="text-xl font-semibold text-foreground">Insights Not Available</h2>
+                <p className="text-muted-foreground">
+                  No campaign found. Please create a campaign, upload videos, and run analysis first.
+                </p>
+              </div>
+            </div>
+            <div className="flex space-x-3">
+              <Link href="/">
+                <Button className="flex items-center space-x-2">
+                  <ArrowLeft className="h-4 w-4" />
+                  <span>Go to Campaign Inputs</span>
+                </Button>
+              </Link>
+            </div>
+          </CardContent>
+        </Card>
+      </main>
+    );
+  }
 
   const { data: campaign, isLoading: campaignLoading, error: campaignError } = useQuery({
     queryKey: ['/api/campaigns', campaignId],

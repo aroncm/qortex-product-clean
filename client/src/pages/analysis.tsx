@@ -1,12 +1,44 @@
 import { useEffect } from "react";
-import { useLocation } from "wouter";
+import { useLocation, Link } from "wouter";
 import { useWebSocket } from "@/lib/websocket";
+import { AlertTriangle, ArrowLeft } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import ProgressBar from "@/components/progress-bar";
 
 export default function Analysis() {
   const [location, setLocation] = useLocation();
   const campaignId = location.split('/')[2]; // Extract from /analysis/:campaignId
   const { progress, isConnected } = useWebSocket(campaignId);
+
+  // Show error state if no campaign ID is provided
+  if (!campaignId) {
+    return (
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <Card className="bg-destructive/10 border-destructive/20">
+          <CardContent className="pt-6">
+            <div className="flex items-center space-x-3 mb-4">
+              <AlertTriangle className="h-8 w-8 text-destructive" />
+              <div>
+                <h2 className="text-xl font-semibold text-foreground">Analysis Not Available</h2>
+                <p className="text-muted-foreground">
+                  No campaign found. Please create a campaign and upload videos first.
+                </p>
+              </div>
+            </div>
+            <div className="flex space-x-3">
+              <Link href="/">
+                <Button className="flex items-center space-x-2">
+                  <ArrowLeft className="h-4 w-4" />
+                  <span>Go to Campaign Inputs</span>
+                </Button>
+              </Link>
+            </div>
+          </CardContent>
+        </Card>
+      </main>
+    );
+  }
 
   const analysisSteps = [
     {
@@ -66,8 +98,8 @@ export default function Analysis() {
   return (
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div className="mb-8">
-        <h2 className="text-3xl font-bold text-gray-900 mb-2">AI Analysis in Progress</h2>
-        <p className="text-gray-600">
+        <h2 className="text-3xl font-bold text-foreground mb-2">AI Analysis in Progress</h2>
+        <p className="text-muted-foreground">
           Our AI is analyzing your videos and brand brief to generate actionable insights.
         </p>
       </div>
@@ -80,39 +112,43 @@ export default function Analysis() {
 
       {/* Processing Details */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-          <h4 className="text-md font-semibold text-gray-900 mb-4">
-            Video Analysis Status
-          </h4>
-          <div className="space-y-3">
-            <div className="text-sm text-gray-600">
-              Current step: {progress?.message || "Initializing..."}
+        <Card>
+          <CardContent className="p-6">
+            <h4 className="text-md font-semibold text-foreground mb-4">
+              Video Analysis Status
+            </h4>
+            <div className="space-y-3">
+              <div className="text-sm text-muted-foreground">
+                Current step: {progress?.message || "Initializing..."}
+              </div>
+              <div className="text-sm text-muted-foreground">
+                Connection status: {isConnected ? "Connected" : "Disconnected"}
+              </div>
             </div>
-            <div className="text-sm text-gray-500">
-              Connection status: {isConnected ? "Connected" : "Disconnected"}
-            </div>
-          </div>
-        </div>
+          </CardContent>
+        </Card>
 
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-          <h4 className="text-md font-semibold text-gray-900 mb-4">
-            AI Processing Stats
-          </h4>
-          <div className="space-y-3">
-            <div className="flex justify-between text-sm">
-              <span className="text-gray-600">Processing Stage</span>
-              <span className="font-medium">{progress?.step || "Starting"}</span>
+        <Card>
+          <CardContent className="p-6">
+            <h4 className="text-md font-semibold text-foreground mb-4">
+              AI Processing Stats
+            </h4>
+            <div className="space-y-3">
+              <div className="flex justify-between text-sm">
+                <span className="text-muted-foreground">Processing Stage</span>
+                <span className="font-medium text-foreground">{progress?.step || "Starting"}</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span className="text-muted-foreground">Progress</span>
+                <span className="font-medium text-foreground">{progress?.progress || 0}%</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span className="text-muted-foreground">Campaign ID</span>
+                <span className="font-medium text-foreground text-xs">{campaignId}</span>
+              </div>
             </div>
-            <div className="flex justify-between text-sm">
-              <span className="text-gray-600">Progress</span>
-              <span className="font-medium">{progress?.progress || 0}%</span>
-            </div>
-            <div className="flex justify-between text-sm">
-              <span className="text-gray-600">Campaign ID</span>
-              <span className="font-medium text-xs">{campaignId}</span>
-            </div>
-          </div>
-        </div>
+          </CardContent>
+        </Card>
       </div>
 
       {progress?.step === "error" && (

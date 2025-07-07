@@ -48,6 +48,21 @@ export default function FileUpload({ campaignId, uploadedFiles, onFilesChange }:
   const handleFiles = async (files: File[]) => {
     const videoFiles = files.filter(file => file.type.startsWith('video/'));
     
+    // Check if adding these files would exceed the 5-video limit
+    if (uploadedFiles.length + videoFiles.length > 5) {
+      toast({
+        title: "Upload Limit Reached",
+        description: "You have reached your allotted preview limit. Contact Qortex Customer Success to learn about our subscription and data licensing options.",
+        variant: "destructive",
+        action: (
+          <a href="mailto:support@qortex.ai" className="text-primary underline text-sm">
+            Contact Support
+          </a>
+        ),
+      });
+      return;
+    }
+    
     if (videoFiles.length === 0) {
       toast({
         title: "Invalid files",
@@ -131,30 +146,39 @@ export default function FileUpload({ campaignId, uploadedFiles, onFilesChange }:
   };
 
   return (
-    <div>
-      <label className="block text-sm font-medium text-gray-700 mb-2">Video Creatives *</label>
-      <p className="text-sm text-gray-500 mb-4">
-        Upload your video creatives. Our AI will transcribe audio and analyze visual elements to generate insights.
-      </p>
+    <div className="space-y-6">
+      <div className="flex justify-between items-center">
+        <div>
+          <label className="block text-sm font-medium text-foreground mb-2">Video Creative Uploads *</label>
+          <p className="text-sm text-muted-foreground">
+            Upload your video creatives. Our AI will transcribe audio and analyze visual elements to generate insights.
+          </p>
+        </div>
+        <div className="text-sm text-muted-foreground">
+          {uploadedFiles.length}/5 videos uploaded
+        </div>
+      </div>
       
       {/* File Upload Zone */}
       <div
         className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors ${
           isDragging
             ? "border-primary bg-primary/5"
-            : "border-gray-300 hover:border-primary/50"
+            : uploadedFiles.length > 0
+            ? "border-green-500 bg-green-500/5"
+            : "border-border bg-muted/50 hover:border-primary/50"
         }`}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
       >
         <div className="mb-4">
-          <CloudUpload className="mx-auto h-12 w-12 text-gray-400" />
+          <CloudUpload className="mx-auto h-12 w-12 text-muted-foreground" />
         </div>
-        <p className="text-lg font-medium text-gray-700 mb-2">
+        <p className="text-lg font-medium text-foreground mb-2">
           Drag and drop video files here
         </p>
-        <p className="text-sm text-gray-500 mb-4">or click to browse</p>
+        <p className="text-sm text-muted-foreground mb-4">or click to browse</p>
         <input
           type="file"
           id="video-upload"
@@ -162,17 +186,17 @@ export default function FileUpload({ campaignId, uploadedFiles, onFilesChange }:
           accept="video/*"
           className="hidden"
           onChange={handleFileSelect}
-          disabled={uploading}
+          disabled={uploading || uploadedFiles.length >= 5}
         />
         <Button
           onClick={() => document.getElementById('video-upload')?.click()}
-          disabled={uploading}
+          disabled={uploading || uploadedFiles.length >= 5}
         >
           <CloudUpload className="w-4 h-4 mr-2" />
-          {uploading ? "Uploading..." : "Select Videos"}
+          {uploading ? "Uploading..." : uploadedFiles.length >= 5 ? "Limit Reached" : "Select Videos"}
         </Button>
-        <p className="text-xs text-gray-400 mt-2">
-          Supports MP4, MOV, AVI up to 500MB each
+        <p className="text-xs text-muted-foreground mt-2">
+          Supports MP4, MOV, AVI up to 500MB each • {5 - uploadedFiles.length} uploads remaining
         </p>
       </div>
 
@@ -182,13 +206,13 @@ export default function FileUpload({ campaignId, uploadedFiles, onFilesChange }:
           {uploadedFiles.map((file) => (
             <div
               key={file.id}
-              className="flex items-center justify-between p-3 bg-gray-50 rounded-md border"
+              className="flex items-center justify-between p-3 bg-muted/50 rounded-md border border-border"
             >
               <div className="flex items-center space-x-3">
                 <Video className="h-5 w-5 text-primary" />
                 <div>
-                  <p className="text-sm font-medium text-gray-900">{file.fileName}</p>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-sm font-medium text-foreground">{file.fileName}</p>
+                  <p className="text-xs text-muted-foreground">
                     {file.fileSize}
                     {file.duration && ` • ${file.duration}`}
                     {file.resolution && ` • ${file.resolution}`}
@@ -196,7 +220,7 @@ export default function FileUpload({ campaignId, uploadedFiles, onFilesChange }:
                 </div>
               </div>
               <div className="flex items-center space-x-2">
-                <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-500/10 text-green-400">
                   <Check className="w-3 h-3 mr-1" />
                   Uploaded
                 </span>
@@ -204,7 +228,7 @@ export default function FileUpload({ campaignId, uploadedFiles, onFilesChange }:
                   variant="ghost"
                   size="sm"
                   onClick={() => handleDeleteFile(file.id)}
-                  className="text-gray-400 hover:text-red-500"
+                  className="text-muted-foreground hover:text-destructive"
                 >
                   <Trash2 className="w-4 h-4" />
                 </Button>

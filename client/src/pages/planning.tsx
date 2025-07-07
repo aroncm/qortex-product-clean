@@ -124,14 +124,9 @@ export default function Planning() {
 
   const onNext = async () => {
     if (currentStep === 1) {
-      const step1Valid = await form.trigger(['name', 'advertiser', 'objective', 'flightStart', 'flightEnd']);
+      const step1Valid = await form.trigger(['name', 'advertiser', 'objective', 'flightStart', 'flightEnd', 'brandBrief']);
       if (step1Valid) {
         setCurrentStep(2);
-      }
-    } else if (currentStep === 2) {
-      const step2Valid = await form.trigger(['brandBrief']);
-      if (step2Valid) {
-        setCurrentStep(3);
       }
     }
   };
@@ -143,19 +138,14 @@ export default function Planning() {
   const canProceed = (): boolean => {
     switch (currentStep) {
       case 1:
-        const { name, advertiser, objective, flightStart, flightEnd } = form.getValues();
-        const step1Valid = Boolean(name && advertiser && objective && flightStart && flightEnd);
-        console.log('Step 1 validation:', { name, advertiser, objective, flightStart, flightEnd, valid: step1Valid });
+        const { name, advertiser, objective, flightStart, flightEnd, brandBrief } = form.getValues();
+        const step1Valid = Boolean(name && advertiser && objective && flightStart && flightEnd && brandBrief);
+        console.log('Step 1 validation:', { name, advertiser, objective, flightStart, flightEnd, brandBrief: brandBrief?.substring(0, 50) + '...', valid: step1Valid });
         return step1Valid;
       case 2:
-        const brandBrief = form.getValues().brandBrief;
-        const step2Valid = Boolean(brandBrief && brandBrief.length > 0);
-        console.log('Step 2 validation:', { brandBrief: brandBrief?.substring(0, 50) + '...', valid: step2Valid });
+        const step2Valid = Boolean(uploadedFiles && uploadedFiles.length > 0);
+        console.log('Step 2 validation:', { uploadedFiles: uploadedFiles.length, valid: step2Valid });
         return step2Valid;
-      case 3:
-        const step3Valid = Boolean(uploadedFiles && uploadedFiles.length > 0);
-        console.log('Step 3 validation:', { uploadedFiles: uploadedFiles.length, valid: step3Valid });
-        return step3Valid;
       default:
         return false;
     }
@@ -183,15 +173,15 @@ export default function Planning() {
   return (
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div className="mb-8">
-        <h2 className="text-3xl font-bold text-gray-900 mb-2">Campaign Planning</h2>
-        <p className="text-gray-600">
+        <h2 className="text-3xl font-bold text-foreground mb-2">Campaign Planning</h2>
+        <p className="text-muted-foreground">
           Create a new campaign and upload your video creatives for AI-powered insights.
         </p>
         
         {/* Demo Data Link */}
-        <div className="mt-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
-          <h3 className="text-sm font-medium text-blue-900 mb-2">Try the Demo</h3>
-          <p className="text-sm text-blue-700 mb-3">
+        <div className="mt-4 p-4 bg-primary/10 border border-primary/20 rounded-lg">
+          <h3 className="text-sm font-medium text-foreground mb-2">Try the Demo</h3>
+          <p className="text-sm text-muted-foreground mb-3">
             See a complete example with sample video analysis and AI-generated insights.
           </p>
           <div className="flex space-x-3">
@@ -229,7 +219,7 @@ export default function Planning() {
                   description: "Sample campaign data has been loaded into the form.",
                 });
               }}
-              className="text-green-700 border-green-300 hover:bg-green-100"
+              className="bg-green-500 hover:bg-green-600 text-white border-green-500"
             >
               Load Demo Data
             </Button>
@@ -243,7 +233,7 @@ export default function Planning() {
         onNext={onNext}
         onPrevious={onPrevious}
         canProceed={canProceed()}
-        isLastStep={currentStep === 3}
+        isLastStep={currentStep === 2}
         onGenerateInsights={onGenerateInsights}
       />
 
@@ -312,69 +302,76 @@ export default function Planning() {
                     name="budget"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Budget (USD)</FormLabel>
+                        <FormLabel>Media Budget (USD)</FormLabel>
                         <FormControl>
-                          <Input type="number" placeholder="100000" {...field} />
+                          <Input 
+                            type="text" 
+                            placeholder="$250,000" 
+                            {...field}
+                            onChange={(e) => {
+                              const value = e.target.value.replace(/[^\d]/g, '');
+                              const formatted = value ? `$${parseInt(value).toLocaleString()}` : '';
+                              field.onChange(value);
+                              e.target.value = formatted;
+                            }}
+                          />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
                   />
 
-                  <FormField
-                    control={form.control}
-                    name="flightStart"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Flight Start Date *</FormLabel>
-                        <FormControl>
-                          <Input type="date" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                  <div className="grid grid-cols-2 gap-4">
+                    <FormField
+                      control={form.control}
+                      name="flightStart"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Flight Start Date *</FormLabel>
+                          <FormControl>
+                            <Input type="date" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
 
-                  <FormField
-                    control={form.control}
-                    name="flightEnd"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Flight End Date *</FormLabel>
-                        <FormControl>
-                          <Input type="date" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-              )}
+                    <FormField
+                      control={form.control}
+                      name="flightEnd"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Flight End Date *</FormLabel>
+                          <FormControl>
+                            <Input type="date" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
 
-              {/* Step 2: Brand Brief */}
-              {currentStep === 2 && (
-                <div>
                   <FormField
                     control={form.control}
                     name="brandBrief"
                     render={({ field }) => (
-                      <FormItem>
+                      <FormItem className="col-span-2">
                         <FormLabel>Brand Brief *</FormLabel>
-                        <p className="text-sm text-gray-500 mb-4">
+                        <p className="text-sm text-muted-foreground mb-4">
                           Provide detailed information about your brand, target audience, messaging goals, and campaign context.
                         </p>
                         <FormControl>
                           <Textarea
-                            rows={12}
+                            rows={8}
                             placeholder="Describe your brand, target audience, key messages, competitive landscape, and creative direction..."
                             {...field}
                           />
                         </FormControl>
                         <div className="flex justify-between items-center mt-2">
-                          <div className="text-sm text-gray-500">
+                          <div className="text-sm text-muted-foreground">
                             AI analysis will use this brief to generate targeted insights
                           </div>
-                          <div className="text-sm text-gray-500">
+                          <div className="text-sm text-muted-foreground">
                             {field.value?.split(' ').length || 0} words
                           </div>
                         </div>
@@ -385,15 +382,15 @@ export default function Planning() {
                 </div>
               )}
 
-              {/* Step 3: Video Upload */}
-              {currentStep === 3 && (
+              {/* Step 2: Video Creative Uploads */}
+              {currentStep === 2 && (
                 <div>
                   {/* Debug info */}
-                  <div className="mb-4 p-3 bg-gray-100 rounded text-sm">
+                  <div className="mb-4 p-3 bg-muted rounded text-sm">
                     <p>Debug: Campaign ID: {campaignId || 'Not set'}</p>
                     <p>Debug: Files uploaded: {uploadedFiles.length}</p>
                     <p>Debug: Can proceed: {canProceed().toString()}</p>
-                    <p>Debug: Is last step: {(currentStep === 3).toString()}</p>
+                    <p>Debug: Is last step: {(currentStep === 2).toString()}</p>
                   </div>
                   
                   {campaignId ? (
@@ -404,7 +401,7 @@ export default function Planning() {
                     />
                   ) : (
                     <div className="text-center py-8">
-                      <p className="text-gray-500">Creating campaign...</p>
+                      <p className="text-muted-foreground">Creating campaign...</p>
                     </div>
                   )}
                 </div>

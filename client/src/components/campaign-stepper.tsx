@@ -13,8 +13,7 @@ interface CampaignStepperProps {
 
 const steps = [
   { number: 1, title: "Campaign Details" },
-  { number: 2, title: "Brand Brief" },
-  { number: 3, title: "Video Upload" },
+  { number: 2, title: "Video Creative Uploads" },
 ];
 
 export default function CampaignStepper({
@@ -26,7 +25,7 @@ export default function CampaignStepper({
   onGenerateInsights,
 }: CampaignStepperProps) {
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 mb-8">
+    <div className="bg-card rounded-lg shadow-sm border border-border mb-8">
       <div className="p-6">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center space-x-4">
@@ -37,10 +36,10 @@ export default function CampaignStepper({
                 }`}>
                   <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
                     step.number === currentStep
-                      ? "bg-primary text-white"
+                      ? "bg-primary text-primary-foreground"
                       : step.number < currentStep
                       ? "bg-green-500 text-white"
-                      : "bg-gray-300 text-gray-500"
+                      : "bg-muted text-muted-foreground"
                   }`}>
                     {step.number < currentStep ? (
                       <Check className="w-4 h-4" />
