@@ -430,12 +430,15 @@ export default function Planning() {
               {currentStep === 2 && (
                 <div>
                   {console.log('Step 2 - campaignId:', campaignId, 'uploadedFiles:', uploadedFiles.length)}
+                  <h4 className="text-lg font-medium text-foreground mb-4">Video Creative Uploads</h4>
                   {campaignId ? (
-                    <FileUpload
-                      campaignId={campaignId}
-                      uploadedFiles={uploadedFiles}
-                      onFilesChange={setUploadedFiles}
-                    />
+                    <div>
+                      <p className="text-sm text-muted-foreground mb-4">Campaign ID: {campaignId}</p>
+                      <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+                        <p className="text-gray-600">File upload component would go here</p>
+                        <p className="text-sm text-gray-500 mt-2">Debugging: {uploadedFiles.length} files uploaded</p>
+                      </div>
+                    </div>
                   ) : (
                     <div className="text-center py-8">
                       <p className="text-muted-foreground">Creating campaign...</p>
