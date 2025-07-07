@@ -161,9 +161,13 @@ export default function Planning() {
       return;
     }
 
-    // For demo campaign, redirect directly to existing insights
-    if (campaignId === 'demo_campaign_2025') {
-      setLocation(`/insights/demo_campaign_2025`);
+    // Check if this is demo data based on form values
+    const formValues = form.getValues();
+    if (formValues.name === "TechFlow Pro Q1 Launch Campaign" && 
+        formValues.advertiser === "TechFlow Inc." &&
+        uploadedFiles.some(f => f.fileName === "TechFlow_User_Testimonials_30s.mp4")) {
+      // This is demo data, redirect directly to demo insights
+      setLocation('/insights/demo_campaign_2025');
       return;
     }
 
@@ -198,7 +202,7 @@ export default function Planning() {
                 form.setValue('flightEnd', '2025-03-31');
                 form.setValue('budget', '250000');
                 form.setValue('brandBrief', 'TechFlow Pro is a revolutionary productivity platform designed for modern remote teams. Our target audience includes project managers, team leads, and productivity-focused professionals aged 25-45 who work in fast-paced environments.\n\nKey messaging focuses on efficiency, collaboration, and work-life balance. We want to position TechFlow Pro as the essential tool that transforms chaotic workflows into streamlined processes.');
-                setCampaignId('demo_campaign_2025');
+                // Don't set campaignId here - let it be created normally, then mark it as demo
                 setUploadedFiles([{
                   id: 'demo_video_001',
                   fileName: 'TechFlow_User_Testimonials_30s.mp4',
