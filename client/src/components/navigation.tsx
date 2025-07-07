@@ -28,7 +28,7 @@ export default function Navigation() {
               <QortexLogo className="h-8 w-8 text-primary mr-3" />
               <div>
                 <h1 className="text-xl font-bold text-foreground">Agentic Video Intelligence</h1>
-                <p className="text-xs text-muted-foreground">Resonance Score Generator</p>
+                <p className="text-xs text-muted-foreground">by Qortex</p>
               </div>
             </div>
             <div className="ml-8">
