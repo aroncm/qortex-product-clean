@@ -104,6 +104,7 @@ export default function FileUpload({ campaignId, uploadedFiles, onFilesChange }:
           fileSize: formatFileSize(parseInt(uploadedFile.fileSize)),
           duration: uploadedFile.duration ? `${Math.round(parseFloat(uploadedFile.duration))}s` : undefined,
           resolution: uploadedFile.resolution,
+          url: URL.createObjectURL(file), // Add preview URL for uploaded files
         }]);
 
         toast({
@@ -125,6 +126,13 @@ export default function FileUpload({ campaignId, uploadedFiles, onFilesChange }:
   const handleDeleteFile = async (fileId: string) => {
     try {
       await apiRequest('DELETE', `/api/assets/${fileId}`);
+      
+      // Clean up blob URL if it exists
+      const fileToDelete = uploadedFiles.find(f => f.id === fileId);
+      if (fileToDelete?.url && fileToDelete.url.startsWith('blob:')) {
+        URL.revokeObjectURL(fileToDelete.url);
+      }
+      
       onFilesChange(uploadedFiles.filter(file => file.id !== fileId));
       toast({
         title: "File deleted",
@@ -159,14 +167,23 @@ export default function FileUpload({ campaignId, uploadedFiles, onFilesChange }:
                 <CardContent className="p-4">
                   <div className="flex items-start space-x-4">
                     {/* Video Preview */}
-                    <div className="flex-shrink-0 w-24 h-16 bg-muted rounded-lg overflow-hidden">
+                    <div className="flex-shrink-0 w-24 h-16 bg-muted rounded-lg overflow-hidden relative">
                       {file.url ? (
-                        <video
-                          src={file.url}
-                          className="w-full h-full object-cover"
-                          muted
-                          preload="metadata"
-                        />
+                        <>
+                          <video
+                            src={file.url}
+                            className="w-full h-full object-cover"
+                            muted
+                            preload="metadata"
+                            onLoadedData={(e) => {
+                              // Set current time to get first frame as thumbnail
+                              e.currentTarget.currentTime = 1;
+                            }}
+                          />
+                          <div className="absolute inset-0 flex items-center justify-center bg-black/20">
+                            <Play className="w-4 h-4 text-white" />
+                          </div>
+                        </>
                       ) : (
                         <div className="w-full h-full bg-muted flex items-center justify-center">
                           <Video className="w-6 h-6 text-muted-foreground" />

@@ -220,7 +220,7 @@ export default function Planning() {
                   fileSize: '24.4 MB',
                   duration: '30s',
                   resolution: '1920x1080',
-                  url: '/placeholder-video.mp4' // Demo video preview
+                  // Demo video - no preview URL needed, will show icon
                 }]);
                 toast({
                   title: "Demo data loaded",
