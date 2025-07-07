@@ -58,11 +58,8 @@ export default function AudienceCard({
   return (
     <Card className="card-shadow hover:shadow-lg transition-all duration-200 border-border bg-card">
       <CardContent className="p-6">
-        <div className="flex items-center justify-between mb-4">
-          <div className={`p-3 rounded-lg ${getIconColor(matchLevel)}`}>
-            <IconComponent className="w-6 h-6" />
-          </div>
-          <Badge className={`${getMatchColor(matchLevel)} font-medium border-0`}>
+        <div className="flex items-center justify-end mb-4">
+          <Badge className={`${getMatchColor(matchLevel)} font-semibold px-3 py-1 text-sm border-0`}>
             {matchLevel}
           </Badge>
         </div>

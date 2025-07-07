@@ -426,12 +426,18 @@ export default function Insights() {
 
       {/* Insights Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <TabsList className="grid w-full grid-cols-2 mb-8">
-          <TabsTrigger value="audience" className="text-lg py-3">
+        <TabsList className="grid w-full grid-cols-2 mb-8 bg-muted p-1 rounded-lg">
+          <TabsTrigger 
+            value="audience" 
+            className="text-lg py-3 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm font-medium"
+          >
             <Users className="w-5 h-5 mr-2" />
-            Audience Segments
+            Audience Recommendations
           </TabsTrigger>
-          <TabsTrigger value="content" className="text-lg py-3">
+          <TabsTrigger 
+            value="content" 
+            className="text-lg py-3 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm font-medium"
+          >
             <FileText className="w-5 h-5 mr-2" />
             Content Recommendations
           </TabsTrigger>
@@ -439,7 +445,7 @@ export default function Insights() {
 
         <TabsContent value="audience" className="space-y-6">
           <div className="flex justify-between items-center">
-            <h2 className="text-2xl font-semibold text-foreground">Recommended Audience Segments</h2>
+            <h2 className="text-2xl font-semibold text-foreground">Audience Recommendations</h2>
             <Button variant="outline" onClick={handleExportAudiences}>
               <Download className="w-4 h-4 mr-2" />
               Export CSV

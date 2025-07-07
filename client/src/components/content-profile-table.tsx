@@ -16,6 +16,7 @@ interface ContentProfile {
   score: number;
   category: string;
   rationale: string;
+  contentPieces?: string[];
 }
 
 interface ContentProfileTableProps {
@@ -82,13 +83,16 @@ export default function ContentProfileTable({
                   </Button>
                 </TableHead>
                 <TableHead className="font-medium text-gray-500 uppercase tracking-wider">
-                  Relevance Score
+                  Resonance Score
                   <Button variant="ghost" size="sm" className="ml-1 p-1">
                     <ArrowUpDown className="w-3 h-3" />
                   </Button>
                 </TableHead>
                 <TableHead className="font-medium text-gray-500 uppercase tracking-wider">
                   Content Category
+                </TableHead>
+                <TableHead className="font-medium text-gray-500 uppercase tracking-wider">
+                  Content Examples
                 </TableHead>
                 <TableHead className="font-medium text-gray-500 uppercase tracking-wider">
                   Rationale
@@ -122,6 +126,22 @@ export default function ContentProfileTable({
                     <Badge className={`text-xs font-medium ${getCategoryColor(profile.category)}`}>
                       {profile.category}
                     </Badge>
+                  </TableCell>
+                  <TableCell>
+                    <div className="text-xs text-gray-600 max-w-sm">
+                      {profile.contentPieces ? (
+                        <ul className="space-y-1">
+                          {profile.contentPieces.slice(0, 3).map((piece, idx) => (
+                            <li key={idx} className="truncate">• {piece}</li>
+                          ))}
+                          {profile.contentPieces.length > 3 && (
+                            <li className="text-gray-500 italic">+{profile.contentPieces.length - 3} more</li>
+                          )}
+                        </ul>
+                      ) : (
+                        <span className="text-gray-400 italic">Content examples not available</span>
+                      )}
+                    </div>
                   </TableCell>
                   <TableCell>
                     <div className="text-sm text-gray-900 max-w-xs">{profile.rationale}</div>

@@ -310,6 +310,39 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (!insight) {
         return res.status(404).json({ message: "Insights not found" });
       }
+      
+      // Enhance demo data with content pieces if it's demo campaign
+      if (campaignId === 'demo_campaign_2025' && insight.content) {
+        insight.content = insight.content.map((item: any, index: number) => ({
+          ...item,
+          contentPieces: index === 0 ? [
+            "YouTube: Productivity Game - Time Management for Professionals",
+            "Website: Harvard Business Review - Productivity Tips",
+            "TV: CNBC's Squawk Box business segments",
+            "Podcast: The Tim Ferriss Show productivity episodes",
+            "LinkedIn Learning productivity courses"
+          ] : index === 1 ? [
+            "YouTube: Slack's official channel collaboration videos",
+            "Website: Atlassian.com team collaboration guides", 
+            "TV: Bloomberg Technology remote work segments",
+            "Podcast: Masters of Scale team building episodes",
+            "Medium articles on distributed team management"
+          ] : index === 2 ? [
+            "YouTube: UI/UX design channels like AJ&Smart",
+            "Website: Dribbble.com design inspiration",
+            "TV: Apple Keynote design presentations",
+            "Instagram: @ui.gradient design inspiration",
+            "Website: Behance product design showcases"
+          ] : [
+            "YouTube: Zapier automation tutorials",
+            "Website: TechCrunch integration announcements",
+            "TV: CNET tech review segments",
+            "Podcast: Software Engineering Daily API episodes",
+            "GitHub integration documentation"
+          ]
+        }));
+      }
+      
       res.json(insight);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch insights" });
