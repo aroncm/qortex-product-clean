@@ -21,15 +21,11 @@ interface ContentProfile {
 
 interface ContentProfileTableProps {
   profiles: ContentProfile[];
-  onExportCSV?: () => void;
-  onCopyJSON?: () => void;
   onExportProfile?: (profile: ContentProfile) => void;
 }
 
 export default function ContentProfileTable({
   profiles,
-  onExportCSV,
-  onCopyJSON,
   onExportProfile,
 }: ContentProfileTableProps) {
   const getScoreColor = (score: number) => {
@@ -53,23 +49,19 @@ export default function ContentProfileTable({
     }
   };
 
+  // Map media channels and platforms for demo data
+  const getMediaChannel = (index: number) => {
+    const channels = ["Web", "CTV", "Mobile", "DOOH"];
+    return channels[index % channels.length];
+  };
+
+  const getPlatform = (index: number) => {
+    const platforms = ["Google DV360", "YouTube", "LinkedIn", "NBC Universal Ads"];
+    return platforms[index % platforms.length];
+  };
+
   return (
     <div className="mb-8">
-      <div className="flex justify-between items-center mb-6">
-        <h3 className="text-xl font-semibold text-gray-900">
-          Content Profile Recommendations
-        </h3>
-        <div className="flex space-x-3">
-          <Button variant="outline" size="sm" onClick={onExportCSV}>
-            <Download className="w-4 h-4 mr-2" />
-            Export CSV
-          </Button>
-          <Button variant="outline" size="sm" onClick={onCopyJSON}>
-            <Copy className="w-4 h-4 mr-2" />
-            Copy JSON
-          </Button>
-        </div>
-      </div>
 
       <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
         <div className="overflow-x-auto">
@@ -92,7 +84,13 @@ export default function ContentProfileTable({
                   Content Category
                 </TableHead>
                 <TableHead className="font-medium text-gray-500 uppercase tracking-wider">
-                  Content Examples
+                  Content Targeting
+                </TableHead>
+                <TableHead className="font-medium text-gray-500 uppercase tracking-wider">
+                  Media Channel
+                </TableHead>
+                <TableHead className="font-medium text-gray-500 uppercase tracking-wider">
+                  Platform
                 </TableHead>
                 <TableHead className="font-medium text-gray-500 uppercase tracking-wider">
                   Rationale
@@ -131,16 +129,26 @@ export default function ContentProfileTable({
                     <div className="text-xs text-gray-600 max-w-sm">
                       {profile.contentPieces ? (
                         <ul className="space-y-1">
-                          {profile.contentPieces.slice(0, 3).map((piece, idx) => (
+                          {profile.contentPieces.slice(0, 2).map((piece, idx) => (
                             <li key={idx} className="truncate">• {piece}</li>
                           ))}
-                          {profile.contentPieces.length > 3 && (
-                            <li className="text-gray-500 italic">+{profile.contentPieces.length - 3} more</li>
+                          {profile.contentPieces.length > 2 && (
+                            <li className="text-gray-500 italic">+{profile.contentPieces.length - 2} more</li>
                           )}
                         </ul>
                       ) : (
                         <span className="text-gray-400 italic">Content examples not available</span>
                       )}
+                    </div>
+                  </TableCell>
+                  <TableCell>
+                    <Badge variant="outline" className="text-xs">
+                      {getMediaChannel(index)}
+                    </Badge>
+                  </TableCell>
+                  <TableCell>
+                    <div className="text-sm text-gray-900 font-medium">
+                      {getPlatform(index)}
                     </div>
                   </TableCell>
                   <TableCell>

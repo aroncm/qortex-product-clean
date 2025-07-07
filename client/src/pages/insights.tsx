@@ -429,14 +429,14 @@ export default function Insights() {
         <TabsList className="grid w-full grid-cols-2 mb-8 bg-muted p-1 rounded-lg">
           <TabsTrigger 
             value="audience" 
-            className="text-lg py-3 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm font-medium"
+            className="text-lg py-3 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-md border-2 data-[state=active]:border-primary font-medium"
           >
             <Users className="w-5 h-5 mr-2" />
             Audience Recommendations
           </TabsTrigger>
           <TabsTrigger 
             value="content" 
-            className="text-lg py-3 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm font-medium"
+            className="text-lg py-3 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-md border-2 data-[state=active]:border-primary font-medium"
           >
             <FileText className="w-5 h-5 mr-2" />
             Content Recommendations
@@ -467,18 +467,10 @@ export default function Insights() {
         </TabsContent>
 
         <TabsContent value="content" className="space-y-6">
-          <div className="flex justify-between items-center">
-            <h2 className="text-2xl font-semibold text-foreground">Content Profile Recommendations</h2>
-            <Button variant="outline" onClick={handleExportContent}>
-              <Download className="w-4 h-4 mr-2" />
-              Export CSV
-            </Button>
-          </div>
+          <h2 className="text-2xl font-semibold text-foreground">Content Recommendations</h2>
           
           <ContentProfileTable
             profiles={insights.content || []}
-            onExportCSV={handleExportContent}
-            onCopyJSON={handleCopyJSON}
             onExportProfile={(profile) => {
               toast({
                 title: "Profile exported",

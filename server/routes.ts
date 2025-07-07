@@ -316,29 +316,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
         insight.content = insight.content.map((item: any, index: number) => ({
           ...item,
           contentPieces: index === 0 ? [
-            "YouTube: Productivity Game - Time Management for Professionals",
-            "Website: Harvard Business Review - Productivity Tips",
-            "TV: CNBC's Squawk Box business segments",
-            "Podcast: The Tim Ferriss Show productivity episodes",
-            "LinkedIn Learning productivity courses"
+            "YouTube: https://youtube.com/c/ProductivityGame - Time Management for Professionals",
+            "Website: https://hbr.org/topic/productivity - Harvard Business Review Productivity Section",
+            "TV: CNBC's Squawk Box morning business segments",
+            "Podcast: https://tim.blog/ - The Tim Ferriss Show productivity episodes",
+            "Website: https://linkedin.com/learning - LinkedIn Learning productivity courses",
+            "Blog: https://zapier.com/blog/productivity - Zapier Productivity Blog"
           ] : index === 1 ? [
-            "YouTube: Slack's official channel collaboration videos",
-            "Website: Atlassian.com team collaboration guides", 
+            "YouTube: https://youtube.com/@slack - Slack's official channel collaboration videos",
+            "Website: https://atlassian.com/team-playbook - Atlassian Team Collaboration Guides", 
             "TV: Bloomberg Technology remote work segments",
-            "Podcast: Masters of Scale team building episodes",
-            "Medium articles on distributed team management"
+            "Podcast: https://mastersofscale.com/ - Masters of Scale team building episodes",
+            "Website: https://medium.com/tag/remote-work - Medium Remote Work Articles",
+            "Platform: https://microsoft.com/teams - Microsoft Teams Resources"
           ] : index === 2 ? [
-            "YouTube: UI/UX design channels like AJ&Smart",
-            "Website: Dribbble.com design inspiration",
+            "YouTube: https://youtube.com/@AJSmart - AJ&Smart UI/UX Design Channel",
+            "Website: https://dribbble.com/shots - Dribbble Design Inspiration",
             "TV: Apple Keynote design presentations",
-            "Instagram: @ui.gradient design inspiration",
-            "Website: Behance product design showcases"
+            "Instagram: https://instagram.com/ui.gradient - @ui.gradient design inspiration",
+            "Website: https://behance.net/galleries/ui-ux - Behance Product Design Showcases",
+            "Platform: https://figma.com/community - Figma Community Resources"
           ] : [
-            "YouTube: Zapier automation tutorials",
-            "Website: TechCrunch integration announcements",
+            "YouTube: https://youtube.com/@zapier - Zapier automation tutorials",
+            "Website: https://techcrunch.com/category/apps/ - TechCrunch App Integration News",
             "TV: CNET tech review segments",
-            "Podcast: Software Engineering Daily API episodes",
-            "GitHub integration documentation"
+            "Podcast: https://softwareengineeringdaily.com/ - Software Engineering Daily API episodes",
+            "Platform: https://github.com/integrations - GitHub Integration Documentation",
+            "Website: https://zapier.com/apps - Zapier App Directory"
           ]
         }));
       }
