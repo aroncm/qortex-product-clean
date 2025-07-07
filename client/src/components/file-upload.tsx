@@ -217,6 +217,18 @@ export default function FileUpload({ campaignId, uploadedFiles, onFilesChange }:
                             </div>
                           )}
                         </>
+                      ) : file.id.startsWith('demo_') ? (
+                        // Demo video preview with gradient background
+                        <div className="w-full h-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center relative">
+                          <div className="absolute inset-0 bg-black/10"></div>
+                          <div className="relative z-10 flex flex-col items-center justify-center">
+                            <Video className="w-4 h-4 text-white mb-1" />
+                            <div className="text-[8px] text-white font-medium">DEMO</div>
+                          </div>
+                          <div className="absolute inset-0 flex items-center justify-center bg-black/20 hover:bg-black/40 transition-colors">
+                            <Play className="w-4 h-4 text-white drop-shadow-sm" />
+                          </div>
+                        </div>
                       ) : (
                         <div className="w-full h-full bg-muted flex items-center justify-center">
                           <Video className="w-6 h-6 text-muted-foreground" />
