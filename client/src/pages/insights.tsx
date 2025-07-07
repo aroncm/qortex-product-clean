@@ -16,22 +16,36 @@ export default function Insights() {
   if (!campaignId) {
     return (
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <Card className="bg-destructive/10 border-destructive/20">
+        <Card className="card-shadow">
           <CardContent className="pt-6">
-            <div className="flex items-center space-x-3 mb-4">
-              <AlertTriangle className="h-8 w-8 text-destructive" />
-              <div>
-                <h2 className="text-2xl font-semibold text-foreground">Insights Not Available</h2>
-                <p className="text-muted-foreground">
-                  No campaign found. Please create a campaign, upload videos, and run analysis first.
+            <div className="text-center py-12">
+              <div className="mb-6">
+                <AlertTriangle className="h-16 w-16 text-primary mx-auto mb-4" />
+                <h2 className="text-2xl font-semibold text-foreground mb-2">Campaign Setup Required</h2>
+                <p className="text-muted-foreground mb-6 max-w-md mx-auto">
+                  Insights are not available yet. Please complete your campaign setup and upload video creatives first.
                 </p>
               </div>
-            </div>
-            <div className="flex space-x-3">
+              
+              <div className="space-y-4 mb-8">
+                <div className="flex items-center justify-center text-sm text-muted-foreground">
+                  <div className="w-2 h-2 bg-muted rounded-full mr-3"></div>
+                  Create campaign details
+                </div>
+                <div className="flex items-center justify-center text-sm text-muted-foreground">
+                  <div className="w-2 h-2 bg-muted rounded-full mr-3"></div>
+                  Upload video creatives
+                </div>
+                <div className="flex items-center justify-center text-sm text-muted-foreground">
+                  <div className="w-2 h-2 bg-muted rounded-full mr-3"></div>
+                  Generate insights
+                </div>
+              </div>
+
               <Link href="/">
-                <Button className="flex items-center space-x-2">
-                  <ArrowLeft className="h-4 w-4" />
-                  <span>Go to Campaign Inputs</span>
+                <Button className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-3" size="lg">
+                  <ArrowLeft className="h-4 w-4 mr-2" />
+                  Go to Campaign Inputs
                 </Button>
               </Link>
             </div>
