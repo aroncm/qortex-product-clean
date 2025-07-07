@@ -27,8 +27,8 @@ export default function Navigation() {
             <div className="flex-shrink-0 flex items-center">
               <QortexLogo className="h-8 w-8 text-primary mr-3" />
               <div>
-                <h1 className="text-xl font-bold text-foreground">Agentic Video Intelligence</h1>
-                <p className="text-xs text-muted-foreground">by Qortex</p>
+                <h1 className="text-2xl font-bold text-foreground">Agentic Video Intelligence</h1>
+                <p className="text-sm text-muted-foreground">by Qortex</p>
               </div>
             </div>
             <div className="ml-8">
@@ -41,7 +41,7 @@ export default function Navigation() {
                   
                   return (
                     <Link key={item.id} href={item.path}>
-                      <button className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                      <button className={`px-4 py-2 rounded-md text-base font-medium transition-colors ${
                         isActive 
                           ? "text-primary bg-primary/10" 
                           : "text-muted-foreground hover:text-foreground hover:bg-accent"

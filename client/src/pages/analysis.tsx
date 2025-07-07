@@ -20,7 +20,7 @@ export default function Analysis() {
             <div className="flex items-center space-x-3 mb-4">
               <AlertTriangle className="h-8 w-8 text-destructive" />
               <div>
-                <h2 className="text-xl font-semibold text-foreground">Analysis Not Available</h2>
+                <h2 className="text-2xl font-semibold text-foreground">Analysis Not Available</h2>
                 <p className="text-muted-foreground">
                   No campaign found. Please create a campaign and upload videos first.
                 </p>
@@ -98,7 +98,7 @@ export default function Analysis() {
   return (
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div className="mb-8">
-        <h2 className="text-3xl font-bold text-foreground mb-2">AI Analysis in Progress</h2>
+        <h2 className="text-4xl font-bold text-foreground mb-2">AI Analysis in Progress</h2>
         <p className="text-muted-foreground">
           Our AI is analyzing your videos and brand brief to generate actionable insights.
         </p>

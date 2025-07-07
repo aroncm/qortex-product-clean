@@ -11,7 +11,7 @@ export default function Activation() {
           <div className="flex items-center space-x-3 mb-4">
             <AlertTriangle className="h-8 w-8 text-primary" />
             <div>
-              <h2 className="text-xl font-semibold text-foreground">Activation Coming Soon</h2>
+              <h2 className="text-2xl font-semibold text-foreground">Activation Coming Soon</h2>
               <p className="text-muted-foreground">
                 Media activation and campaign launch features will be available in the next release.
               </p>

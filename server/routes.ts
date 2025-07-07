@@ -138,6 +138,82 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "Campaign not found" });
       }
 
+      // Handle demo campaign
+      if (campaignId === 'demo_campaign_2025') {
+        // Return demo insights immediately
+        const demoInsights = {
+          audiences: [
+            {
+              name: "Tech-Savvy Professionals",
+              rationale: "High engagement with productivity tools and efficiency content",
+              demographics: "Ages 25-45, Urban professionals, Tech industry",
+              matchLevel: "High Match",
+              icon: "💼"
+            },
+            {
+              name: "Remote Team Leaders",
+              rationale: "Strong interest in team collaboration and remote work solutions",
+              demographics: "Management roles, 30-50 years old, Leading distributed teams",
+              matchLevel: "High Match",
+              icon: "🏠"
+            },
+            {
+              name: "Startup Founders",
+              rationale: "Need scalable solutions for growing teams",
+              demographics: "25-40 years old, Entrepreneurial mindset, Growth-focused",
+              matchLevel: "Medium Match",
+              icon: "🚀"
+            },
+            {
+              name: "Digital Nomads",
+              rationale: "Require flexible tools for location-independent work",
+              demographics: "25-35 years old, Travel-oriented, Technology adopters",
+              matchLevel: "Medium Match",
+              icon: "✈️"
+            }
+          ],
+          content: [
+            {
+              name: "Efficiency Focus",
+              description: "Content emphasizing time-saving and productivity benefits",
+              score: 92,
+              category: "Value Proposition",
+              rationale: "Strong resonance with productivity-focused messaging"
+            },
+            {
+              name: "Team Collaboration",
+              description: "Messaging about seamless teamwork and communication",
+              score: 88,
+              category: "Features",
+              rationale: "High engagement with collaboration-focused content"
+            },
+            {
+              name: "Modern Interface",
+              description: "Visual content showcasing sleek, intuitive design",
+              score: 85,
+              category: "Visual Appeal",
+              rationale: "Appeals to design-conscious professionals"
+            },
+            {
+              name: "Integration Capabilities",
+              description: "Content highlighting compatibility with existing tools",
+              score: 82,
+              category: "Technical Features",
+              rationale: "Important for enterprise adoption decisions"
+            }
+          ]
+        };
+        
+        // Create insight record
+        await storage.createInsight({
+          audiences: demoInsights.audiences,
+          content: demoInsights.content,
+          campaignId
+        });
+        
+        return res.json({ message: "Demo insights generated", campaignId });
+      }
+
       if (!campaign.videos || campaign.videos.length === 0) {
         return res.status(400).json({ message: "No videos to analyze" });
       }

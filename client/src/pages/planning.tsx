@@ -183,7 +183,7 @@ export default function Planning() {
         <CardContent className="p-6">
           <div className="flex justify-between items-center mb-6">
             <div>
-              <h3 className="text-lg font-semibold text-foreground">Campaign Workflow</h3>
+              <h3 className="text-xl font-semibold text-foreground">Campaign Workflow</h3>
               <p className="text-sm text-muted-foreground">Complete both steps to generate insights</p>
             </div>
             <Button
@@ -236,7 +236,7 @@ export default function Planning() {
               {/* Step 1: Campaign Details */}
               {currentStep === 1 && (
                 <div>
-                  <h4 className="text-md font-medium text-foreground mb-4">Campaign Details</h4>
+                  <h4 className="text-lg font-medium text-foreground mb-4">Campaign Details</h4>
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   <FormField
                     control={form.control}

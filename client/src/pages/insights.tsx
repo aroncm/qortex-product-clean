@@ -21,7 +21,7 @@ export default function Insights() {
             <div className="flex items-center space-x-3 mb-4">
               <AlertTriangle className="h-8 w-8 text-destructive" />
               <div>
-                <h2 className="text-xl font-semibold text-foreground">Insights Not Available</h2>
+                <h2 className="text-2xl font-semibold text-foreground">Insights Not Available</h2>
                 <p className="text-muted-foreground">
                   No campaign found. Please create a campaign, upload videos, and run analysis first.
                 </p>
@@ -198,7 +198,7 @@ export default function Insights() {
         <CardContent className="p-6">
           <div className="flex justify-between items-start">
             <div>
-              <h2 className="text-3xl font-bold text-foreground mb-2">Campaign Insights</h2>
+              <h2 className="text-4xl font-bold text-foreground mb-2">Campaign Insights</h2>
               <p className="text-muted-foreground">
                 AI-generated audience and content recommendations based on your campaign.
               </p>
@@ -245,7 +245,7 @@ export default function Insights() {
       <Card className="mb-8 card-shadow-lg">
         <CardContent className="p-6">
           <div className="flex justify-between items-center mb-6">
-            <h3 className="text-xl font-semibold text-foreground">
+            <h3 className="text-2xl font-semibold text-foreground">
               <Users className="w-5 h-5 mr-2 inline text-primary" />
               Recommended Audience Segments
             </h3>
@@ -274,7 +274,7 @@ export default function Insights() {
       <Card className="mb-8 card-shadow-lg">
         <CardContent className="p-6">
           <div className="flex justify-between items-center mb-6">
-            <h3 className="text-xl font-semibold text-foreground">
+            <h3 className="text-2xl font-semibold text-foreground">
               <FileText className="w-5 h-5 mr-2 inline text-secondary" />
               Content Profile Recommendations
             </h3>
