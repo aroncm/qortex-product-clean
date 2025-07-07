@@ -51,15 +51,35 @@ export default function ContentProfileTable({
     }
   };
 
-  // Map media channels and platforms for demo data
-  const getMediaChannel = (index: number) => {
-    const channels = ["Web", "CTV", "Mobile", "DOOH"];
-    return channels[index % channels.length];
+  // Extract unique media channels and platforms from content pieces
+  const getMediaChannelsFromContent = (contentPieces: string[]) => {
+    const channels = new Set<string>();
+    contentPieces?.forEach(piece => {
+      const platform = piece.split(':')[0].toLowerCase();
+      if (platform.includes('youtube')) channels.add('CTV/Streaming');
+      else if (platform.includes('website') || platform.includes('blog')) channels.add('Web');
+      else if (platform.includes('tv')) channels.add('Linear TV');
+      else if (platform.includes('podcast')) channels.add('Streaming Audio');
+      else if (platform.includes('instagram')) channels.add('Mobile/Social');
+      else if (platform.includes('platform')) channels.add('Digital Platform');
+      else channels.add('Multi-Channel');
+    });
+    return Array.from(channels);
   };
 
-  const getPlatform = (index: number) => {
-    const platforms = ["Google DV360", "YouTube", "LinkedIn", "NBC Universal Ads"];
-    return platforms[index % platforms.length];
+  const getPlatformsFromContent = (contentPieces: string[]) => {
+    const platforms = new Set<string>();
+    contentPieces?.forEach(piece => {
+      const platform = piece.split(':')[0];
+      if (platform.toLowerCase().includes('youtube')) platforms.add('YouTube');
+      else if (platform.toLowerCase().includes('website')) platforms.add('Programmatic Display');
+      else if (platform.toLowerCase().includes('tv')) platforms.add('Linear TV Buys');
+      else if (platform.toLowerCase().includes('podcast')) platforms.add('Audio DSP');
+      else if (platform.toLowerCase().includes('instagram')) platforms.add('Meta Ads');
+      else if (platform.toLowerCase().includes('blog')) platforms.add('Content Networks');
+      else platforms.add('Direct Buys');
+    });
+    return Array.from(platforms);
   };
 
   return (
@@ -156,6 +176,33 @@ export default function ContentProfileTable({
                               </DialogHeader>
                               <ScrollArea className="h-[60vh] pr-4 bg-white">
                                 <div className="space-y-4 bg-white">
+                                  {/* Media Channels & Platforms Summary */}
+                                  <div className="bg-gray-50 rounded-lg p-4 mb-4">
+                                    <h4 className="text-sm font-semibold text-gray-900 mb-3">Channel & Platform Distribution</h4>
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                      <div>
+                                        <p className="text-xs font-medium text-gray-700 mb-2">Media Channels:</p>
+                                        <div className="flex flex-wrap gap-1">
+                                          {getMediaChannelsFromContent(profile.contentPieces || []).map((channel, idx) => (
+                                            <Badge key={idx} variant="outline" className="text-xs bg-white border-gray-300 text-gray-700">
+                                              {channel}
+                                            </Badge>
+                                          ))}
+                                        </div>
+                                      </div>
+                                      <div>
+                                        <p className="text-xs font-medium text-gray-700 mb-2">Platforms:</p>
+                                        <div className="flex flex-wrap gap-1">
+                                          {getPlatformsFromContent(profile.contentPieces || []).map((platform, idx) => (
+                                            <Badge key={idx} variant="secondary" className="text-xs bg-blue-50 border-blue-200 text-blue-700">
+                                              {platform}
+                                            </Badge>
+                                          ))}
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  
                                   <div className="grid gap-3">
                                     {profile.contentPieces.map((piece, idx) => {
                                       const [platform, url, description] = piece.includes(' - ') 
@@ -200,13 +247,31 @@ export default function ContentProfileTable({
                     </div>
                   </TableCell>
                   <TableCell>
-                    <Badge variant="outline" className="text-xs bg-white border-gray-300 text-gray-700">
-                      {getMediaChannel(index)}
-                    </Badge>
+                    <div className="flex flex-wrap gap-1">
+                      {getMediaChannelsFromContent(profile.contentPieces || []).slice(0, 2).map((channel, idx) => (
+                        <Badge key={idx} variant="outline" className="text-xs bg-white border-gray-300 text-gray-700">
+                          {channel}
+                        </Badge>
+                      ))}
+                      {getMediaChannelsFromContent(profile.contentPieces || []).length > 2 && (
+                        <Badge variant="outline" className="text-xs bg-gray-100 border-gray-300 text-gray-500">
+                          +{getMediaChannelsFromContent(profile.contentPieces || []).length - 2}
+                        </Badge>
+                      )}
+                    </div>
                   </TableCell>
                   <TableCell>
-                    <div className="text-sm text-gray-900 font-medium bg-white">
-                      {getPlatform(index)}
+                    <div className="flex flex-wrap gap-1">
+                      {getPlatformsFromContent(profile.contentPieces || []).slice(0, 2).map((platform, idx) => (
+                        <Badge key={idx} variant="secondary" className="text-xs bg-blue-50 border-blue-200 text-blue-700">
+                          {platform}
+                        </Badge>
+                      ))}
+                      {getPlatformsFromContent(profile.contentPieces || []).length > 2 && (
+                        <Badge variant="secondary" className="text-xs bg-gray-100 border-gray-300 text-gray-500">
+                          +{getPlatformsFromContent(profile.contentPieces || []).length - 2}
+                        </Badge>
+                      )}
                     </div>
                   </TableCell>
                   <TableCell>
