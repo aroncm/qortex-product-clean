@@ -138,7 +138,7 @@ export default function ContentProfileTable({
                           </ul>
                           <Dialog>
                             <DialogTrigger asChild>
-                              <Button variant="link" size="sm" className="h-auto p-0 text-xs text-primary">
+                              <Button variant="link" size="sm" className="h-auto p-0 text-xs text-blue-600 hover:text-blue-800 font-medium">
                                 <Eye className="w-3 h-3 mr-1" />
                                 View all {profile.contentPieces.length} recommendations
                               </Button>
