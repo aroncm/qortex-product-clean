@@ -9,6 +9,7 @@ interface CampaignStepperProps {
   canProceed: boolean;
   isLastStep: boolean;
   onGenerateInsights: () => void;
+  isLoading?: boolean;
 }
 
 const steps = [
@@ -24,6 +25,7 @@ export default function CampaignStepper({
   canProceed,
   isLastStep,
   onGenerateInsights,
+  isLoading = false,
 }: CampaignStepperProps) {
   return (
     <div className="bg-card rounded-lg shadow-sm border border-border mb-8">
@@ -89,9 +91,9 @@ export default function CampaignStepper({
             {!isLastStep && (
               <Button
                 onClick={onNext}
-                disabled={!canProceed}
+                disabled={!canProceed || isLoading}
               >
-                Next: {steps[currentStep]?.title}
+                {isLoading ? "Creating..." : `Next: ${steps[currentStep]?.title}`}
                 <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             )}

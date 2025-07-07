@@ -127,7 +127,20 @@ export default function Planning() {
     if (currentStep === 1) {
       const step1Valid = await form.trigger(['name', 'advertiser', 'objective', 'flightStart', 'flightEnd', 'brandBrief']);
       if (step1Valid) {
-        setCurrentStep(2);
+        try {
+          // Ensure campaign is created before moving to step 2
+          if (!campaignId) {
+            const formData = form.getValues();
+            await createCampaignMutation.mutateAsync(formData);
+          }
+          setCurrentStep(2);
+        } catch (error) {
+          toast({
+            title: "Error creating campaign",
+            description: "Please try again.",
+            variant: "destructive",
+          });
+        }
       }
     } else if (currentStep === 2) {
       if (uploadedFiles.length > 0) {
@@ -242,6 +255,7 @@ export default function Planning() {
             canProceed={canProceed()}
             isLastStep={currentStep === 3}
             onGenerateInsights={onGenerateInsights}
+            isLoading={createCampaignMutation.isPending}
           />
         </CardContent>
       </Card>
