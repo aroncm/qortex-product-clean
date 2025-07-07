@@ -14,6 +14,7 @@ interface CampaignStepperProps {
 const steps = [
   { number: 1, title: "Campaign Details" },
   { number: 2, title: "Video Creative Uploads" },
+  { number: 3, title: "Generate Insights" },
 ];
 
 export default function CampaignStepper({

@@ -128,6 +128,10 @@ export default function Planning() {
       if (step1Valid) {
         setCurrentStep(2);
       }
+    } else if (currentStep === 2) {
+      if (uploadedFiles.length > 0) {
+        setCurrentStep(3);
+      }
     }
   };
 
@@ -146,6 +150,9 @@ export default function Planning() {
         const step2Valid = Boolean(uploadedFiles && uploadedFiles.length > 0);
         console.log('Step 2 validation:', { uploadedFiles: uploadedFiles.length, valid: step2Valid });
         return step2Valid;
+      case 3:
+        // Step 3 can proceed if both previous steps are valid
+        return true;
       default:
         return false;
     }
@@ -176,9 +183,16 @@ export default function Planning() {
 
   return (
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="mb-4">
-        <p className="text-lg text-muted-foreground max-w-4xl">
-          Input your campaign details and upload your video creatives to identify audiences, and the content and platforms that will resonate.
+      <div className="mb-6">
+        <h1 className="text-4xl font-bold text-foreground mb-2">
+          {currentStep === 1 && "Campaign Details"}
+          {currentStep === 2 && "Video Creative Uploads"}
+          {currentStep === 3 && "Generate Insights"}
+        </h1>
+        <p className="text-lg text-muted-foreground">
+          {currentStep === 1 && "Input your campaign details"}
+          {currentStep === 2 && "Upload your video creative files"}
+          {currentStep === 3 && "Generate AI-powered insights for your campaign"}
         </p>
       </div>
 
@@ -227,7 +241,7 @@ export default function Planning() {
             onNext={onNext}
             onPrevious={onPrevious}
             canProceed={canProceed()}
-            isLastStep={currentStep === 2}
+            isLastStep={currentStep === 3}
             onGenerateInsights={onGenerateInsights}
           />
         </CardContent>
@@ -395,6 +409,38 @@ export default function Planning() {
                       <p className="text-muted-foreground">Creating campaign...</p>
                     </div>
                   )}
+                </div>
+              )}
+
+              {/* Step 3: Generate Insights */}
+              {currentStep === 3 && (
+                <div>
+                  <div className="text-center py-12">
+                    <div className="max-w-md mx-auto">
+                      <div className="mb-6">
+                        <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                          <svg className="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                          </svg>
+                        </div>
+                        <h3 className="text-xl font-semibold text-foreground mb-2">Ready to Generate Insights</h3>
+                        <p className="text-muted-foreground mb-6">
+                          Your campaign details and video creatives are ready. Click below to generate AI-powered audience insights and content recommendations.
+                        </p>
+                      </div>
+                      
+                      <div className="space-y-4">
+                        <div className="flex items-center text-sm text-muted-foreground">
+                          <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                          Campaign details completed
+                        </div>
+                        <div className="flex items-center text-sm text-muted-foreground">
+                          <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                          {uploadedFiles.length} video{uploadedFiles.length !== 1 ? 's' : ''} uploaded
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               )}
             </form>
