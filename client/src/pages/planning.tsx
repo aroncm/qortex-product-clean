@@ -172,27 +172,21 @@ export default function Planning() {
 
   return (
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="mb-8">
-        <h2 className="text-3xl font-bold text-foreground mb-2">Campaign Planning</h2>
-        <p className="text-muted-foreground">
-          Create a new campaign and upload your video creatives for AI-powered insights.
+      <div className="mb-8 py-12">
+        <h2 className="text-4xl font-bold text-foreground mb-4">Qortex Agentic Video Intelligence</h2>
+        <p className="text-lg text-muted-foreground max-w-4xl">
+          Input your campaign details and upload your video creatives to identify audiences, and the content and platforms that will resonate.
         </p>
-        
-        {/* Demo Data Link */}
-        <div className="mt-4 p-4 bg-card rounded-lg card-shadow">
-          <h3 className="text-sm font-medium text-foreground mb-2">Try the Demo</h3>
-          <p className="text-sm text-muted-foreground mb-3">
-            See a complete example with sample video analysis and AI-generated insights.
-          </p>
-          <div className="flex space-x-3">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setLocation('/insights/demo_campaign_2025')}
-              className="text-blue-700 border-blue-300 hover:bg-blue-100"
-            >
-              View Demo Insights
-            </Button>
+      </div>
+
+
+      <Card className="card-shadow mb-6">
+        <CardContent className="p-6">
+          <div className="flex justify-between items-center mb-6">
+            <div>
+              <h3 className="text-lg font-semibold text-foreground">Campaign Workflow</h3>
+              <p className="text-sm text-muted-foreground">Complete both steps to generate insights</p>
+            </div>
             <Button
               variant="outline"
               size="sm"
@@ -203,7 +197,6 @@ export default function Planning() {
                 form.setValue('objective', 'Brand Awareness');
                 form.setValue('flightStart', '2025-02-01');
                 form.setValue('flightEnd', '2025-03-31');
-                console.log('Demo data loaded, form values:', form.getValues());
                 form.setValue('budget', '250000');
                 form.setValue('brandBrief', 'TechFlow Pro is a revolutionary productivity platform designed for modern remote teams. Our target audience includes project managers, team leads, and productivity-focused professionals aged 25-45 who work in fast-paced environments.\n\nKey messaging focuses on efficiency, collaboration, and work-life balance. We want to position TechFlow Pro as the essential tool that transforms chaotic workflows into streamlined processes.');
                 setCampaignId('demo_campaign_2025');
@@ -224,11 +217,7 @@ export default function Planning() {
               Load Demo Data
             </Button>
           </div>
-        </div>
-      </div>
-
-      <Card className="card-shadow mb-6">
-        <CardContent className="p-6">
+          
           <CampaignStepper
             currentStep={currentStep}
             onStepChange={setCurrentStep}
@@ -247,7 +236,9 @@ export default function Planning() {
             <form className="space-y-6">
               {/* Step 1: Campaign Details */}
               {currentStep === 1 && (
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div>
+                  <h4 className="text-md font-medium text-foreground mb-4">Campaign Details</h4>
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   <FormField
                     control={form.control}
                     name="name"
@@ -383,20 +374,13 @@ export default function Planning() {
                       </FormItem>
                     )}
                   />
+                  </div>
                 </div>
               )}
 
               {/* Step 2: Video Creative Uploads */}
               {currentStep === 2 && (
                 <div>
-                  {/* Debug info */}
-                  <div className="mb-4 p-3 bg-muted rounded text-sm card-shadow">
-                    <p>Debug: Campaign ID: {campaignId || 'Not set'}</p>
-                    <p>Debug: Files uploaded: {uploadedFiles.length}</p>
-                    <p>Debug: Can proceed: {canProceed().toString()}</p>
-                    <p>Debug: Is last step: {(currentStep === 2).toString()}</p>
-                  </div>
-                  
                   {campaignId ? (
                     <FileUpload
                       campaignId={campaignId}

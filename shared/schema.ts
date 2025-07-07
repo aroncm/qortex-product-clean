@@ -63,8 +63,8 @@ export const insertCampaignSchema = createInsertSchema(campaigns).omit({
   updatedAt: true,
   userId: true,
 }).extend({
-  flightStart: z.string().min(1, "Flight start date is required").transform((val) => new Date(val)),
-  flightEnd: z.string().min(1, "Flight end date is required").transform((val) => new Date(val)),
+  flightStart: z.string().optional().transform((val) => val ? new Date(val) : new Date()),
+  flightEnd: z.string().optional().transform((val) => val ? new Date(val) : new Date()),
   budget: z.union([z.string(), z.number()]).nullable().transform((val) => val ? val.toString() : null),
 });
 

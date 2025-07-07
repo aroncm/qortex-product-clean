@@ -95,14 +95,11 @@ export default function CampaignStepper({
               </Button>
             ) : (
               <div>
-                {/* Debug info */}
-                <div className="text-xs text-gray-500 mb-2">
-                  Debug: isLastStep={isLastStep.toString()}, canProceed={canProceed.toString()}
-                </div>
+
                 <Button
                   onClick={onGenerateInsights}
                   disabled={!canProceed}
-                  className="bg-blue-600 hover:bg-blue-700 text-white"
+                  className="bg-primary hover:bg-primary/90 text-primary-foreground"
                 >
                   Generate Insights
                 </Button>

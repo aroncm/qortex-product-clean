@@ -7,6 +7,7 @@ import Navigation from "@/components/navigation";
 import Planning from "@/pages/planning";
 import Analysis from "@/pages/analysis";
 import Insights from "@/pages/insights";
+import Activation from "@/pages/activation";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -15,6 +16,7 @@ function Router() {
       <Route path="/" component={Planning} />
       <Route path="/analysis/:campaignId" component={Analysis} />
       <Route path="/insights/:campaignId" component={Insights} />
+      <Route path="/activation" component={Activation} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -24,7 +26,7 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <div className="min-h-screen bg-gray-50">
+        <div className="min-h-screen bg-background">
           <Navigation />
           <Router />
         </div>

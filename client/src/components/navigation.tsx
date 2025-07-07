@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Edit, ServerCog, ChartLine, Bell, User } from "lucide-react";
+import { Edit, ChartLine, Zap, Bell, User } from "lucide-react";
 
 // Qortex Q Logo Component
 const QortexLogo = ({ className }: { className?: string }) => (
@@ -15,8 +15,8 @@ export default function Navigation() {
 
   const navItems = [
     { id: "planning", label: "Inputs", icon: Edit, path: "/" },
-    { id: "analysis", label: "Analysis", icon: ServerCog, path: "/analysis" },
     { id: "insights", label: "Insights", icon: ChartLine, path: "/insights" },
+    { id: "activation", label: "Activation", icon: Zap, path: "/activation" },
   ];
 
   return (
