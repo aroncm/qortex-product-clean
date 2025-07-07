@@ -428,25 +428,27 @@ export default function Planning() {
 
               {/* Step 2: Video Creative Uploads */}
               {currentStep === 2 && (
-                <div>
-                  {console.log('Step 2 - campaignId:', campaignId, 'uploadedFiles:', uploadedFiles.length)}
-                  <h4 className="text-lg font-medium text-foreground mb-4">Video Creative Uploads</h4>
+                <div className="space-y-6">
+                  {console.log('Step 2 rendering - currentStep:', currentStep, 'campaignId:', campaignId)}
+                  <div className="bg-blue-50 p-4 rounded border">
+                    <h4 className="text-lg font-medium text-foreground mb-2">Debug Info</h4>
+                    <p className="text-sm">Current Step: {currentStep}</p>
+                    <p className="text-sm">Campaign ID: {campaignId || 'Not set'}</p>
+                    <p className="text-sm">Files: {uploadedFiles.length}</p>
+                  </div>
+                  
+                  <h4 className="text-lg font-medium text-foreground">Video Creative Uploads</h4>
+                  
                   {campaignId ? (
-                    <div>
-                      <div className="mb-4">
-                        <p className="text-sm text-gray-600">Campaign: {campaignId}</p>
-                        <p className="text-sm text-gray-600">Files: {uploadedFiles.length}</p>
-                      </div>
-                      <div className="border border-gray-200 rounded-lg p-4">
-                        <FileUpload
-                          campaignId={campaignId}
-                          uploadedFiles={uploadedFiles}
-                          onFilesChange={setUploadedFiles}
-                        />
+                    <div className="bg-green-50 p-4 rounded border">
+                      <p className="text-sm mb-4">Campaign ready for uploads: {campaignId}</p>
+                      <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+                        <p className="text-gray-600">FileUpload component placeholder</p>
+                        <p className="text-sm text-gray-500 mt-2">Would show file upload interface here</p>
                       </div>
                     </div>
                   ) : (
-                    <div className="text-center py-8">
+                    <div className="bg-yellow-50 p-4 rounded border text-center">
                       <p className="text-muted-foreground">Creating campaign...</p>
                     </div>
                   )}
