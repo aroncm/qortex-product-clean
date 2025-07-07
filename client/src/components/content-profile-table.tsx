@@ -247,31 +247,107 @@ export default function ContentProfileTable({
                     </div>
                   </TableCell>
                   <TableCell>
-                    <div className="flex flex-wrap gap-1">
-                      {getMediaChannelsFromContent(profile.contentPieces || []).slice(0, 2).map((channel, idx) => (
-                        <Badge key={idx} variant="outline" className="text-xs bg-white border-gray-300 text-gray-700">
-                          {channel}
-                        </Badge>
-                      ))}
-                      {getMediaChannelsFromContent(profile.contentPieces || []).length > 2 && (
-                        <Badge variant="outline" className="text-xs bg-gray-100 border-gray-300 text-gray-500">
-                          +{getMediaChannelsFromContent(profile.contentPieces || []).length - 2}
-                        </Badge>
-                      )}
+                    <div className="space-y-2">
+                      <div className="flex flex-wrap gap-1">
+                        {getMediaChannelsFromContent(profile.contentPieces || []).slice(0, 2).map((channel, idx) => (
+                          <Badge key={idx} variant="outline" className="text-xs bg-white border-gray-300 text-gray-700">
+                            {channel}
+                          </Badge>
+                        ))}
+                        {getMediaChannelsFromContent(profile.contentPieces || []).length > 2 && (
+                          <Badge variant="outline" className="text-xs bg-gray-100 border-gray-300 text-gray-500">
+                            +{getMediaChannelsFromContent(profile.contentPieces || []).length - 2}
+                          </Badge>
+                        )}
+                      </div>
+                      <Dialog>
+                        <DialogTrigger asChild>
+                          <Button variant="link" size="sm" className="h-auto p-0 text-xs text-blue-600 hover:text-blue-800 font-medium">
+                            <Eye className="w-3 h-3 mr-1" />
+                            View all channels
+                          </Button>
+                        </DialogTrigger>
+                        <DialogContent className="max-w-2xl max-h-[80vh] bg-white">
+                          <DialogHeader className="bg-white flex flex-row items-center justify-between">
+                            <DialogTitle className="text-xl font-semibold text-gray-900 bg-white">
+                              Media Channel Opportunities: {profile.name}
+                            </DialogTitle>
+                            <DialogClose asChild>
+                              <Button variant="ghost" size="sm" className="h-6 w-6 p-0 bg-white hover:bg-gray-100">
+                                <X className="h-4 w-4 text-gray-700" />
+                              </Button>
+                            </DialogClose>
+                          </DialogHeader>
+                          <ScrollArea className="h-[60vh] pr-4 bg-white">
+                            <div className="space-y-3 bg-white">
+                              {getMediaChannelsFromContent(profile.contentPieces || []).map((channel, idx) => (
+                                <div key={idx} className="border border-gray-200 rounded-lg p-3 bg-white">
+                                  <Badge variant="outline" className="mb-2 text-xs bg-white border-gray-300 text-gray-700">
+                                    {channel}
+                                  </Badge>
+                                  <div className="text-sm text-gray-600">
+                                    Available across {profile.contentPieces?.filter(piece => 
+                                      getMediaChannelsFromContent([piece]).includes(channel)
+                                    ).length} content targeting opportunities
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </ScrollArea>
+                        </DialogContent>
+                      </Dialog>
                     </div>
                   </TableCell>
                   <TableCell>
-                    <div className="flex flex-wrap gap-1">
-                      {getPlatformsFromContent(profile.contentPieces || []).slice(0, 2).map((platform, idx) => (
-                        <Badge key={idx} variant="secondary" className="text-xs bg-blue-50 border-blue-200 text-blue-700">
-                          {platform}
-                        </Badge>
-                      ))}
-                      {getPlatformsFromContent(profile.contentPieces || []).length > 2 && (
-                        <Badge variant="secondary" className="text-xs bg-gray-100 border-gray-300 text-gray-500">
-                          +{getPlatformsFromContent(profile.contentPieces || []).length - 2}
-                        </Badge>
-                      )}
+                    <div className="space-y-2">
+                      <div className="flex flex-wrap gap-1">
+                        {getPlatformsFromContent(profile.contentPieces || []).slice(0, 2).map((platform, idx) => (
+                          <Badge key={idx} variant="outline" className="text-xs bg-white border-gray-300 text-gray-700">
+                            {platform}
+                          </Badge>
+                        ))}
+                        {getPlatformsFromContent(profile.contentPieces || []).length > 2 && (
+                          <Badge variant="outline" className="text-xs bg-gray-100 border-gray-300 text-gray-500">
+                            +{getPlatformsFromContent(profile.contentPieces || []).length - 2}
+                          </Badge>
+                        )}
+                      </div>
+                      <Dialog>
+                        <DialogTrigger asChild>
+                          <Button variant="link" size="sm" className="h-auto p-0 text-xs text-blue-600 hover:text-blue-800 font-medium">
+                            <Eye className="w-3 h-3 mr-1" />
+                            View all platforms
+                          </Button>
+                        </DialogTrigger>
+                        <DialogContent className="max-w-2xl max-h-[80vh] bg-white">
+                          <DialogHeader className="bg-white flex flex-row items-center justify-between">
+                            <DialogTitle className="text-xl font-semibold text-gray-900 bg-white">
+                              Platform Opportunities: {profile.name}
+                            </DialogTitle>
+                            <DialogClose asChild>
+                              <Button variant="ghost" size="sm" className="h-6 w-6 p-0 bg-white hover:bg-gray-100">
+                                <X className="h-4 w-4 text-gray-700" />
+                              </Button>
+                            </DialogClose>
+                          </DialogHeader>
+                          <ScrollArea className="h-[60vh] pr-4 bg-white">
+                            <div className="space-y-3 bg-white">
+                              {getPlatformsFromContent(profile.contentPieces || []).map((platform, idx) => (
+                                <div key={idx} className="border border-gray-200 rounded-lg p-3 bg-white">
+                                  <Badge variant="outline" className="mb-2 text-xs bg-white border-gray-300 text-gray-700">
+                                    {platform}
+                                  </Badge>
+                                  <div className="text-sm text-gray-600">
+                                    Available across {profile.contentPieces?.filter(piece => 
+                                      getPlatformsFromContent([piece]).includes(platform)
+                                    ).length} content targeting opportunities
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </ScrollArea>
+                        </DialogContent>
+                      </Dialog>
                     </div>
                   </TableCell>
                   <TableCell>
