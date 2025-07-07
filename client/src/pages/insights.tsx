@@ -155,131 +155,145 @@ export default function Insights() {
 
   if (campaignLoading || insightsLoading) {
     return (
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="animate-pulse">
-          <div className="h-8 bg-gray-200 rounded w-1/3 mb-4"></div>
-          <div className="h-4 bg-gray-200 rounded w-1/2 mb-8"></div>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            {[...Array(4)].map((_, i) => (
-              <div key={i} className="h-48 bg-gray-200 rounded"></div>
-            ))}
-          </div>
-        </div>
-      </div>
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <Card className="card-shadow">
+          <CardContent className="p-8">
+            <div className="animate-pulse">
+              <div className="h-8 bg-muted rounded w-1/3 mb-4"></div>
+              <div className="h-4 bg-muted rounded w-1/2 mb-8"></div>
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                {[...Array(4)].map((_, i) => (
+                  <div key={i} className="h-48 bg-muted rounded"></div>
+                ))}
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </main>
     );
   }
 
   if (!insights) {
     return (
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="text-center">
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">Insights Not Found</h2>
-          <p className="text-gray-600">The insights for this campaign are not available.</p>
-          <div className="mt-4 text-sm text-gray-500">
-            <p>Campaign Error: {campaignError?.message}</p>
-            <p>Insights Error: {insightsError?.message}</p>
-          </div>
-        </div>
-      </div>
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <Card className="card-shadow">
+          <CardContent className="p-8">
+            <div className="text-center">
+              <h2 className="text-2xl font-bold text-foreground mb-4">Insights Not Found</h2>
+              <p className="text-muted-foreground">The insights for this campaign are not available.</p>
+              <div className="mt-4 text-sm text-muted-foreground">
+                <p>Campaign Error: {campaignError?.message}</p>
+                <p>Insights Error: {insightsError?.message}</p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </main>
     );
   }
 
   return (
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="mb-8">
-        <div className="flex justify-between items-start">
-          <div>
-            <h2 className="text-3xl font-bold text-gray-900 mb-2">Campaign Insights</h2>
-            <p className="text-gray-600">
-              AI-generated audience and content recommendations based on your campaign.
-            </p>
+      <Card className="mb-8 card-shadow">
+        <CardContent className="p-6">
+          <div className="flex justify-between items-start">
+            <div>
+              <h2 className="text-3xl font-bold text-foreground mb-2">Campaign Insights</h2>
+              <p className="text-muted-foreground">
+                AI-generated audience and content recommendations based on your campaign.
+              </p>
+            </div>
+            <div className="flex space-x-3">
+              <Button variant="outline" onClick={handleExportAudiences}>
+                <Download className="w-4 h-4 mr-2" />
+                Export All
+              </Button>
+              <Button onClick={handleShareInsights}>
+                <Share className="w-4 h-4 mr-2" />
+                Share
+              </Button>
+            </div>
           </div>
-          <div className="flex space-x-3">
-            <Button variant="outline" onClick={handleExportAudiences}>
-              <Download className="w-4 h-4 mr-2" />
-              Export All
-            </Button>
-            <Button onClick={handleShareInsights}>
-              <Share className="w-4 h-4 mr-2" />
-              Share
-            </Button>
-          </div>
-        </div>
-      </div>
+        </CardContent>
+      </Card>
 
       {/* Campaign Summary */}
-      <Card className="mb-8">
+      <Card className="mb-8 card-shadow-lg">
         <CardContent className="p-6">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             <div>
-              <div className="text-2xl font-bold text-gray-900">{campaign?.name || 'Demo Campaign'}</div>
-              <div className="text-sm text-gray-500">{campaign?.advertiser || 'TechFlow Inc.'}</div>
+              <div className="text-2xl font-bold text-foreground">{campaign?.name || 'Demo Campaign'}</div>
+              <div className="text-sm text-muted-foreground">{campaign?.advertiser || 'TechFlow Inc.'}</div>
             </div>
             <div>
-              <div className="text-sm text-gray-500">Videos Analyzed</div>
-              <div className="text-2xl font-bold text-gray-900">{campaign?.videos?.length || 1}</div>
+              <div className="text-sm text-muted-foreground">Videos Analyzed</div>
+              <div className="text-2xl font-bold text-foreground">{campaign?.videos?.length || 1}</div>
             </div>
             <div>
-              <div className="text-sm text-gray-500">Audience Segments</div>
-              <div className="text-2xl font-bold text-gray-900">{insights.audiences?.length || 0}</div>
+              <div className="text-sm text-muted-foreground">Audience Segments</div>
+              <div className="text-2xl font-bold text-foreground">{insights.audiences?.length || 0}</div>
             </div>
             <div>
-              <div className="text-sm text-gray-500">Content Profiles</div>
-              <div className="text-2xl font-bold text-gray-900">{insights.content?.length || 0}</div>
+              <div className="text-sm text-muted-foreground">Content Profiles</div>
+              <div className="text-2xl font-bold text-foreground">{insights.content?.length || 0}</div>
             </div>
           </div>
         </CardContent>
       </Card>
 
       {/* Audience Recommendations */}
-      <div className="mb-8">
-        <div className="flex justify-between items-center mb-6">
-          <h3 className="text-xl font-semibold text-gray-900">
-            <Users className="w-5 h-5 mr-2 inline text-primary" />
-            Recommended Audience Segments
-          </h3>
-          <Button variant="outline" size="sm" onClick={handleExportAudiences}>
-            <Download className="w-4 h-4 mr-2" />
-            Export Audiences CSV
-          </Button>
-        </div>
+      <Card className="mb-8 card-shadow-lg">
+        <CardContent className="p-6">
+          <div className="flex justify-between items-center mb-6">
+            <h3 className="text-xl font-semibold text-foreground">
+              <Users className="w-5 h-5 mr-2 inline text-primary" />
+              Recommended Audience Segments
+            </h3>
+            <Button variant="outline" size="sm" onClick={handleExportAudiences}>
+              <Download className="w-4 h-4 mr-2" />
+              Export Audiences CSV
+            </Button>
+          </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {insights.audiences?.map((audience: any, index: number) => (
-            <AudienceCard
-              key={index}
-              name={audience.name}
-              rationale={audience.rationale}
-              demographics={audience.demographics}
-              matchLevel={audience.matchLevel}
-              icon={audience.icon}
-            />
-          ))}
-        </div>
-      </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {insights.audiences?.map((audience: any, index: number) => (
+              <AudienceCard
+                key={index}
+                name={audience.name}
+                rationale={audience.rationale}
+                demographics={audience.demographics}
+                matchLevel={audience.matchLevel}
+                icon={audience.icon}
+              />
+            ))}
+          </div>
+        </CardContent>
+      </Card>
 
       {/* Content Profile Table */}
-      <div className="mb-8">
-        <div className="flex justify-between items-center mb-6">
-          <h3 className="text-xl font-semibold text-gray-900">
-            <FileText className="w-5 h-5 mr-2 inline text-secondary" />
-            Content Profile Recommendations
-          </h3>
-        </div>
+      <Card className="mb-8 card-shadow-lg">
+        <CardContent className="p-6">
+          <div className="flex justify-between items-center mb-6">
+            <h3 className="text-xl font-semibold text-foreground">
+              <FileText className="w-5 h-5 mr-2 inline text-secondary" />
+              Content Profile Recommendations
+            </h3>
+          </div>
 
-        <ContentProfileTable
-          profiles={insights.content || []}
-          onExportCSV={handleExportContent}
-          onCopyJSON={handleCopyJSON}
-          onExportProfile={(profile) => {
-            toast({
-              title: "Profile exported",
-              description: `${profile.name} profile details copied to clipboard.`,
-            });
-            navigator.clipboard.writeText(JSON.stringify(profile, null, 2));
-          }}
-        />
-      </div>
+          <ContentProfileTable
+            profiles={insights.content || []}
+            onExportCSV={handleExportContent}
+            onCopyJSON={handleCopyJSON}
+            onExportProfile={(profile) => {
+              toast({
+                title: "Profile exported",
+                description: `${profile.name} profile details copied to clipboard.`,
+              });
+              navigator.clipboard.writeText(JSON.stringify(profile, null, 2));
+            }}
+          />
+        </CardContent>
+      </Card>
     </main>
   );
 }

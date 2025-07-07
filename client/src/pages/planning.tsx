@@ -179,7 +179,7 @@ export default function Planning() {
         </p>
         
         {/* Demo Data Link */}
-        <div className="mt-4 p-4 bg-primary/10 border border-primary/20 rounded-lg">
+        <div className="mt-4 p-4 bg-card rounded-lg card-shadow">
           <h3 className="text-sm font-medium text-foreground mb-2">Try the Demo</h3>
           <p className="text-sm text-muted-foreground mb-3">
             See a complete example with sample video analysis and AI-generated insights.
@@ -227,17 +227,21 @@ export default function Planning() {
         </div>
       </div>
 
-      <CampaignStepper
-        currentStep={currentStep}
-        onStepChange={setCurrentStep}
-        onNext={onNext}
-        onPrevious={onPrevious}
-        canProceed={canProceed()}
-        isLastStep={currentStep === 2}
-        onGenerateInsights={onGenerateInsights}
-      />
+      <Card className="card-shadow mb-6">
+        <CardContent className="p-6">
+          <CampaignStepper
+            currentStep={currentStep}
+            onStepChange={setCurrentStep}
+            onNext={onNext}
+            onPrevious={onPrevious}
+            canProceed={canProceed()}
+            isLastStep={currentStep === 2}
+            onGenerateInsights={onGenerateInsights}
+          />
+        </CardContent>
+      </Card>
 
-      <Card>
+      <Card className="card-shadow-lg">
         <CardContent className="p-6">
           <Form {...form}>
             <form className="space-y-6">
@@ -386,7 +390,7 @@ export default function Planning() {
               {currentStep === 2 && (
                 <div>
                   {/* Debug info */}
-                  <div className="mb-4 p-3 bg-muted rounded text-sm">
+                  <div className="mb-4 p-3 bg-muted rounded text-sm card-shadow">
                     <p>Debug: Campaign ID: {campaignId || 'Not set'}</p>
                     <p>Debug: Files uploaded: {uploadedFiles.length}</p>
                     <p>Debug: Can proceed: {canProceed().toString()}</p>

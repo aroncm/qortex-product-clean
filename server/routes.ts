@@ -61,7 +61,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.patch("/api/campaigns/:id", async (req, res) => {
     try {
-      const campaign = await storage.updateCampaign(req.params.id, req.body);
+      // Convert string dates to Date objects for timestamp fields
+      const updateData = { ...req.body };
+      if (updateData.flightStart && typeof updateData.flightStart === 'string') {
+        updateData.flightStart = new Date(updateData.flightStart);
+      }
+      if (updateData.flightEnd && typeof updateData.flightEnd === 'string') {
+        updateData.flightEnd = new Date(updateData.flightEnd);
+      }
+      
+      const campaign = await storage.updateCampaign(req.params.id, updateData);
       res.json(campaign);
     } catch (error) {
       console.error("Campaign update error:", error);

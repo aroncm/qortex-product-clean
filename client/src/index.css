@@ -25,6 +25,12 @@
   --radius: 0.5rem;
 }
 
+/* Dark theme body background */
+body {
+  background-color: hsl(240, 10%, 3.9%);
+  color: hsl(0, 0%, 98%);
+}
+
 .dark {
   --background: hsl(240, 10%, 3.9%);
   --foreground: hsl(0, 0%, 98%);
@@ -32,20 +38,31 @@
   --muted-foreground: hsl(240, 5%, 64.9%);
   --popover: hsl(240, 10%, 3.9%);
   --popover-foreground: hsl(0, 0%, 98%);
-  --card: hsl(240, 10%, 3.9%);
+  --card: hsl(240, 8%, 8%);
   --card-foreground: hsl(0, 0%, 98%);
   --border: hsl(240, 3.7%, 15.9%);
   --input: hsl(240, 3.7%, 15.9%);
-  --primary: hsl(214, 84%, 56%);
-  --primary-foreground: hsl(210, 40%, 98%);
+  --primary: hsl(43, 96%, 56%);
+  --primary-foreground: hsl(240, 10%, 3.9%);
   --secondary: hsl(262, 83%, 58%);
   --secondary-foreground: hsl(210, 40%, 98%);
   --accent: hsl(240, 3.7%, 15.9%);
   --accent-foreground: hsl(0, 0%, 98%);
   --destructive: hsl(0, 62.8%, 30.6%);
   --destructive-foreground: hsl(0, 0%, 98%);
-  --ring: hsl(240, 4.9%, 83.9%);
+  --ring: hsl(43, 96%, 56%);
   --radius: 0.5rem;
+}
+
+/* Card-like shadows for dark theme */
+.card-shadow {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  border: 1px solid hsl(240, 3.7%, 15.9%);
+}
+
+.card-shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+  border: 1px solid hsl(240, 3.7%, 15.9%);
 }
 
 @layer base {
