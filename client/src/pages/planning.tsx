@@ -252,6 +252,24 @@ export default function Planning() {
               {/* Step 1: Campaign Details */}
               {currentStep === 1 && (
                 <div>
+                  <div className="flex justify-between items-center mb-4">
+                    <div></div>
+                    <Button
+                      type="button"
+                      variant="link"
+                      size="sm"
+                      onClick={() => {
+                        form.reset();
+                        toast({
+                          title: "Form cleared",
+                          description: "All campaign details have been cleared.",
+                        });
+                      }}
+                      className="text-blue-600 hover:text-blue-800 font-medium h-auto p-0"
+                    >
+                      Clear All
+                    </Button>
+                  </div>
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   <FormField
                     control={form.control}
