@@ -1,7 +1,7 @@
-import { ArrowUpDown, Download, Copy, Eye, ExternalLink } from "lucide-react";
+import { ArrowUpDown, Download, Copy, Eye, ExternalLink, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogClose } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Table,
@@ -144,10 +144,15 @@ export default function ContentProfileTable({
                               </Button>
                             </DialogTrigger>
                             <DialogContent className="max-w-4xl max-h-[80vh] bg-white">
-                              <DialogHeader className="bg-white">
+                              <DialogHeader className="bg-white flex flex-row items-center justify-between">
                                 <DialogTitle className="text-xl font-semibold text-gray-900 bg-white">
                                   Content Targeting: {profile.name}
                                 </DialogTitle>
+                                <DialogClose asChild>
+                                  <Button variant="ghost" size="sm" className="h-6 w-6 p-0 bg-white hover:bg-gray-100">
+                                    <X className="h-4 w-4 text-gray-700" />
+                                  </Button>
+                                </DialogClose>
                               </DialogHeader>
                               <ScrollArea className="h-[60vh] pr-4 bg-white">
                                 <div className="space-y-4 bg-white">
