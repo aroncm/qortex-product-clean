@@ -252,7 +252,6 @@ export default function Planning() {
               {/* Step 1: Campaign Details */}
               {currentStep === 1 && (
                 <div>
-                  <h4 className="text-lg font-medium text-foreground mb-4">Campaign Details</h4>
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   <FormField
                     control={form.control}
