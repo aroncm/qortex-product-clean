@@ -429,6 +429,7 @@ export default function Planning() {
               {/* Step 2: Video Creative Uploads */}
               {currentStep === 2 && (
                 <div>
+                  {console.log('Step 2 - campaignId:', campaignId, 'uploadedFiles:', uploadedFiles.length)}
                   {campaignId ? (
                     <FileUpload
                       campaignId={campaignId}
