@@ -187,6 +187,49 @@ export default function Insights() {
     );
   }
 
+  // Handle errors from API calls
+  if (campaignError || insightsError) {
+    return (
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <Card className="card-shadow">
+          <CardContent className="pt-6">
+            <div className="text-center py-12">
+              <div className="mb-6">
+                <AlertTriangle className="h-16 w-16 text-primary mx-auto mb-4" />
+                <h2 className="text-2xl font-semibold text-foreground mb-2">Insights Not Available</h2>
+                <p className="text-muted-foreground mb-6 max-w-md mx-auto">
+                  Unable to load insights data. Please ensure your campaign is complete and try generating insights again.
+                </p>
+              </div>
+              
+              <div className="space-y-4 mb-8">
+                <div className="flex items-center justify-center text-sm text-muted-foreground">
+                  <div className="w-2 h-2 bg-muted rounded-full mr-3"></div>
+                  Create campaign details
+                </div>
+                <div className="flex items-center justify-center text-sm text-muted-foreground">
+                  <div className="w-2 h-2 bg-muted rounded-full mr-3"></div>
+                  Upload video creatives
+                </div>
+                <div className="flex items-center justify-center text-sm text-muted-foreground">
+                  <div className="w-2 h-2 bg-muted rounded-full mr-3"></div>
+                  Generate insights
+                </div>
+              </div>
+
+              <Link href="/">
+                <Button className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-3" size="lg">
+                  <ArrowLeft className="h-4 w-4 mr-2" />
+                  Go to Campaign Inputs
+                </Button>
+              </Link>
+            </div>
+          </CardContent>
+        </Card>
+      </main>
+    );
+  }
+
   if (!insights) {
     return (
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
