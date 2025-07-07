@@ -16,6 +16,7 @@ function Router() {
       <Route path="/" component={Planning} />
       <Route path="/analysis/:campaignId" component={Analysis} />
       <Route path="/insights/:campaignId" component={Insights} />
+      <Route path="/insights" component={Insights} />
       <Route path="/activation" component={Activation} />
       <Route component={NotFound} />
     </Switch>
