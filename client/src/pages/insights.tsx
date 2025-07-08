@@ -132,19 +132,19 @@ export default function Insights() {
       const a = document.createElement('a');
       a.style.display = 'none';
       a.href = url;
-      a.download = 'content-profiles.csv';
+      a.download = 'content_recommendations.csv';
       document.body.appendChild(a);
       a.click();
       window.URL.revokeObjectURL(url);
       
       toast({
         title: "Export successful",
-        description: "Content profiles CSV downloaded successfully.",
+        description: "Content recommendations CSV downloaded successfully.",
       });
     } catch (error) {
       toast({
         title: "Export failed",
-        description: "Failed to export content profiles.",
+        description: "Failed to export content recommendations.",
         variant: "destructive",
       });
     }
@@ -340,7 +340,7 @@ export default function Insights() {
         </div>
       </div>
 
-      {/* Video Creative Section */}
+      {/* Video Creative Navigation */}
       <Card className="mb-8 bg-gradient-to-r from-primary/5 to-secondary/5 border-primary/20">
         <CardHeader className="pb-4">
           <div className="flex items-center justify-between">
@@ -353,71 +353,61 @@ export default function Insights() {
                 <p className="text-muted-foreground">Select a video to view corresponding insights</p>
               </div>
             </div>
-            {videos.length > 1 && (
-              <div className="flex items-center space-x-2">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={previousVideo}
-                  disabled={videos.length <= 1}
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </Button>
-                <span className="text-sm text-muted-foreground">
-                  {selectedVideoIndex + 1} of {videos.length}
-                </span>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={nextVideo}
-                  disabled={videos.length <= 1}
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </Button>
-              </div>
-            )}
           </div>
         </CardHeader>
         <CardContent>
-          <div className="flex items-start space-x-6">
-            {/* Video Preview */}
-            <div className="flex-shrink-0">
-              <div className="w-48 h-32 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg overflow-hidden relative">
-                <div className="absolute inset-0 bg-black/20"></div>
-                <div className="relative z-10 flex flex-col items-center justify-center text-white h-full">
-                  <Video className="w-8 h-8 mb-2" />
-                  <div className="text-xs font-bold tracking-wide">DEMO</div>
-                </div>
-                <div className="absolute inset-0 flex items-center justify-center hover:bg-black/20 transition-colors">
-                  <div className="bg-white/20 backdrop-blur-sm rounded-full p-2">
-                    <Play className="w-4 h-4 text-white fill-white" />
+          {/* Video Navigation */}
+          <div className="flex items-center space-x-4 mb-6">
+            {videos.map((video, index) => (
+              <div
+                key={video.id}
+                onClick={() => setSelectedVideoIndex(index)}
+                className={`relative cursor-pointer rounded-lg border-2 transition-all ${
+                  selectedVideoIndex === index
+                    ? 'border-primary shadow-lg scale-105'
+                    : 'border-border hover:border-primary/50'
+                }`}
+              >
+                <div className="w-32 h-20 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg overflow-hidden relative">
+                  <div className="absolute inset-0 bg-black/20"></div>
+                  <div className="relative z-10 flex flex-col items-center justify-center text-white h-full">
+                    <Video className="w-4 h-4 mb-1" />
+                    <div className="text-xs font-bold tracking-wide">{index + 1}</div>
+                  </div>
+                  <div className="absolute inset-0 flex items-center justify-center hover:bg-black/20 transition-colors">
+                    <div className="bg-white/20 backdrop-blur-sm rounded-full p-1">
+                      <Play className="w-3 h-3 text-white fill-white" />
+                    </div>
                   </div>
                 </div>
+                <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 bg-background border border-border rounded px-2 py-1 text-xs font-medium truncate max-w-32">
+                  {video.fileName}
+                </div>
               </div>
-            </div>
-            
-            {/* Video Details */}
-            <div className="flex-1">
-              <h3 className="text-xl font-semibold text-foreground mb-2">
-                {currentVideo?.fileName || 'TechFlow_User_Testimonials_30s.mp4'}
-              </h3>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
-                <div>
-                  <span className="text-muted-foreground">Duration:</span>
-                  <div className="font-medium text-foreground">{currentVideo?.duration || '30s'}</div>
-                </div>
-                <div>
-                  <span className="text-muted-foreground">Resolution:</span>
-                  <div className="font-medium text-foreground">{currentVideo?.resolution || '1920x1080'}</div>
-                </div>
-                <div>
-                  <span className="text-muted-foreground">File Size:</span>
-                  <div className="font-medium text-foreground">{currentVideo?.fileSize ? (parseInt(currentVideo.fileSize) / (1024*1024)).toFixed(1) + ' MB' : '24.4 MB'}</div>
-                </div>
-                <div>
-                  <span className="text-muted-foreground">Format:</span>
-                  <div className="font-medium text-foreground">MP4</div>
-                </div>
+            ))}
+          </div>
+          
+          {/* Selected Video Details */}
+          <div className="bg-muted/30 rounded-lg p-4">
+            <h3 className="text-lg font-semibold text-foreground mb-3">
+              {currentVideo?.fileName || 'Video Creative'}
+            </h3>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+              <div>
+                <span className="text-muted-foreground">Duration:</span>
+                <div className="font-medium text-foreground">{currentVideo?.duration || '30s'}</div>
+              </div>
+              <div>
+                <span className="text-muted-foreground">Resolution:</span>
+                <div className="font-medium text-foreground">{currentVideo?.resolution || '1920x1080'}</div>
+              </div>
+              <div>
+                <span className="text-muted-foreground">File Size:</span>
+                <div className="font-medium text-foreground">{currentVideo?.fileSize ? (parseInt(currentVideo.fileSize) / (1024*1024)).toFixed(1) + ' MB' : '24.4 MB'}</div>
+              </div>
+              <div>
+                <span className="text-muted-foreground">Format:</span>
+                <div className="font-medium text-foreground">MP4</div>
               </div>
             </div>
           </div>
@@ -467,7 +457,13 @@ export default function Insights() {
         </TabsContent>
 
         <TabsContent value="content" className="space-y-6">
-          <h2 className="text-2xl font-semibold text-foreground">Content Recommendations</h2>
+          <div className="flex justify-between items-center">
+            <h2 className="text-2xl font-semibold text-foreground">Content Recommendations</h2>
+            <Button variant="outline" onClick={handleExportContent}>
+              <Download className="w-4 h-4 mr-2" />
+              Export CSV
+            </Button>
+          </div>
           
           <ContentProfileTable
             profiles={insights.content || []}

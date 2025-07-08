@@ -85,61 +85,61 @@ export default function ContentProfileTable({
   return (
     <div className="mb-8">
 
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+      <div className="bg-card rounded-lg shadow-sm border border-border overflow-hidden">
         <div className="overflow-x-auto">
           <Table>
             <TableHeader>
-              <TableRow className="bg-gray-50">
-                <TableHead className="font-medium text-gray-500 uppercase tracking-wider">
+              <TableRow className="bg-muted/50 border-border">
+                <TableHead className="font-medium text-muted-foreground uppercase tracking-wider">
                   Profile Name
                   <Button variant="ghost" size="sm" className="ml-1 p-1">
                     <ArrowUpDown className="w-3 h-3" />
                   </Button>
                 </TableHead>
-                <TableHead className="font-medium text-gray-500 uppercase tracking-wider">
+                <TableHead className="font-medium text-muted-foreground uppercase tracking-wider">
                   Resonance Score
                   <Button variant="ghost" size="sm" className="ml-1 p-1">
                     <ArrowUpDown className="w-3 h-3" />
                   </Button>
                 </TableHead>
-                <TableHead className="font-medium text-gray-500 uppercase tracking-wider">
+                <TableHead className="font-medium text-muted-foreground uppercase tracking-wider">
                   Content Category
                 </TableHead>
-                <TableHead className="font-medium text-gray-500 uppercase tracking-wider">
+                <TableHead className="font-medium text-muted-foreground uppercase tracking-wider">
                   Content Targeting
                 </TableHead>
-                <TableHead className="font-medium text-gray-500 uppercase tracking-wider">
+                <TableHead className="font-medium text-muted-foreground uppercase tracking-wider">
                   Media Channel
                 </TableHead>
-                <TableHead className="font-medium text-gray-500 uppercase tracking-wider">
+                <TableHead className="font-medium text-muted-foreground uppercase tracking-wider">
                   Platform
                 </TableHead>
-                <TableHead className="font-medium text-gray-500 uppercase tracking-wider">
+                <TableHead className="font-medium text-muted-foreground uppercase tracking-wider">
                   Rationale
                 </TableHead>
-                <TableHead className="font-medium text-gray-500 uppercase tracking-wider">
+                <TableHead className="font-medium text-muted-foreground uppercase tracking-wider">
                   Actions
                 </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {profiles.map((profile, index) => (
-                <TableRow key={index} className="hover:bg-gray-50">
+                <TableRow key={index} className="hover:bg-muted/30 border-border">
                   <TableCell>
-                    <div className="text-sm font-medium text-gray-900">{profile.name}</div>
-                    <div className="text-sm text-gray-500">{profile.description}</div>
+                    <div className="text-sm font-medium text-foreground">{profile.name}</div>
+                    <div className="text-sm text-muted-foreground">{profile.description}</div>
                   </TableCell>
                   <TableCell>
                     <div className="flex items-center">
                       <div className="flex-1 mr-3">
-                        <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div className="w-full bg-muted rounded-full h-2">
                           <div
                             className={`h-2 rounded-full ${getScoreColor(profile.score)}`}
                             style={{ width: `${profile.score}%` }}
                           ></div>
                         </div>
                       </div>
-                      <span className="text-sm font-semibold text-gray-900">{profile.score}</span>
+                      <span className="text-sm font-semibold text-foreground">{profile.score}</span>
                     </div>
                   </TableCell>
                   <TableCell>
@@ -148,7 +148,7 @@ export default function ContentProfileTable({
                     </Badge>
                   </TableCell>
                   <TableCell>
-                    <div className="text-xs text-gray-600 max-w-sm">
+                    <div className="text-xs text-muted-foreground max-w-sm">
                       {profile.contentPieces && profile.contentPieces.length > 0 ? (
                         <div className="space-y-2">
                           <ul className="space-y-1">
@@ -158,43 +158,43 @@ export default function ContentProfileTable({
                           </ul>
                           <Dialog>
                             <DialogTrigger asChild>
-                              <Button variant="link" size="sm" className="h-auto p-0 text-xs text-blue-600 hover:text-blue-800 font-medium">
+                              <Button variant="link" size="sm" className="h-auto p-0 text-xs text-primary hover:text-primary/80 font-medium">
                                 <Eye className="w-3 h-3 mr-1" />
                                 View all {profile.contentPieces.length} recommendations
                               </Button>
                             </DialogTrigger>
-                            <DialogContent className="max-w-4xl max-h-[80vh] bg-white">
-                              <DialogHeader className="bg-white flex flex-row items-center justify-between">
-                                <DialogTitle className="text-xl font-semibold text-gray-900 bg-white">
+                            <DialogContent className="max-w-4xl max-h-[80vh] bg-background border-border">
+                              <DialogHeader className="bg-background flex flex-row items-center justify-between">
+                                <DialogTitle className="text-xl font-semibold text-foreground bg-background">
                                   Content Targeting: {profile.name}
                                 </DialogTitle>
                                 <DialogClose asChild>
-                                  <Button variant="ghost" size="sm" className="h-6 w-6 p-0 bg-white hover:bg-gray-100">
-                                    <X className="h-4 w-4 text-gray-700" />
+                                  <Button variant="ghost" size="sm" className="h-6 w-6 p-0 bg-background hover:bg-muted">
+                                    <X className="h-4 w-4 text-muted-foreground" />
                                   </Button>
                                 </DialogClose>
                               </DialogHeader>
-                              <ScrollArea className="h-[60vh] pr-4 bg-white">
-                                <div className="space-y-4 bg-white">
+                              <ScrollArea className="h-[60vh] pr-4 bg-background">
+                                <div className="space-y-4 bg-background">
                                   {/* Media Channels & Platforms Summary */}
-                                  <div className="bg-gray-50 rounded-lg p-4 mb-4">
-                                    <h4 className="text-sm font-semibold text-gray-900 mb-3">Channel & Platform Distribution</h4>
+                                  <div className="bg-muted/50 rounded-lg p-4 mb-4">
+                                    <h4 className="text-sm font-semibold text-foreground mb-3">Channel & Platform Distribution</h4>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                       <div>
-                                        <p className="text-xs font-medium text-gray-700 mb-2">Media Channels:</p>
+                                        <p className="text-xs font-medium text-muted-foreground mb-2">Media Channels:</p>
                                         <div className="flex flex-wrap gap-1">
                                           {getMediaChannelsFromContent(profile.contentPieces || []).map((channel, idx) => (
-                                            <Badge key={idx} variant="outline" className="text-xs bg-white border-gray-300 text-gray-700">
+                                            <Badge key={idx} variant="outline" className="text-xs bg-background border-border text-foreground">
                                               {channel}
                                             </Badge>
                                           ))}
                                         </div>
                                       </div>
                                       <div>
-                                        <p className="text-xs font-medium text-gray-700 mb-2">Platforms:</p>
+                                        <p className="text-xs font-medium text-muted-foreground mb-2">Platforms:</p>
                                         <div className="flex flex-wrap gap-1">
                                           {getPlatformsFromContent(profile.contentPieces || []).map((platform, idx) => (
-                                            <Badge key={idx} variant="secondary" className="text-xs bg-blue-50 border-blue-200 text-blue-700">
+                                            <Badge key={idx} variant="secondary" className="text-xs bg-primary/10 border-primary/20 text-primary">
                                               {platform}
                                             </Badge>
                                           ))}
@@ -209,25 +209,25 @@ export default function ContentProfileTable({
                                         ? [piece.split(':')[0], piece.split(' - ')[0].split(': ')[1], piece.split(' - ')[1]]
                                         : [piece.split(':')[0], piece.split(': ')[1], ''];
                                       return (
-                                        <div key={idx} className="border border-gray-200 rounded-lg p-3 hover:bg-gray-50 bg-white">
+                                        <div key={idx} className="border border-border rounded-lg p-3 hover:bg-muted/30 bg-card">
                                           <div className="flex items-center justify-between">
                                             <div className="flex-1">
-                                              <Badge variant="outline" className="mb-2 text-xs bg-gray-100 border-gray-300 text-gray-700">
+                                              <Badge variant="outline" className="mb-2 text-xs bg-muted border-border text-foreground">
                                                 {platform}
                                               </Badge>
-                                              <div className="text-sm font-medium text-gray-900 bg-white">
+                                              <div className="text-sm font-medium text-foreground bg-card">
                                                 {description || url}
                                               </div>
                                               {url && url.startsWith('http') && (
-                                                <div className="text-xs text-gray-600 mt-1 break-all bg-white">
+                                                <div className="text-xs text-muted-foreground mt-1 break-all bg-card">
                                                   {url}
                                                 </div>
                                               )}
                                             </div>
                                             {url && url.startsWith('http') && (
-                                              <Button variant="ghost" size="sm" asChild className="bg-white hover:bg-gray-100">
+                                              <Button variant="ghost" size="sm" asChild className="bg-card hover:bg-muted">
                                                 <a href={url} target="_blank" rel="noopener noreferrer">
-                                                  <ExternalLink className="w-4 h-4 text-gray-700" />
+                                                  <ExternalLink className="w-4 h-4 text-muted-foreground" />
                                                 </a>
                                               </Button>
                                             )}
@@ -242,7 +242,7 @@ export default function ContentProfileTable({
                           </Dialog>
                         </div>
                       ) : (
-                        <span className="text-gray-400 italic">Content examples not available</span>
+                        <span className="text-muted-foreground italic">Content examples not available</span>
                       )}
                     </div>
                   </TableCell>
@@ -250,42 +250,42 @@ export default function ContentProfileTable({
                     <div className="space-y-2">
                       <div className="flex flex-wrap gap-1">
                         {getMediaChannelsFromContent(profile.contentPieces || []).slice(0, 2).map((channel, idx) => (
-                          <Badge key={idx} variant="outline" className="text-xs bg-white border-gray-300 text-gray-700">
+                          <Badge key={idx} variant="outline" className="text-xs bg-background border-border text-foreground">
                             {channel}
                           </Badge>
                         ))}
                         {getMediaChannelsFromContent(profile.contentPieces || []).length > 2 && (
-                          <Badge variant="outline" className="text-xs bg-gray-100 border-gray-300 text-gray-500">
+                          <Badge variant="outline" className="text-xs bg-muted border-border text-muted-foreground">
                             +{getMediaChannelsFromContent(profile.contentPieces || []).length - 2}
                           </Badge>
                         )}
                       </div>
                       <Dialog>
                         <DialogTrigger asChild>
-                          <Button variant="link" size="sm" className="h-auto p-0 text-xs text-blue-600 hover:text-blue-800 font-medium">
+                          <Button variant="link" size="sm" className="h-auto p-0 text-xs text-primary hover:text-primary/80 font-medium">
                             <Eye className="w-3 h-3 mr-1" />
                             View all channels
                           </Button>
                         </DialogTrigger>
-                        <DialogContent className="max-w-2xl max-h-[80vh] bg-white">
-                          <DialogHeader className="bg-white flex flex-row items-center justify-between">
-                            <DialogTitle className="text-xl font-semibold text-gray-900 bg-white">
+                        <DialogContent className="max-w-2xl max-h-[80vh] bg-background border-border">
+                          <DialogHeader className="bg-background flex flex-row items-center justify-between">
+                            <DialogTitle className="text-xl font-semibold text-foreground bg-background">
                               Media Channel Opportunities: {profile.name}
                             </DialogTitle>
                             <DialogClose asChild>
-                              <Button variant="ghost" size="sm" className="h-6 w-6 p-0 bg-white hover:bg-gray-100">
-                                <X className="h-4 w-4 text-gray-700" />
+                              <Button variant="ghost" size="sm" className="h-6 w-6 p-0 bg-background hover:bg-muted">
+                                <X className="h-4 w-4 text-muted-foreground" />
                               </Button>
                             </DialogClose>
                           </DialogHeader>
-                          <ScrollArea className="h-[60vh] pr-4 bg-white">
-                            <div className="space-y-3 bg-white">
+                          <ScrollArea className="h-[60vh] pr-4 bg-background">
+                            <div className="space-y-3 bg-background">
                               {getMediaChannelsFromContent(profile.contentPieces || []).map((channel, idx) => (
-                                <div key={idx} className="border border-gray-200 rounded-lg p-3 bg-white">
-                                  <Badge variant="outline" className="mb-2 text-xs bg-white border-gray-300 text-gray-700">
+                                <div key={idx} className="border border-border rounded-lg p-3 bg-card">
+                                  <Badge variant="outline" className="mb-2 text-xs bg-background border-border text-foreground">
                                     {channel}
                                   </Badge>
-                                  <div className="text-sm text-gray-600">
+                                  <div className="text-sm text-muted-foreground">
                                     Available across {profile.contentPieces?.filter(piece => 
                                       getMediaChannelsFromContent([piece]).includes(channel)
                                     ).length} content targeting opportunities
@@ -302,42 +302,42 @@ export default function ContentProfileTable({
                     <div className="space-y-2">
                       <div className="flex flex-wrap gap-1">
                         {getPlatformsFromContent(profile.contentPieces || []).slice(0, 2).map((platform, idx) => (
-                          <Badge key={idx} variant="outline" className="text-xs bg-white border-gray-300 text-gray-700">
+                          <Badge key={idx} variant="outline" className="text-xs bg-background border-border text-foreground">
                             {platform}
                           </Badge>
                         ))}
                         {getPlatformsFromContent(profile.contentPieces || []).length > 2 && (
-                          <Badge variant="outline" className="text-xs bg-gray-100 border-gray-300 text-gray-500">
+                          <Badge variant="outline" className="text-xs bg-muted border-border text-muted-foreground">
                             +{getPlatformsFromContent(profile.contentPieces || []).length - 2}
                           </Badge>
                         )}
                       </div>
                       <Dialog>
                         <DialogTrigger asChild>
-                          <Button variant="link" size="sm" className="h-auto p-0 text-xs text-blue-600 hover:text-blue-800 font-medium">
+                          <Button variant="link" size="sm" className="h-auto p-0 text-xs text-primary hover:text-primary/80 font-medium">
                             <Eye className="w-3 h-3 mr-1" />
                             View all platforms
                           </Button>
                         </DialogTrigger>
-                        <DialogContent className="max-w-2xl max-h-[80vh] bg-white">
-                          <DialogHeader className="bg-white flex flex-row items-center justify-between">
-                            <DialogTitle className="text-xl font-semibold text-gray-900 bg-white">
+                        <DialogContent className="max-w-2xl max-h-[80vh] bg-background border-border">
+                          <DialogHeader className="bg-background flex flex-row items-center justify-between">
+                            <DialogTitle className="text-xl font-semibold text-foreground bg-background">
                               Platform Opportunities: {profile.name}
                             </DialogTitle>
                             <DialogClose asChild>
-                              <Button variant="ghost" size="sm" className="h-6 w-6 p-0 bg-white hover:bg-gray-100">
-                                <X className="h-4 w-4 text-gray-700" />
+                              <Button variant="ghost" size="sm" className="h-6 w-6 p-0 bg-background hover:bg-muted">
+                                <X className="h-4 w-4 text-muted-foreground" />
                               </Button>
                             </DialogClose>
                           </DialogHeader>
-                          <ScrollArea className="h-[60vh] pr-4 bg-white">
-                            <div className="space-y-3 bg-white">
+                          <ScrollArea className="h-[60vh] pr-4 bg-background">
+                            <div className="space-y-3 bg-background">
                               {getPlatformsFromContent(profile.contentPieces || []).map((platform, idx) => (
-                                <div key={idx} className="border border-gray-200 rounded-lg p-3 bg-white">
-                                  <Badge variant="outline" className="mb-2 text-xs bg-white border-gray-300 text-gray-700">
+                                <div key={idx} className="border border-border rounded-lg p-3 bg-card">
+                                  <Badge variant="outline" className="mb-2 text-xs bg-background border-border text-foreground">
                                     {platform}
                                   </Badge>
-                                  <div className="text-sm text-gray-600">
+                                  <div className="text-sm text-muted-foreground">
                                     Available across {profile.contentPieces?.filter(piece => 
                                       getPlatformsFromContent([piece]).includes(platform)
                                     ).length} content targeting opportunities
@@ -351,7 +351,7 @@ export default function ContentProfileTable({
                     </div>
                   </TableCell>
                   <TableCell>
-                    <div className="text-sm text-gray-900 max-w-xs">{profile.rationale}</div>
+                    <div className="text-sm text-foreground max-w-xs">{profile.rationale}</div>
                   </TableCell>
                   <TableCell>
                     <Button
