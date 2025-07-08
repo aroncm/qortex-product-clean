@@ -465,7 +465,16 @@ async function processInsights(campaignId: string, campaign: any, broadcastProgr
       const filePath = video.url.startsWith('/uploads/') 
         ? `uploads/${path.basename(video.url)}`
         : video.url;
-      const transcription = await transcribeVideo(filePath);
+      
+      console.log(`Attempting to transcribe: ${filePath}`);
+      let transcription;
+      try {
+        transcription = await transcribeVideo(filePath);
+        console.log(`Transcription successful for ${video.fileName}:`, transcription.text.substring(0, 100) + '...');
+      } catch (transcribeError) {
+        console.error(`Transcription failed for ${video.fileName}:`, transcribeError);
+        throw new Error(`Failed to transcribe video: ${transcribeError.message}`);
+      }
       allTranscripts += transcription.text + "\n\n";
 
       // Update asset with transcript

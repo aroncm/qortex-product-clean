@@ -7,6 +7,11 @@ const openai = new OpenAI({
 });
 
 export async function transcribeVideo(audioFilePath: string): Promise<{ text: string, duration?: number }> {
+  // Check if file exists
+  if (!fs.existsSync(audioFilePath)) {
+    throw new Error(`Video file not found: ${audioFilePath}`);
+  }
+
   const audioReadStream = fs.createReadStream(audioFilePath);
 
   const transcription = await openai.audio.transcriptions.create({
