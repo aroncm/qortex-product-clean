@@ -440,12 +440,12 @@ export default function Planning() {
                   <h4 className="text-lg font-medium text-foreground">Video Creative Uploads</h4>
                   
                   {campaignId ? (
-                    <div className="bg-green-50 p-4 rounded border">
-                      <p className="text-sm mb-4">Campaign ready for uploads: {campaignId}</p>
-                      <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
-                        <p className="text-gray-600">FileUpload component placeholder</p>
-                        <p className="text-sm text-gray-500 mt-2">Would show file upload interface here</p>
-                      </div>
+                    <div className="space-y-4">
+                      <FileUpload
+                        campaignId={campaignId}
+                        uploadedFiles={uploadedFiles}
+                        onFilesChange={setUploadedFiles}
+                      />
                     </div>
                   ) : (
                     <div className="bg-yellow-50 p-4 rounded border text-center">
