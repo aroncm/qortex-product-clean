@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CloudUpload, X, Video } from "lucide-react";
+import { CloudUpload, X, Video, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
@@ -165,7 +165,20 @@ export default function FileUploadSimple({ campaignId, uploadedFiles, onFilesCha
               <Card key={file.id} className="p-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-3">
-                    <Video className="w-8 h-8 text-muted-foreground" />
+                    {file.url && !file.uploading ? (
+                      <div className="relative">
+                        <video 
+                          className="w-16 h-12 object-cover rounded border"
+                          src={file.url}
+                          preload="metadata"
+                        />
+                        <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-30 rounded">
+                          <Video className="w-4 h-4 text-white" />
+                        </div>
+                      </div>
+                    ) : (
+                      <Video className="w-8 h-8 text-muted-foreground" />
+                    )}
                     <div>
                       <p className="font-medium">{file.fileName}</p>
                       <p className="text-sm text-muted-foreground">{file.fileSize}</p>
@@ -173,14 +186,57 @@ export default function FileUploadSimple({ campaignId, uploadedFiles, onFilesCha
                     </div>
                   </div>
                   {!file.uploading && (
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => removeFile(file.id)}
-                      className="text-red-600 hover:text-red-700"
-                    >
-                      <X className="w-4 h-4" />
-                    </Button>
+                    <div className="flex items-center space-x-2">
+                      {file.url && (
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => {
+                            const video = document.createElement('video');
+                            video.src = file.url!;
+                            video.controls = true;
+                            video.style.width = '100%';
+                            video.style.maxWidth = '800px';
+                            video.style.height = 'auto';
+                            
+                            const dialog = document.createElement('div');
+                            dialog.className = 'fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4';
+                            dialog.onclick = () => document.body.removeChild(dialog);
+                            
+                            const container = document.createElement('div');
+                            container.className = 'bg-white dark:bg-gray-900 rounded-lg p-4 max-w-4xl w-full';
+                            container.onclick = (e) => e.stopPropagation();
+                            
+                            const title = document.createElement('h3');
+                            title.className = 'text-lg font-semibold mb-4 text-gray-900 dark:text-gray-100';
+                            title.textContent = file.fileName;
+                            
+                            const closeBtn = document.createElement('button');
+                            closeBtn.innerHTML = '×';
+                            closeBtn.className = 'absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-2xl';
+                            closeBtn.onclick = () => document.body.removeChild(dialog);
+                            
+                            container.appendChild(title);
+                            container.appendChild(video);
+                            container.style.position = 'relative';
+                            container.appendChild(closeBtn);
+                            dialog.appendChild(container);
+                            document.body.appendChild(dialog);
+                          }}
+                          title="Preview video"
+                        >
+                          <Play className="w-4 h-4" />
+                        </Button>
+                      )}
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => removeFile(file.id)}
+                        className="text-red-600 hover:text-red-700"
+                      >
+                        <X className="w-4 h-4" />
+                      </Button>
+                    </div>
                   )}
                 </div>
               </Card>
