@@ -506,7 +506,9 @@ async function processInsights(campaignId: string, campaign: any, broadcastProgr
       });
 
       // Summarize creative
+      console.log(`Starting creative analysis for video ${i + 1}...`);
       const summary = await summarizeCreative(transcription.text);
+      console.log(`Creative analysis completed for video ${i + 1}`);
       allSummaries += summary + "\n\n";
 
       await storage.updateCreativeAsset(video.id, {

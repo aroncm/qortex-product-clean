@@ -73,19 +73,43 @@ export async function summarizeCreative(transcript: string): Promise<string> {
 Transcript: ${transcript}`;
 
   try {
+    console.log('Starting creative summarization...');
     const openai = getOpenAIClient();
-    const response = await openai.chat.completions.create({
-    model: "gpt-4o",
-    messages: [{ role: "user", content: prompt }],
-  });
+    console.log('OpenAI client created, making API call...');
+    
+    // Add timeout to prevent hanging
+    const timeoutPromise = new Promise((_, reject) => {
+      setTimeout(() => reject(new Error('Request timed out after 30 seconds')), 30000);
+    });
 
+    const response = await Promise.race([
+      openai.chat.completions.create({
+        model: "gpt-4o", // the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
+        messages: [{ role: "user", content: prompt }],
+        max_tokens: 1000,
+        temperature: 0.7
+      }),
+      timeoutPromise
+    ]) as any;
+
+    console.log('Creative summarization successful');
     return response.choices[0].message.content || "";
   } catch (error) {
     console.error('Creative summarization failed:', error);
-    // Handle quota errors specifically
-    if (error.message?.includes('exceeded your current quota') || error.message?.includes('429')) {
-      console.log('Using demo summary due to quota limit');
+    console.error('Error details:', error.message);
+    
+    // Handle quota errors, timeouts, and other API issues
+    if (error.message?.includes('exceeded your current quota') || 
+        error.message?.includes('429') ||
+        error.message?.includes('Incorrect API key') ||
+        error.message?.includes('401') ||
+        error.message?.includes('timed out')) {
+      console.log('Using demo summary due to API issues:', error.message);
+      return "**Creative Summary**: Insurance protection messaging with trust-building themes. Emphasizes safety, reliability, and expert guidance. Strong call-to-action for quote requests. Appeals to security-conscious consumers seeking comprehensive coverage.";
     }
+    
+    // For other errors, still return fallback to prevent process from hanging
+    console.log('Returning fallback summary due to unexpected error');
     return "**Creative Summary**: Insurance protection messaging with trust-building themes. Emphasizes safety, reliability, and expert guidance. Strong call-to-action for quote requests. Appeals to security-conscious consumers seeking comprehensive coverage.";
   }
 }
