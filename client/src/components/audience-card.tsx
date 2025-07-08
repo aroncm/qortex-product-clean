@@ -6,7 +6,7 @@ import { Users, Laptop, ChartLine, Building } from "lucide-react";
 interface AudienceCardProps {
   name: string;
   rationale: string;
-  demographics: string;
+  demographics: string | object;
   matchLevel: "High Match" | "Medium Match" | "Low Match";
   icon?: string;
   onExport?: () => void;
@@ -27,6 +27,16 @@ export default function AudienceCard({
   icon = "users",
   onExport,
 }: AudienceCardProps) {
+  // Handle demographics as either string or object
+  const formatDemographics = (demo: string | object): string => {
+    if (typeof demo === 'string') return demo;
+    if (typeof demo === 'object' && demo !== null) {
+      return Object.entries(demo)
+        .map(([key, value]) => `${key}: ${value}`)
+        .join(', ');
+    }
+    return 'Demographics not available';
+  };
   const IconComponent = iconMap[icon] || Users;
   
   const getMatchColor = (level: string) => {
@@ -74,7 +84,7 @@ export default function AudienceCard({
           
           <div>
             <h4 className="text-sm font-medium text-muted-foreground mb-1">Demographics</h4>
-            <p className="text-sm text-foreground leading-relaxed">{demographics}</p>
+            <p className="text-sm text-foreground leading-relaxed">{formatDemographics(demographics)}</p>
           </div>
         </div>
 
