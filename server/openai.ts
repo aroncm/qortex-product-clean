@@ -140,6 +140,17 @@ Provide:
 - category: content category (Educational, Testimonial, Narrative, Authority)
 - score: numerical score 0-100
 - rationale: why this content type is effective
+- contentPieces: array of 6-8 specific content recommendations, each formatted as "Content Type - Platform/Channel - Targeting Details"
+
+Example contentPieces format:
+[
+  "Educational How-To Videos - YouTube - Target tech professionals aged 25-45 seeking productivity tips",
+  "Customer Success Stories - LinkedIn - Focus on B2B decision makers in enterprise companies",
+  "Product Demo Content - Facebook/Instagram - Reach small business owners with visual demonstrations",
+  "Expert Interview Series - Podcast Platforms - Engage industry thought leaders and their audiences",
+  "Infographic Content - Twitter/X - Share quick insights for busy professionals",
+  "Webinar Series - Email Marketing - Deep-dive content for qualified leads"
+]
 
 Return response as JSON with "audiences" and "content" arrays.`;
 
@@ -195,14 +206,30 @@ Return response as JSON with "audiences" and "content" arrays.`;
           description: "Agent-led guidance content emphasizing personalized service",
           score: 89,
           category: "Authority",
-          rationale: "Builds trust through professional expertise positioning"
+          rationale: "Builds trust through professional expertise positioning",
+          contentPieces: [
+            "Agent Video Testimonials - YouTube - Target first-time insurance buyers seeking guidance",
+            "Expert Q&A Series - LinkedIn - Reach professionals making coverage decisions",
+            "Live Consultation Sessions - Facebook Live - Engage families evaluating policies",
+            "Educational Webinars - Email Marketing - Deep-dive content for qualified prospects",
+            "Authority Articles - Blog/SEO - Capture search traffic for insurance questions",
+            "Comparison Guides - PDF Downloads - Lead magnets for decision-stage prospects"
+          ]
         },
         {
           name: "Protection Stories",
           description: "Real customer testimonials about coverage benefits",
           score: 84,
           category: "Testimonial",
-          rationale: "Emotional appeal through relatable protection scenarios"
+          rationale: "Emotional appeal through relatable protection scenarios",
+          contentPieces: [
+            "Customer Video Testimonials - YouTube - Share real claims experiences with similar demographics",
+            "Success Story Posts - Facebook/Instagram - Visual storytelling for family protection scenarios",
+            "Case Study Articles - Blog/Website - Detailed protection stories for informed buyers",
+            "Review Highlight Reels - TikTok/Instagram Reels - Quick testimonial clips for younger audiences",
+            "Podcast Guest Appearances - Audio Platforms - Long-form customer story sharing",
+            "Email Success Stories - Newsletter - Personalized testimonials for current customers"
+          ]
         }
       ]
     };
