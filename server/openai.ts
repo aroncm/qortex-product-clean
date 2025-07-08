@@ -59,6 +59,10 @@ Transcript: ${transcript}`;
     return response.choices[0].message.content || "";
   } catch (error) {
     console.error('Creative summarization failed:', error);
+    // Handle quota errors specifically
+    if (error.message?.includes('exceeded your current quota') || error.message?.includes('429')) {
+      console.log('Using demo summary due to quota limit');
+    }
     return "**Creative Summary**: Insurance protection messaging with trust-building themes. Emphasizes safety, reliability, and expert guidance. Strong call-to-action for quote requests. Appeals to security-conscious consumers seeking comprehensive coverage.";
   }
 }
@@ -116,7 +120,11 @@ Return response as JSON with "audiences" and "content" arrays.`;
     };
   } catch (error) {
     console.error('Insights generation failed:', error);
-    // Return demo insights for API key issues
+    // Handle quota errors specifically 
+    if (error.message?.includes('exceeded your current quota') || error.message?.includes('429')) {
+      console.log('Using demo insights due to quota limit');
+    }
+    // Return demo insights for API issues
     return {
       audiences: [
         {
