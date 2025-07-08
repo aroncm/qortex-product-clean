@@ -119,8 +119,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       // Delete file from disk
-      if (fs.existsSync(asset.url)) {
-        fs.unlinkSync(asset.url);
+      const filePath = asset.url.startsWith('/uploads/') ? 
+        path.join(process.cwd(), asset.url.substring(1)) : asset.url;
+      if (fs.existsSync(filePath)) {
+        fs.unlinkSync(filePath);
       }
 
       await storage.deleteCreativeAsset(req.params.id);

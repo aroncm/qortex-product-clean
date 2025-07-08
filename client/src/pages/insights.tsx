@@ -356,58 +356,110 @@ export default function Insights() {
           </div>
         </CardHeader>
         <CardContent>
-          {/* Video Navigation */}
-          <div className="flex items-center space-x-4 mb-6">
-            {videos.map((video, index) => (
-              <div
-                key={video.id}
-                onClick={() => setSelectedVideoIndex(index)}
-                className={`relative cursor-pointer rounded-lg border-2 transition-all ${
-                  selectedVideoIndex === index
-                    ? 'border-primary shadow-lg scale-105'
-                    : 'border-border hover:border-primary/50'
-                }`}
-              >
-                <div className="w-32 h-20 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg overflow-hidden relative">
-                  <div className="absolute inset-0 bg-black/20"></div>
-                  <div className="relative z-10 flex flex-col items-center justify-center text-white h-full">
-                    <Video className="w-4 h-4 mb-1" />
-                    <div className="text-xs font-bold tracking-wide">{index + 1}</div>
+          {/* Video Navigation - Only show if multiple videos */}
+          {videos.length > 1 && (
+            <div className="flex items-center space-x-3 mb-6 overflow-x-auto pb-2">
+              {videos.map((video, index) => (
+                <div
+                  key={video.id}
+                  onClick={() => setSelectedVideoIndex(index)}
+                  className={`relative cursor-pointer rounded-lg border-2 transition-all flex-shrink-0 ${
+                    selectedVideoIndex === index
+                      ? 'border-primary shadow-lg scale-105'
+                      : 'border-border hover:border-primary/50'
+                  }`}
+                >
+                  <div className="w-24 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg overflow-hidden relative">
+                    {video.url ? (
+                      <>
+                        <video
+                          src={video.url}
+                          className="w-full h-full object-cover"
+                          muted
+                          preload="metadata"
+                          onError={(e) => console.log('Video error:', e)}
+                        />
+                        <div className="absolute inset-0 flex items-center justify-center hover:bg-black/20 transition-colors">
+                          <div className="bg-white/20 backdrop-blur-sm rounded-full p-1">
+                            <Play className="w-2 h-2 text-white fill-white" />
+                          </div>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <div className="absolute inset-0 bg-black/20"></div>
+                        <div className="relative z-10 flex flex-col items-center justify-center text-white h-full">
+                          <Video className="w-3 h-3 mb-1" />
+                          <div className="text-xs font-bold tracking-wide">{index + 1}</div>
+                        </div>
+                        <div className="absolute inset-0 flex items-center justify-center hover:bg-black/20 transition-colors">
+                          <div className="bg-white/20 backdrop-blur-sm rounded-full p-1">
+                            <Play className="w-2 h-2 text-white fill-white" />
+                          </div>
+                        </div>
+                      </>
+                    )}
                   </div>
-                  <div className="absolute inset-0 flex items-center justify-center hover:bg-black/20 transition-colors">
-                    <div className="bg-white/20 backdrop-blur-sm rounded-full p-1">
-                      <Play className="w-3 h-3 text-white fill-white" />
-                    </div>
+                  <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 bg-background border border-border rounded px-1 py-0.5 text-xs font-medium truncate max-w-24">
+                    {video.fileName?.split('.')[0].substring(0, 8)}...
                   </div>
                 </div>
-                <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 bg-background border border-border rounded px-2 py-1 text-xs font-medium truncate max-w-32">
-                  {video.fileName}
-                </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
           
-          {/* Selected Video Details */}
-          <div className="bg-muted/30 rounded-lg p-4">
-            <h3 className="text-lg font-semibold text-foreground mb-3">
-              {currentVideo?.fileName || 'Video Creative'}
-            </h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
-              <div>
-                <span className="text-muted-foreground">Duration:</span>
-                <div className="font-medium text-foreground">{currentVideo?.duration || '30s'}</div>
+          {/* Main Video Display */}
+          <div className="flex items-start space-x-6">
+            <div className="flex-shrink-0">
+              <div className="w-64 h-36 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg overflow-hidden relative">
+                {currentVideo?.url ? (
+                  <video
+                    src={currentVideo.url}
+                    className="w-full h-full object-cover"
+                    controls
+                    preload="metadata"
+                    poster=""
+                    onError={(e) => console.log('Main video error:', e)}
+                  />
+                ) : (
+                  <>
+                    <div className="absolute inset-0 bg-black/20"></div>
+                    <div className="relative z-10 flex flex-col items-center justify-center text-white h-full">
+                      <Video className="w-8 h-8 mb-2" />
+                      <div className="text-sm font-bold tracking-wide">VIDEO</div>
+                    </div>
+                    <div className="absolute inset-0 flex items-center justify-center hover:bg-black/20 transition-colors">
+                      <div className="bg-white/20 backdrop-blur-sm rounded-full p-3">
+                        <Play className="w-6 h-6 text-white fill-white" />
+                      </div>
+                    </div>
+                  </>
+                )}
               </div>
-              <div>
-                <span className="text-muted-foreground">Resolution:</span>
-                <div className="font-medium text-foreground">{currentVideo?.resolution || '1920x1080'}</div>
-              </div>
-              <div>
-                <span className="text-muted-foreground">File Size:</span>
-                <div className="font-medium text-foreground">{currentVideo?.fileSize ? (parseInt(currentVideo.fileSize) / (1024*1024)).toFixed(1) + ' MB' : '24.4 MB'}</div>
-              </div>
-              <div>
-                <span className="text-muted-foreground">Format:</span>
-                <div className="font-medium text-foreground">MP4</div>
+            </div>
+            
+            {/* Video Details */}
+            <div className="flex-1">
+              <h3 className="text-xl font-semibold text-foreground mb-3">
+                {currentVideo?.fileName || 'Video Creative'}
+              </h3>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                <div>
+                  <span className="text-muted-foreground">Duration:</span>
+                  <div className="font-medium text-foreground">{currentVideo?.duration || '0:00'}</div>
+                </div>
+                <div>
+                  <span className="text-muted-foreground">Resolution:</span>
+                  <div className="font-medium text-foreground">{currentVideo?.resolution || '1920x1080'}</div>
+                </div>
+                <div>
+                  <span className="text-muted-foreground">File Size:</span>
+                  <div className="font-medium text-foreground">{currentVideo?.fileSize ? (parseInt(currentVideo.fileSize) / (1024*1024)).toFixed(1) + ' MB' : 'N/A'}</div>
+                </div>
+                <div>
+                  <span className="text-muted-foreground">Format:</span>
+                  <div className="font-medium text-foreground">MP4</div>
+                </div>
               </div>
             </div>
           </div>
