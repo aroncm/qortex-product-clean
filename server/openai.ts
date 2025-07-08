@@ -8,6 +8,8 @@ function getOpenAIClient() {
     throw new Error("OPENAI_API_KEY environment variable is not set");
   }
   
+  console.log(`Using API key ending in: ...${process.env.OPENAI_API_KEY.slice(-4)}`);
+  
   return new OpenAI({ 
     apiKey: process.env.OPENAI_API_KEY
   });
