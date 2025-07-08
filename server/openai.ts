@@ -140,16 +140,18 @@ Provide:
 - category: content category (Educational, Testimonial, Narrative, Authority)
 - score: numerical score 0-100
 - rationale: why this content type is effective
-- contentPieces: array of 6-8 specific content recommendations, each formatted as "Content Type - Platform/Channel - Targeting Details"
+- contentPieces: array of 8-12 specific content recommendations with URLs and detailed placement info, formatted as "Platform: URL - Content Description (Ad Format/Placement)"
 
 Example contentPieces format:
 [
-  "Educational How-To Videos - YouTube - Target tech professionals aged 25-45 seeking productivity tips",
-  "Customer Success Stories - LinkedIn - Focus on B2B decision makers in enterprise companies",
-  "Product Demo Content - Facebook/Instagram - Reach small business owners with visual demonstrations",
-  "Expert Interview Series - Podcast Platforms - Engage industry thought leaders and their audiences",
-  "Infographic Content - Twitter/X - Share quick insights for busy professionals",
-  "Webinar Series - Email Marketing - Deep-dive content for qualified leads"
+  "YouTube: https://youtube.com/@financeguy - Personal Finance Channel (Pre-roll video ads targeting 25-45 professionals)",
+  "Website: https://nerdwallet.com/insurance - NerdWallet Insurance Section (Banner video ads on comparison pages)",
+  "Podcast: https://choosefi.com/ - ChooseFI Financial Independence Podcast (Host-read sponsorships)",
+  "Website: https://reddit.com/r/personalfinance - Reddit Personal Finance Community (Native video content)",
+  "TV: CNBC's Morning Business News - Financial news programming (30-second commercial spots)",
+  "Website: https://mint.com/blog - Mint Financial Blog (In-content video integrations)",
+  "YouTube: https://youtube.com/@daveramsey - Dave Ramsey Financial Advice (Mid-roll video ads)",
+  "Website: https://bankrate.com/ - Bankrate Financial Tools (Video case studies and testimonials)"
 ]
 
 Return response as JSON with "audiences" and "content" arrays.`;
@@ -208,12 +210,16 @@ Return response as JSON with "audiences" and "content" arrays.`;
           category: "Authority",
           rationale: "Builds trust through professional expertise positioning",
           contentPieces: [
-            "Agent Video Testimonials - YouTube - Target first-time insurance buyers seeking guidance",
-            "Expert Q&A Series - LinkedIn - Reach professionals making coverage decisions",
-            "Live Consultation Sessions - Facebook Live - Engage families evaluating policies",
-            "Educational Webinars - Email Marketing - Deep-dive content for qualified prospects",
-            "Authority Articles - Blog/SEO - Capture search traffic for insurance questions",
-            "Comparison Guides - PDF Downloads - Lead magnets for decision-stage prospects"
+            "YouTube: https://youtube.com/@allstate - Allstate Official Channel (Agent testimonial videos with 15-second pre-roll)",
+            "Website: https://nerdwallet.com/insurance/auto - NerdWallet Auto Insurance Guide (Expert Q&A video integrations)",
+            "Podcast: https://clarkhoward.com/ - Clark Howard Consumer Show (Host-read expert advice segments)",
+            "Website: https://reddit.com/r/insurance - Reddit Insurance Community (AMA video sessions with agents)",
+            "TV: Local News Morning Shows - Regional broadcast slots (30-second consultation offer commercials)",
+            "Website: https://progressive.com/answers/ - Progressive Insurance FAQ (Educational video content)",
+            "YouTube: https://youtube.com/@daveramsey - Dave Ramsey Financial Peace (Mid-roll insurance planning videos)",
+            "Website: https://bankrate.com/insurance/ - Bankrate Insurance Center (Comparison guide videos)",
+            "Podcast: https://financialpeace.com/ - Financial Peace University (Expert interview segments)",
+            "Website: https://consumerreports.org/cars/car-insurance/ - Consumer Reports Auto Insurance (Authority content videos)"
           ]
         },
         {
@@ -223,12 +229,16 @@ Return response as JSON with "audiences" and "content" arrays.`;
           category: "Testimonial",
           rationale: "Emotional appeal through relatable protection scenarios",
           contentPieces: [
-            "Customer Video Testimonials - YouTube - Share real claims experiences with similar demographics",
-            "Success Story Posts - Facebook/Instagram - Visual storytelling for family protection scenarios",
-            "Case Study Articles - Blog/Website - Detailed protection stories for informed buyers",
-            "Review Highlight Reels - TikTok/Instagram Reels - Quick testimonial clips for younger audiences",
-            "Podcast Guest Appearances - Audio Platforms - Long-form customer story sharing",
-            "Email Success Stories - Newsletter - Personalized testimonials for current customers"
+            "YouTube: https://youtube.com/@allstate - Allstate Claims Stories (Customer testimonial videos as sponsored content)",
+            "Website: https://reviews.cars.com/insurance - Cars.com Insurance Reviews (Video testimonial integrations)",
+            "TV: Weather Channel Storm Coverage - Local weather programming (Protection story commercials during severe weather)",
+            "Website: https://nextdoor.com/ - Nextdoor Neighborhood App (Local customer story video posts)",
+            "Podcast: https://thisamericanlife.org/ - This American Life Stories (Customer story sponsorships)",
+            "Website: https://facebook.com/groups/firsttimehomebuyers - First-Time Homebuyer Groups (Protection story videos)",
+            "TikTok: https://tiktok.com/@allstate - Allstate TikTok (Quick customer testimonial clips)",
+            "Website: https://reddit.com/r/personalfinance - Reddit Personal Finance (Customer AMA video sessions)",
+            "YouTube: https://youtube.com/@kellybluebook - Kelley Blue Book Channel (Auto protection story integrations)",
+            "Website: https://edmunds.com/car-insurance/ - Edmunds Insurance Guide (Case study video content)"
           ]
         }
       ]
