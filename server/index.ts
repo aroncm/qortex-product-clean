@@ -6,6 +6,12 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
+// Debug API key on startup
+console.log("=== API Key Check ===");
+console.log("OPENAI_API_KEY exists:", !!process.env.OPENAI_API_KEY);
+console.log("OPENAI_API_KEY ends with:", process.env.OPENAI_API_KEY ? process.env.OPENAI_API_KEY.slice(-4) : "N/A");
+console.log("=====================");
+
 app.use((req, res, next) => {
   const start = Date.now();
   const path = req.path;
