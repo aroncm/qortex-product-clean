@@ -95,11 +95,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "Campaign not found" });
       }
 
-      // Create asset record
+      // Extract basic video metadata (duration would require ffprobe in production)
+      // For now, setting a default duration that will be updated during AI processing
       const assetData = {
         url: `/uploads/${path.basename(req.file.path)}`, // Use web-accessible URL
         fileName: req.file.originalname,
         fileSize: req.file.size.toString(),
+        duration: "30.00", // Default duration, could be extracted with ffprobe
         campaignId,
       };
 

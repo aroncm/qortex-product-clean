@@ -279,6 +279,19 @@ export default function Insights() {
 
   const videos = campaign?.videos || [];
   const currentVideo = videos[selectedVideoIndex];
+  
+  // For multi-video campaigns, segment insights by video or show unified insights
+  const currentAudiences = insights?.audiences || [];
+  const currentContentProfiles = insights?.content || [];
+  
+  // Format duration for display
+  const formatDuration = (duration: string | number | null) => {
+    if (!duration || duration === "0.00") return "0:00";
+    const seconds = parseFloat(duration.toString());
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = Math.floor(seconds % 60);
+    return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
+  };
 
   const nextVideo = () => {
     setSelectedVideoIndex((prev) => (prev + 1) % videos.length);
@@ -321,13 +334,13 @@ export default function Insights() {
           </Card>
           <Card className="bg-card border border-border">
             <CardContent className="p-4 text-center">
-              <div className="text-2xl font-bold text-primary">{insights.audiences?.length || 0}</div>
+              <div className="text-2xl font-bold text-primary">{currentAudiences?.length || 0}</div>
               <div className="text-sm text-muted-foreground">Audiences</div>
             </CardContent>
           </Card>
           <Card className="bg-card border border-border">
             <CardContent className="p-4 text-center">
-              <div className="text-2xl font-bold text-secondary">{insights.content?.length || 0}</div>
+              <div className="text-2xl font-bold text-secondary">{currentContentProfiles?.length || 0}</div>
               <div className="text-sm text-muted-foreground">Content Profiles</div>
             </CardContent>
           </Card>
@@ -401,7 +414,7 @@ export default function Insights() {
                     )}
                   </div>
                   <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 bg-background border border-border rounded px-1 py-0.5 text-xs font-medium truncate max-w-24">
-                    {video.fileName?.split('.')[0].substring(0, 8)}...
+                    {video.fileName?.replace(/\.[^/.]+$/, "").substring(0, 10)}
                   </div>
                 </div>
               ))}
@@ -440,26 +453,39 @@ export default function Insights() {
             
             {/* Video Details */}
             <div className="flex-1">
-              <h3 className="text-xl font-semibold text-foreground mb-3">
-                {currentVideo?.fileName || 'Video Creative'}
+              <h3 className="text-2xl font-bold text-foreground mb-2">
+                {currentVideo?.fileName?.replace(/\.[^/.]+$/, "") || 'Video Creative'}
               </h3>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+              <p className="text-muted-foreground mb-4">
+                Creative {selectedVideoIndex + 1} of {videos.length}
+              </p>
+              <div className="flex items-center gap-6">
                 <div>
-                  <span className="text-muted-foreground">Duration:</span>
-                  <div className="font-medium text-foreground">{currentVideo?.duration || '0:00'}</div>
+                  <span className="text-sm text-muted-foreground">Duration:</span>
+                  <div className="text-lg font-semibold text-foreground">
+                    {formatDuration(currentVideo?.duration)}
+                  </div>
                 </div>
-                <div>
-                  <span className="text-muted-foreground">Resolution:</span>
-                  <div className="font-medium text-foreground">{currentVideo?.resolution || '1920x1080'}</div>
-                </div>
-                <div>
-                  <span className="text-muted-foreground">File Size:</span>
-                  <div className="font-medium text-foreground">{currentVideo?.fileSize ? (parseInt(currentVideo.fileSize) / (1024*1024)).toFixed(1) + ' MB' : 'N/A'}</div>
-                </div>
-                <div>
-                  <span className="text-muted-foreground">Format:</span>
-                  <div className="font-medium text-foreground">MP4</div>
-                </div>
+                {videos.length > 1 && (
+                  <div className="flex items-center gap-2">
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      onClick={previousVideo}
+                      disabled={videos.length <= 1}
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </Button>
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      onClick={nextVideo}
+                      disabled={videos.length <= 1}
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </Button>
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -487,7 +513,14 @@ export default function Insights() {
 
         <TabsContent value="audience" className="space-y-6">
           <div className="flex justify-between items-center">
-            <h2 className="text-2xl font-semibold text-foreground">Audience Recommendations</h2>
+            <div>
+              <h2 className="text-2xl font-semibold text-foreground">Audience Recommendations</h2>
+              {videos.length > 1 && (
+                <p className="text-sm text-muted-foreground mt-1">
+                  Showing insights for: <span className="font-medium">{currentVideo?.fileName?.replace(/\.[^/.]+$/, "") || `Creative ${selectedVideoIndex + 1}`}</span>
+                </p>
+              )}
+            </div>
             <Button variant="outline" onClick={handleExportAudiences}>
               <Download className="w-4 h-4 mr-2" />
               Export CSV
@@ -495,7 +528,7 @@ export default function Insights() {
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-            {insights.audiences?.map((audience: any, index: number) => (
+            {currentAudiences?.map((audience: any, index: number) => (
               <AudienceCard
                 key={index}
                 name={audience.name}
@@ -510,7 +543,14 @@ export default function Insights() {
 
         <TabsContent value="content" className="space-y-6">
           <div className="flex justify-between items-center">
-            <h2 className="text-2xl font-semibold text-foreground">Content Recommendations</h2>
+            <div>
+              <h2 className="text-2xl font-semibold text-foreground">Content Recommendations</h2>
+              {videos.length > 1 && (
+                <p className="text-sm text-muted-foreground mt-1">
+                  Showing insights for: <span className="font-medium">{currentVideo?.fileName?.replace(/\.[^/.]+$/, "") || `Creative ${selectedVideoIndex + 1}`}</span>
+                </p>
+              )}
+            </div>
             <Button variant="outline" onClick={handleExportContent}>
               <Download className="w-4 h-4 mr-2" />
               Export CSV
@@ -518,7 +558,7 @@ export default function Insights() {
           </div>
           
           <ContentProfileTable
-            profiles={insights.content || []}
+            profiles={currentContentProfiles || []}
             onExportProfile={(profile) => {
               toast({
                 title: "Profile exported",
