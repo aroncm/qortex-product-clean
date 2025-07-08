@@ -13,7 +13,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import CampaignStepper from "@/components/campaign-stepper";
-import FileUpload from "@/components/file-upload";
+import FileUploadSimple from "@/components/file-upload-simple";
 
 const campaignSchema = z.object({
   name: z.string().min(1, "Campaign name is required"),
@@ -441,7 +441,7 @@ export default function Planning() {
                   
                   {campaignId ? (
                     <div className="space-y-4">
-                      <FileUpload
+                      <FileUploadSimple
                         campaignId={campaignId}
                         uploadedFiles={uploadedFiles}
                         onFilesChange={setUploadedFiles}
