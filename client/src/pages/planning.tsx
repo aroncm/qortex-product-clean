@@ -389,11 +389,13 @@ export default function Planning() {
                         <FormItem>
                           <FormLabel>Flight Start Date *</FormLabel>
                           <FormControl>
-                            <Input 
-                              type="date" 
-                              {...field} 
-                              className="bg-background text-foreground [&::-webkit-calendar-picker-indicator]:opacity-100 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:invert [&::-webkit-calendar-picker-indicator]:brightness-100 [&::-webkit-calendar-picker-indicator]:w-4 [&::-webkit-calendar-picker-indicator]:h-4" 
-                            />
+                            <div className="date-input-wrapper">
+                              <Input 
+                                type="date" 
+                                {...field} 
+                                className="bg-background text-foreground" 
+                              />
+                            </div>
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -407,11 +409,13 @@ export default function Planning() {
                         <FormItem>
                           <FormLabel>Flight End Date *</FormLabel>
                           <FormControl>
-                            <Input 
-                              type="date" 
-                              {...field} 
-                              className="bg-background text-foreground [&::-webkit-calendar-picker-indicator]:opacity-100 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:invert [&::-webkit-calendar-picker-indicator]:brightness-100 [&::-webkit-calendar-picker-indicator]:w-4 [&::-webkit-calendar-picker-indicator]:h-4" 
-                            />
+                            <div className="date-input-wrapper">
+                              <Input 
+                                type="date" 
+                                {...field} 
+                                className="bg-background text-foreground" 
+                              />
+                            </div>
                           </FormControl>
                           <FormMessage />
                         </FormItem>
