@@ -474,14 +474,6 @@ export default function Planning() {
           {/* Step 2: Video Creative Uploads */}
               {currentStep === 2 && (
                 <div className="space-y-6" onClick={(e) => e.stopPropagation()}>
-                  {console.log('Step 2 rendering - currentStep:', currentStep, 'campaignId:', campaignId)}
-                  <div className="bg-blue-50 p-4 rounded border">
-                    <h4 className="text-lg font-medium text-foreground mb-2">Debug Info</h4>
-                    <p className="text-sm">Current Step: {currentStep}</p>
-                    <p className="text-sm">Campaign ID: {campaignId || 'Not set'}</p>
-                    <p className="text-sm">Files: {uploadedFiles.length}</p>
-                  </div>
-                  
                   <h4 className="text-lg font-medium text-foreground">Video Creative Uploads</h4>
                   
                   {campaignId ? (
@@ -497,6 +489,19 @@ export default function Planning() {
                       <p className="text-muted-foreground">Creating campaign...</p>
                     </div>
                   )}
+                  
+                  {/* Submit Button for Step 2 */}
+                  <div className="flex justify-center mt-8 pt-6 border-t border-border">
+                    <Button
+                      type="button"
+                      size="lg"
+                      onClick={onGenerateInsights}
+                      disabled={!canProceed() || generateInsightsMutation.isPending}
+                      className="px-12 py-3 text-lg font-semibold bg-green-600 hover:bg-green-700"
+                    >
+                      {generateInsightsMutation.isPending ? "Generating..." : "Submit & Generate Insights"}
+                    </Button>
+                  </div>
                 </div>
           )}
 
