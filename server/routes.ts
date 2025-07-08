@@ -1,4 +1,5 @@
 import type { Express } from "express";
+import express from "express";
 import { createServer, type Server } from "http";
 import { WebSocketServer, WebSocket } from "ws";
 import { storage } from "./storage";
@@ -15,6 +16,9 @@ const upload = multer({
 
 export async function registerRoutes(app: Express): Promise<Server> {
   const httpServer = createServer(app);
+  
+  // Serve uploaded files statically
+  app.use('/uploads', express.static('uploads'));
   
   // WebSocket server for real-time progress updates
   const wss = new WebSocketServer({ server: httpServer, path: '/ws' });
@@ -81,13 +85,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // File upload route
   app.post("/api/campaigns/:id/videos", upload.single('video'), async (req, res) => {
     try {
-      console.log('Upload request received:', {
-        hasFile: !!req.file,
-        fileField: req.file ? req.file.fieldname : 'none',
-        filename: req.file ? req.file.originalname : 'none',
-        contentType: req.headers['content-type']
-      });
-      
       if (!req.file) {
         return res.status(400).json({ message: "No video file uploaded" });
       }
@@ -100,7 +97,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // Create asset record
       const assetData = {
-        url: req.file.path,
+        url: `/uploads/${path.basename(req.file.path)}`, // Use web-accessible URL
         fileName: req.file.originalname,
         fileSize: req.file.size.toString(),
         campaignId,
@@ -109,6 +106,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const asset = await storage.createCreativeAsset(assetData);
       res.json(asset);
     } catch (error) {
+      console.error('Video upload error:', error);
       res.status(500).json({ message: "Failed to upload video" });
     }
   });
@@ -227,8 +225,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       res.json({ message: "Analysis started", campaignId });
 
-      // Background processing
-      processInsights(campaignId, campaign, broadcastProgress);
+      // Background processing with error handling
+      processInsights(campaignId, campaign, broadcastProgress).catch((error) => {
+        console.error('Insights generation error:', error);
+        broadcastProgress(campaignId, {
+          step: "error",
+          progress: 0,
+          message: `Analysis failed: ${error.message}`
+        });
+      });
     } catch (error) {
       console.error('Generate insights error:', error);
       res.status(500).json({ message: "Failed to start analysis", error: error.message });
@@ -456,8 +461,11 @@ async function processInsights(campaignId: string, campaign: any, broadcastProgr
         message: `Transcribing video ${i + 1} of ${campaign.videos.length}...`
       });
 
-      // Transcribe audio
-      const transcription = await transcribeVideo(video.url);
+      // Transcribe audio - convert web URL back to file path
+      const filePath = video.url.startsWith('/uploads/') 
+        ? `uploads/${path.basename(video.url)}`
+        : video.url;
+      const transcription = await transcribeVideo(filePath);
       allTranscripts += transcription.text + "\n\n";
 
       // Update asset with transcript
