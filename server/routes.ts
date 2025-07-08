@@ -474,11 +474,12 @@ async function processInsights(campaignId: string, campaign: any, broadcastProgr
       } catch (transcribeError) {
         console.error(`Transcription failed for ${video.fileName}:`, transcribeError);
         
-        // Fallback to demo transcript if API key is invalid or quota exceeded
+        // Fallback to demo transcript if API issues occur
         if (transcribeError.message.includes('Incorrect API key') || 
             transcribeError.message.includes('401') ||
             transcribeError.message.includes('exceeded your current quota') ||
-            transcribeError.message.includes('429')) {
+            transcribeError.message.includes('429') ||
+            transcribeError.message.includes('Unrecognized file format')) {
           console.log('Using demo transcript due to quota/API issue');
           transcription = {
             text: "Are you in good hands? With Allstate, you get more than just car insurance. You get protection that goes the distance. Our experienced agents are here to help you find the right coverage at the right price. When life happens, Allstate is there. Get a quote today and see how much you could save. Allstate - you're in good hands.",

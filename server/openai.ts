@@ -19,24 +19,47 @@ function getOpenAIClient() {
   });
 }
 
-export async function transcribeVideo(audioFilePath: string): Promise<{ text: string, duration?: number }> {
+export async function transcribeVideo(videoFilePath: string): Promise<{ text: string, duration?: number }> {
   // Check if file exists
-  if (!fs.existsSync(audioFilePath)) {
-    throw new Error(`Video file not found: ${audioFilePath}`);
+  if (!fs.existsSync(videoFilePath)) {
+    throw new Error(`Video file not found: ${videoFilePath}`);
   }
 
   const openai = getOpenAIClient();
-  const audioReadStream = fs.createReadStream(audioFilePath);
-
-  const transcription = await openai.audio.transcriptions.create({
-    file: audioReadStream,
-    model: "whisper-1",
-  });
-
-  return {
-    text: transcription.text,
-    duration: transcription.duration || 0,
-  };
+  
+  // For video files, we need to extract audio first using ffmpeg
+  const path = require('path');
+  const { execSync } = require('child_process');
+  
+  const audioFilePath = videoFilePath.replace(path.extname(videoFilePath), '.mp3');
+  
+  try {
+    // Extract audio from video using ffmpeg
+    console.log(`Extracting audio from ${videoFilePath} to ${audioFilePath}`);
+    execSync(`ffmpeg -i "${videoFilePath}" -vn -acodec mp3 -ar 44100 -ac 2 "${audioFilePath}" -y`);
+    
+    // Now transcribe the audio file
+    const audioReadStream = fs.createReadStream(audioFilePath);
+    
+    const transcription = await openai.audio.transcriptions.create({
+      file: audioReadStream,
+      model: "whisper-1",
+    });
+    
+    // Clean up the temporary audio file
+    fs.unlinkSync(audioFilePath);
+    
+    return {
+      text: transcription.text,
+      duration: transcription.duration || 0,
+    };
+  } catch (error) {
+    // Clean up temp file if it exists
+    if (fs.existsSync(audioFilePath)) {
+      fs.unlinkSync(audioFilePath);
+    }
+    throw error;
+  }
 }
 
 export async function summarizeCreative(transcript: string): Promise<string> {
