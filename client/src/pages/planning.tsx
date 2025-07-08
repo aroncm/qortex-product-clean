@@ -392,7 +392,7 @@ export default function Planning() {
                             <Input 
                               type="date" 
                               {...field} 
-                              className="bg-background text-foreground [&::-webkit-calendar-picker-indicator]:opacity-100 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:invert-0 [&::-webkit-calendar-picker-indicator]:filter-none dark:[&::-webkit-calendar-picker-indicator]:invert" 
+                              className="bg-background text-foreground [&::-webkit-calendar-picker-indicator]:opacity-100 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:invert [&::-webkit-calendar-picker-indicator]:brightness-100 [&::-webkit-calendar-picker-indicator]:w-4 [&::-webkit-calendar-picker-indicator]:h-4" 
                             />
                           </FormControl>
                           <FormMessage />
@@ -410,7 +410,7 @@ export default function Planning() {
                             <Input 
                               type="date" 
                               {...field} 
-                              className="bg-background text-foreground [&::-webkit-calendar-picker-indicator]:opacity-100 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:invert-0 [&::-webkit-calendar-picker-indicator]:filter-none dark:[&::-webkit-calendar-picker-indicator]:invert" 
+                              className="bg-background text-foreground [&::-webkit-calendar-picker-indicator]:opacity-100 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:invert [&::-webkit-calendar-picker-indicator]:brightness-100 [&::-webkit-calendar-picker-indicator]:w-4 [&::-webkit-calendar-picker-indicator]:h-4" 
                             />
                           </FormControl>
                           <FormMessage />
