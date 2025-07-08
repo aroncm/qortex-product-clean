@@ -94,11 +94,15 @@ export default function FileUploadSimple({ campaignId, uploadedFiles, onFilesCha
         formData.append('video', file);
 
         try {
-          const response = await apiRequest(
-            'POST',
-            `/api/campaigns/${campaignId}/videos`,
-            formData
-          );
+          // Use fetch directly for file uploads instead of apiRequest
+          const response = await fetch(`/api/campaigns/${campaignId}/videos`, {
+            method: 'POST',
+            body: formData
+          });
+
+          if (!response.ok) {
+            throw new Error(`Upload failed: ${response.status}`);
+          }
 
           const uploadedFile = await response.json();
           
