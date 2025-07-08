@@ -1,5 +1,7 @@
 import OpenAI from "openai";
 import fs from "fs";
+import path from "path";
+import { execSync } from "child_process";
 import { TEMP_API_KEY } from "./api-key-temp";
 
 // the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
@@ -28,9 +30,6 @@ export async function transcribeVideo(videoFilePath: string): Promise<{ text: st
   const openai = getOpenAIClient();
   
   // For video files, we need to extract audio first using ffmpeg
-  const path = require('path');
-  const { execSync } = require('child_process');
-  
   const audioFilePath = videoFilePath.replace(path.extname(videoFilePath), '.mp3');
   
   try {
