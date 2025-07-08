@@ -34,8 +34,16 @@ export default function FileUploadSimple({ campaignId, uploadedFiles, onFilesCha
   };
 
   const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
     const files = Array.from(e.target.files || []);
     await uploadFiles(files);
+  };
+
+  const handleButtonClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    document.getElementById('video-upload')?.click();
   };
 
   const uploadFiles = async (files: File[]) => {
@@ -196,7 +204,8 @@ export default function FileUploadSimple({ campaignId, uploadedFiles, onFilesCha
         />
         
         <Button
-          onClick={() => document.getElementById('video-upload')?.click()}
+          type="button"
+          onClick={handleButtonClick}
           disabled={uploading || uploadedFiles.length >= 5}
           className="mb-2"
         >

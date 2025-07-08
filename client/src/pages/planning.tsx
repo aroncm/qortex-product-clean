@@ -195,6 +195,11 @@ export default function Planning() {
     generateInsightsMutation.mutate();
   };
 
+  const handleFormSubmit = (data: CampaignFormData) => {
+    // Form submission is handled via onNext button, not direct form submit
+    // This prevents unwanted form submissions
+  };
+
   return (
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
@@ -262,10 +267,10 @@ export default function Planning() {
 
       <Card className="card-shadow-lg">
         <CardContent className="p-6">
-          <Form {...form}>
-            <form className="space-y-6">
-              {/* Step 1: Campaign Details */}
-              {currentStep === 1 && (
+          {/* Step 1: Campaign Details */}
+          {currentStep === 1 && (
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(handleFormSubmit)} className="space-y-6">
                 <div>
                   <div className="flex justify-between items-center mb-4">
                     <div></div>
@@ -424,11 +429,13 @@ export default function Planning() {
                   />
                   </div>
                 </div>
-              )}
+              </form>
+            </Form>
+          )}
 
-              {/* Step 2: Video Creative Uploads */}
+          {/* Step 2: Video Creative Uploads */}
               {currentStep === 2 && (
-                <div className="space-y-6">
+                <div className="space-y-6" onClick={(e) => e.stopPropagation()}>
                   {console.log('Step 2 rendering - currentStep:', currentStep, 'campaignId:', campaignId)}
                   <div className="bg-blue-50 p-4 rounded border">
                     <h4 className="text-lg font-medium text-foreground mb-2">Debug Info</h4>
@@ -440,7 +447,7 @@ export default function Planning() {
                   <h4 className="text-lg font-medium text-foreground">Video Creative Uploads</h4>
                   
                   {campaignId ? (
-                    <div className="space-y-4">
+                    <div className="space-y-4" onClick={(e) => e.stopPropagation()}>
                       <FileUploadSimple
                         campaignId={campaignId}
                         uploadedFiles={uploadedFiles}
@@ -453,10 +460,10 @@ export default function Planning() {
                     </div>
                   )}
                 </div>
-              )}
+          )}
 
-              {/* Step 3: Generate Insights */}
-              {currentStep === 3 && (
+          {/* Step 3: Generate Insights */}
+          {currentStep === 3 && (
                 <div>
                   <div className="text-center py-12">
                     <div className="max-w-md mx-auto">
@@ -494,9 +501,7 @@ export default function Planning() {
                     </div>
                   </div>
                 </div>
-              )}
-            </form>
-          </Form>
+          )}
         </CardContent>
       </Card>
     </main>
