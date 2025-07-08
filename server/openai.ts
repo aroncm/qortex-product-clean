@@ -30,12 +30,13 @@ export async function transcribeVideo(videoFilePath: string): Promise<{ text: st
   const openai = getOpenAIClient();
   
   // For video files, we need to extract audio first using ffmpeg
-  const audioFilePath = videoFilePath.replace(path.extname(videoFilePath), '.mp3');
+  const videoExt = path.extname(videoFilePath);
+  const audioFilePath = videoFilePath.slice(0, -videoExt.length) + '.mp3';
   
   try {
     // Extract audio from video using ffmpeg
     console.log(`Extracting audio from ${videoFilePath} to ${audioFilePath}`);
-    execSync(`ffmpeg -i "${videoFilePath}" -vn -acodec mp3 -ar 44100 -ac 2 "${audioFilePath}" -y`);
+    execSync(`ffmpeg -i "${videoFilePath}" -vn -acodec libmp3lame -ar 44100 -ac 2 "${audioFilePath}" -y`, { stdio: 'pipe' });
     
     // Now transcribe the audio file
     const audioReadStream = fs.createReadStream(audioFilePath);
