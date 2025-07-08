@@ -2,11 +2,16 @@ import OpenAI from "openai";
 import fs from "fs";
 
 // the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
-const openai = new OpenAI({ 
-  apiKey: process.env.OPENAI_API_KEY
-});
 
-console.log("OpenAI API key status:", process.env.OPENAI_API_KEY ? `Loaded (${process.env.OPENAI_API_KEY.substring(0, 7)}...)` : "Not found");
+function getOpenAIClient() {
+  if (!process.env.OPENAI_API_KEY) {
+    throw new Error("OPENAI_API_KEY environment variable is not set");
+  }
+  
+  return new OpenAI({ 
+    apiKey: process.env.OPENAI_API_KEY
+  });
+}
 
 export async function transcribeVideo(audioFilePath: string): Promise<{ text: string, duration?: number }> {
   // Check if file exists
@@ -14,6 +19,7 @@ export async function transcribeVideo(audioFilePath: string): Promise<{ text: st
     throw new Error(`Video file not found: ${audioFilePath}`);
   }
 
+  const openai = getOpenAIClient();
   const audioReadStream = fs.createReadStream(audioFilePath);
 
   const transcription = await openai.audio.transcriptions.create({
@@ -37,6 +43,7 @@ export async function summarizeCreative(transcript: string): Promise<string> {
 
 Transcript: ${transcript}`;
 
+  const openai = getOpenAIClient();
   const response = await openai.chat.completions.create({
     model: "gpt-4o",
     messages: [{ role: "user", content: prompt }],
@@ -74,6 +81,7 @@ Provide:
 
 Return response as JSON with "audiences" and "content" arrays.`;
 
+  const openai = getOpenAIClient();
   const response = await openai.chat.completions.create({
     model: "gpt-4o",
     messages: [
