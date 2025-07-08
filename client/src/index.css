@@ -99,6 +99,18 @@ body {
   background: hsl(var(--foreground));
 }
 
+/* Date picker styling */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 1 !important;
+  cursor: pointer !important;
+  filter: invert(0) !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+.dark input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) !important;
+}
+
 /* File upload animation */
 .file-upload-zone {
   transition: all 0.2s ease-in-out;

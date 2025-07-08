@@ -359,9 +359,20 @@ export default function Planning() {
                             className="bg-background text-foreground"
                             onChange={(e) => {
                               const value = e.target.value.replace(/[^\d]/g, '');
-                              const formatted = value ? `$${parseInt(value).toLocaleString()}` : '';
-                              field.onChange(value);
-                              e.target.value = formatted;
+                              if (value) {
+                                const formatted = `$${parseInt(value).toLocaleString()}`;
+                                field.onChange(value);
+                                e.target.value = formatted;
+                              } else {
+                                field.onChange('');
+                                e.target.value = '';
+                              }
+                            }}
+                            onBlur={(e) => {
+                              const value = field.value;
+                              if (value) {
+                                e.target.value = `$${parseInt(value).toLocaleString()}`;
+                              }
                             }}
                           />
                         </FormControl>
@@ -378,7 +389,11 @@ export default function Planning() {
                         <FormItem>
                           <FormLabel>Flight Start Date *</FormLabel>
                           <FormControl>
-                            <Input type="date" {...field} className="bg-background text-foreground [&::-webkit-calendar-picker-indicator]:opacity-100 [&::-webkit-calendar-picker-indicator]:cursor-pointer" />
+                            <Input 
+                              type="date" 
+                              {...field} 
+                              className="bg-background text-foreground [&::-webkit-calendar-picker-indicator]:opacity-100 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:invert-0 [&::-webkit-calendar-picker-indicator]:filter-none dark:[&::-webkit-calendar-picker-indicator]:invert" 
+                            />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -392,7 +407,11 @@ export default function Planning() {
                         <FormItem>
                           <FormLabel>Flight End Date *</FormLabel>
                           <FormControl>
-                            <Input type="date" {...field} className="bg-background text-foreground [&::-webkit-calendar-picker-indicator]:opacity-100 [&::-webkit-calendar-picker-indicator]:cursor-pointer" />
+                            <Input 
+                              type="date" 
+                              {...field} 
+                              className="bg-background text-foreground [&::-webkit-calendar-picker-indicator]:opacity-100 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:invert-0 [&::-webkit-calendar-picker-indicator]:filter-none dark:[&::-webkit-calendar-picker-indicator]:invert" 
+                            />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
