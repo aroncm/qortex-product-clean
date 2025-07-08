@@ -90,8 +90,9 @@ export default function CampaignStepper({
           <div>
             {!isLastStep && (
               <Button
-                onClick={onNext}
-                disabled={!canProceed || isLoading}
+                onClick={currentStep === 1 ? undefined : onNext}
+                disabled={currentStep === 1 || !canProceed || isLoading}
+                className={currentStep === 1 ? 'opacity-50 cursor-not-allowed' : ''}
               >
                 {isLoading ? "Creating..." : `Next: ${steps[currentStep]?.title}`}
                 <ArrowRight className="w-4 h-4 ml-2" />

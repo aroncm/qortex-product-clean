@@ -299,7 +299,7 @@ export default function Planning() {
                       <FormItem>
                         <FormLabel>Campaign Name *</FormLabel>
                         <FormControl>
-                          <Input placeholder="Q1 2024 Brand Awareness Campaign" {...field} />
+                          <Input placeholder="" {...field} className="bg-background text-foreground" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -313,7 +313,7 @@ export default function Planning() {
                       <FormItem>
                         <FormLabel>Advertiser *</FormLabel>
                         <FormControl>
-                          <Input placeholder="TechCorp Inc." {...field} />
+                          <Input placeholder="" {...field} className="bg-background text-foreground" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -354,8 +354,9 @@ export default function Planning() {
                         <FormControl>
                           <Input 
                             type="text" 
-                            placeholder="$250,000" 
+                            placeholder="" 
                             {...field}
+                            className="bg-background text-foreground"
                             onChange={(e) => {
                               const value = e.target.value.replace(/[^\d]/g, '');
                               const formatted = value ? `$${parseInt(value).toLocaleString()}` : '';
@@ -377,7 +378,7 @@ export default function Planning() {
                         <FormItem>
                           <FormLabel>Flight Start Date *</FormLabel>
                           <FormControl>
-                            <Input type="date" {...field} />
+                            <Input type="date" {...field} className="bg-background text-foreground [&::-webkit-calendar-picker-indicator]:opacity-100 [&::-webkit-calendar-picker-indicator]:cursor-pointer" />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -391,7 +392,7 @@ export default function Planning() {
                         <FormItem>
                           <FormLabel>Flight End Date *</FormLabel>
                           <FormControl>
-                            <Input type="date" {...field} />
+                            <Input type="date" {...field} className="bg-background text-foreground [&::-webkit-calendar-picker-indicator]:opacity-100 [&::-webkit-calendar-picker-indicator]:cursor-pointer" />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -413,6 +414,7 @@ export default function Planning() {
                             rows={8}
                             placeholder="Describe your brand, target audience, key messages, competitive landscape, and creative direction..."
                             {...field}
+                            className="bg-background text-foreground"
                           />
                         </FormControl>
                         <div className="flex justify-between items-center mt-2">
@@ -427,6 +429,19 @@ export default function Planning() {
                       </FormItem>
                     )}
                   />
+                  </div>
+                  
+                  {/* Submit Button */}
+                  <div className="flex justify-center mt-8 pt-6 border-t border-border">
+                    <Button
+                      type="button"
+                      size="lg"
+                      onClick={onNext}
+                      disabled={!canProceed() || createCampaignMutation.isPending}
+                      className="px-12 py-3 text-lg font-semibold"
+                    >
+                      {createCampaignMutation.isPending ? "Saving..." : "Submit & Continue to Video Upload"}
+                    </Button>
                   </div>
                 </div>
               </form>
