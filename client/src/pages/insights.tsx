@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import AudienceCard from "@/components/audience-card";
 import ContentProfileTable from "@/components/content-profile-table";
+import ContentRecommendationsTable from "@/components/content-recommendations-table";
 import { useState } from "react";
 
 export default function Insights() {
@@ -557,16 +558,30 @@ export default function Insights() {
             </Button>
           </div>
           
-          <ContentProfileTable
-            profiles={currentContentProfiles || []}
-            onExportProfile={(profile) => {
-              toast({
-                title: "Profile exported",
-                description: `${profile.name} profile details copied to clipboard.`,
-              });
-              navigator.clipboard.writeText(JSON.stringify(profile, null, 2));
-            }}
-          />
+          {/* Check if we have new format content recommendations with resonance scores */}
+          {currentContentProfiles?.some((item: any) => item.resonanceScore !== undefined) ? (
+            <ContentRecommendationsTable
+              recommendations={currentContentProfiles || []}
+              onExportRecommendation={(recommendation) => {
+                toast({
+                  title: "Recommendation exported",
+                  description: `${recommendation.audienceName} content recommendation copied to clipboard.`,
+                });
+                navigator.clipboard.writeText(JSON.stringify(recommendation, null, 2));
+              }}
+            />
+          ) : (
+            <ContentProfileTable
+              profiles={currentContentProfiles || []}
+              onExportProfile={(profile) => {
+                toast({
+                  title: "Profile exported",
+                  description: `${profile.name} profile details copied to clipboard.`,
+                });
+                navigator.clipboard.writeText(JSON.stringify(profile, null, 2));
+              }}
+            />
+          )}
         </TabsContent>
       </Tabs>
     </main>

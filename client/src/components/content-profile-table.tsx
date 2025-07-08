@@ -1,4 +1,5 @@
 import { ArrowUpDown, Download, Copy, Eye, ExternalLink, X } from "lucide-react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogClose } from "@/components/ui/dialog";
@@ -12,28 +13,41 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-interface ContentProfile {
-  name: string;
-  description: string;
-  score: number;
+interface ContentRecommendation {
+  audienceName: string;
+  resonanceScore: number;
+  contentProfiles: string[];
   category: string;
+  placements: string[];
+  channels: string[];
+  platforms: string[];
   rationale: string;
-  contentPieces?: string[];
 }
 
 interface ContentProfileTableProps {
-  profiles: ContentProfile[];
-  onExportProfile?: (profile: ContentProfile) => void;
+  recommendations: ContentRecommendation[];
+  onExportProfile?: (recommendation: ContentRecommendation) => void;
 }
 
 export default function ContentProfileTable({
-  profiles,
+  recommendations,
   onExportProfile,
 }: ContentProfileTableProps) {
-  const getScoreColor = (score: number) => {
-    if (score >= 85) return "bg-green-500";
-    if (score >= 70) return "bg-yellow-500";
-    return "bg-red-500";
+  const [sortOrder, setSortOrder] = useState<'desc' | 'asc'>('desc');
+  
+  const sortedRecommendations = [...recommendations].sort((a, b) => {
+    return sortOrder === 'desc' 
+      ? b.resonanceScore - a.resonanceScore 
+      : a.resonanceScore - b.resonanceScore;
+  });
+
+  const toggleSort = () => {
+    setSortOrder(sortOrder === 'desc' ? 'asc' : 'desc');
+  };
+  const getResonanceColor = (score: number) => {
+    if (score >= 85) return "bg-green-500 text-white";
+    if (score >= 70) return "bg-yellow-500 text-white";
+    return "bg-red-500 text-white";
   };
 
   const getCategoryColor = (category: string) => {

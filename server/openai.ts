@@ -118,7 +118,7 @@ export async function generateInsights(brandBrief: string, creativeSummary: stri
   audiences: any[];
   content: any[];
 }> {
-  const prompt = `Given the following BRAND_BRIEF and CREATIVE_SUMMARY, analyze and return top 8 audience archetypes and top 10 content profiles with relevance scores.
+  const prompt = `Given the following BRAND_BRIEF and CREATIVE_SUMMARY, analyze and return audience-driven content recommendations with resonance scores.
 
 BRAND_BRIEF:
 ${brandBrief}
@@ -126,28 +126,24 @@ ${brandBrief}
 CREATIVE_SUMMARY:
 ${creativeSummary}
 
-For each audience archetype, provide:
-- name: descriptive name
-- rationale: why this audience is relevant
-- demographics: key demographic info
+First, identify 6-8 audience archetypes that are SIMILAR to but NOT exactly the same as those mentioned in the brand brief. Base these on creative elements and implied audiences. For each audience archetype, provide:
+- name: descriptive name (should be distinct from brand brief audiences)
+- rationale: why this audience is relevant based on creative analysis
+- demographics: key demographic info as object with age, interests, behavior
 - matchLevel: "High Match", "Medium Match", or "Low Match"
-- icon: font awesome icon class (without "fas fa-" prefix)
+- icon: icon name (user-graduate, wallet, car, shield, etc.)
 
-For each content profile, calculate content_score (0-100) using formula: score = (relevance*0.6 + novelty*0.2 + emotion_fit*0.2)
-Provide:
-- name: content profile name
-- description: brief description
-- category: content category (Educational, Testimonial, Narrative, Authority)
-- score: numerical score 0-100
-- rationale: why this content type is effective
-- contentPieces: array of 8-12 specific content recommendations with URLs and detailed placement info, formatted as "Platform: URL - Content Description (Ad Format/Placement)"
+Then, create content recommendation groups that connect audiences to content profiles through RESONANCE SCORES. Each group should have:
+- audienceName: which audience this content targets
+- resonanceScore: calculated score (60-95) based on creative-audience alignment
+- contentProfiles: array of 2-4 related content profile names for this audience
+- category: content category (Educational, Testimonial, Narrative, Authority, Emotional)
+- placements: array of specific placement recommendations
+- channels: recommended channels (Social, Display, Video, Audio, etc.)
+- platforms: specific platforms (YouTube, Facebook, Instagram, etc.)
+- rationale: why this content-audience combination has this resonance score
 
-Example contentPieces format:
-[
-  "YouTube: https://youtube.com/@financeguy - Personal Finance Channel (Pre-roll video ads targeting 25-45 professionals)",
-  "Website: https://nerdwallet.com/insurance - NerdWallet Insurance Section (Banner video ads on comparison pages)",
-  "Podcast: https://choosefi.com/ - ChooseFI Financial Independence Podcast (Host-read sponsorships)",
-  "Website: https://reddit.com/r/personalfinance - Reddit Personal Finance Community (Native video content)",
+Group content by resonance score - higher scores indicate stronger creative-audience-content alignment.
   "TV: CNBC's Morning Business News - Financial news programming (30-second commercial spots)",
   "Website: https://mint.com/blog - Mint Financial Blog (In-content video integrations)",
   "YouTube: https://youtube.com/@daveramsey - Dave Ramsey Financial Advice (Mid-roll video ads)",
