@@ -3,8 +3,10 @@ import fs from "fs";
 
 // the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
 const openai = new OpenAI({ 
-  apiKey: process.env.OPENAI_API_KEY || process.env.OPENAI_API_KEY_ENV_VAR || "default_key"
+  apiKey: process.env.OPENAI_API_KEY
 });
+
+console.log("OpenAI API key status:", process.env.OPENAI_API_KEY ? `Loaded (${process.env.OPENAI_API_KEY.substring(0, 7)}...)` : "Not found");
 
 export async function transcribeVideo(audioFilePath: string): Promise<{ text: string, duration?: number }> {
   // Check if file exists
