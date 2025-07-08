@@ -34,7 +34,6 @@ export const insights = pgTable("insights", {
   id: text("id").primaryKey(),
   audiences: json("audiences").notNull(),
   content: json("content").notNull(),
-  videoInsights: json("video_insights"), // Store per-video insights for multi-creative campaigns
   campaignId: text("campaign_id").notNull().references(() => campaigns.id),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });

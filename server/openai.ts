@@ -114,7 +114,7 @@ Transcript: ${transcript}`;
   }
 }
 
-export async function generateInsights(brandBrief: string, creativeSummary: string, videoFileName?: string): Promise<{
+export async function generateInsights(brandBrief: string, creativeSummary: string): Promise<{
   audiences: any[];
   content: any[];
 }> {

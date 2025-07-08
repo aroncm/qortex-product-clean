@@ -280,38 +280,9 @@ export default function Insights() {
   const videos = campaign?.videos || [];
   const currentVideo = videos[selectedVideoIndex];
   
-  // Get video-specific insights when available
-  const getVideoSpecificInsights = () => {
-    if (!insights?.videoInsights || videos.length <= 1) {
-      // Return overall insights for single video or when no video-specific data
-      return {
-        audiences: insights?.audiences || [],
-        content: insights?.content || []
-      };
-    }
-    
-    // Find insights for current video
-    const videoInsight = insights.videoInsights.find(
-      (vi: any) => vi.videoId === currentVideo?.id
-    );
-    
-    if (videoInsight) {
-      return {
-        audiences: videoInsight.audiences || [],
-        content: videoInsight.content || []
-      };
-    }
-    
-    // Fallback to overall insights
-    return {
-      audiences: insights?.audiences || [],
-      content: insights?.content || []
-    };
-  };
-  
-  const currentInsights = getVideoSpecificInsights();
-  const currentAudiences = currentInsights.audiences;
-  const currentContentProfiles = currentInsights.content;
+  // For multi-video campaigns, segment insights by video or show unified insights
+  const currentAudiences = insights?.audiences || [];
+  const currentContentProfiles = insights?.content || [];
   
   // Format duration for display
   const formatDuration = (duration: string | number | null) => {

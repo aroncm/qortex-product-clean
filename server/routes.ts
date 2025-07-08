@@ -526,65 +526,8 @@ async function processInsights(campaignId: string, campaign: any, broadcastProgr
       message: "Generating audience and content insights..."
     });
 
-    // Generate video-specific insights for multi-video campaigns
-    let videoInsights = [];
-    let overallInsights;
-
-    if (campaign.videos.length > 1) {
-      // Generate specific insights for each video
-      for (const [index, video] of campaign.videos.entries()) {
-        broadcastProgress(campaignId, {
-          step: "generating",
-          progress: 80 + (index / campaign.videos.length) * 10,
-          message: `Generating insights for creative ${index + 1}...`
-        });
-        
-        const videoSpecificInsights = await generateInsights(
-          campaign.brandBrief, 
-          video.summary || "", 
-          video.fileName
-        );
-        
-        videoInsights.push({
-          videoId: video.id,
-          videoFileName: video.fileName,
-          audiences: videoSpecificInsights.audiences,
-          content: videoSpecificInsights.content
-        });
-      }
-      
-      // Create overall insights by combining and deduplicating
-      const allAudiences = videoInsights.flatMap(vi => vi.audiences);
-      const allContent = videoInsights.flatMap(vi => vi.content);
-      
-      // Deduplicate audiences by name, keeping highest match level
-      const audienceMap = new Map();
-      allAudiences.forEach(audience => {
-        const existing = audienceMap.get(audience.name);
-        if (!existing || (audience.matchLevel === "High Match" && existing.matchLevel !== "High Match")) {
-          audienceMap.set(audience.name, audience);
-        }
-      });
-      
-      // Deduplicate content by name, keeping highest score
-      const contentMap = new Map();
-      allContent.forEach(content => {
-        const existing = contentMap.get(content.name);
-        if (!existing || content.score > existing.score) {
-          contentMap.set(content.name, content);
-        }
-      });
-      
-      overallInsights = {
-        audiences: Array.from(audienceMap.values()).slice(0, 8),
-        content: Array.from(contentMap.values())
-          .sort((a, b) => b.score - a.score)
-          .slice(0, 10)
-      };
-    } else {
-      // Single video - use unified insights
-      overallInsights = await generateInsights(campaign.brandBrief, allSummaries);
-    }
+    // Generate insights
+    const insights = await generateInsights(campaign.brandBrief, allSummaries);
 
     broadcastProgress(campaignId, {
       step: "scoring",
@@ -592,12 +535,11 @@ async function processInsights(campaignId: string, campaign: any, broadcastProgr
       message: "Calculating relevance scores..."
     });
 
-    // Save insights with video-specific data
+    // Save insights
     await storage.createInsight({
       campaignId,
-      audiences: overallInsights.audiences,
-      content: overallInsights.content,
-      videoInsights: videoInsights.length > 0 ? videoInsights : null
+      audiences: insights.audiences,
+      content: insights.content
     });
 
     broadcastProgress(campaignId, {
