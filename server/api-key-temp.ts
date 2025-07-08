@@ -1,4 +1,2 @@
 // Temporary file for API key override
-// INSTRUCTIONS: Replace the empty string below with your API key starting with 'uGklk'
-// Example format: "sk-proj-uGklk..." (your complete key goes here)
-export const TEMP_API_KEY = "PASTE_YOUR_API_KEY_HERE";
+export const TEMP_API_KEY = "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";
