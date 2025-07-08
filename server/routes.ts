@@ -81,6 +81,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // File upload route
   app.post("/api/campaigns/:id/videos", upload.single('video'), async (req, res) => {
     try {
+      console.log('Upload request received:', {
+        hasFile: !!req.file,
+        fileField: req.file ? req.file.fieldname : 'none',
+        filename: req.file ? req.file.originalname : 'none',
+        contentType: req.headers['content-type']
+      });
+      
       if (!req.file) {
         return res.status(400).json({ message: "No video file uploaded" });
       }
