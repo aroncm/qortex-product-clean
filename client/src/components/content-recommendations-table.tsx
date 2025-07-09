@@ -132,11 +132,12 @@ export default function ContentRecommendationsTable({
                     <Dialog>
                       <DialogTrigger asChild>
                         <Button
-                          variant="ghost"
+                          variant="outline"
                           size="sm"
-                          className="h-8 w-8 p-0"
+                          className="bg-primary/10 hover:bg-primary/20 text-primary border-primary/20"
                         >
-                          <Eye className="h-4 w-4" />
+                          <Eye className="h-4 w-4 mr-1" />
+                          View Details
                         </Button>
                       </DialogTrigger>
                       <DialogContent className="max-w-3xl">
@@ -185,13 +186,25 @@ export default function ContentRecommendationsTable({
                             </div>
                             
                             <div>
-                              <h4 className="font-medium mb-2">Platforms</h4>
+                              <h4 className="font-medium mb-2">Recommended Inventory</h4>
                               <div className="flex flex-wrap gap-2">
                                 {recommendation.platforms.map((platform, idx) => (
                                   <Badge key={idx} variant="secondary" className="mb-1">
                                     {platform}
                                   </Badge>
                                 ))}
+                              </div>
+                            </div>
+                            
+                            <div>
+                              <h4 className="font-medium mb-2">Recommended Platforms</h4>
+                              <div className="flex flex-wrap gap-2">
+                                <Badge variant="secondary" className="mb-1">TTD</Badge>
+                                <Badge variant="secondary" className="mb-1">Google DV360</Badge>
+                                <Badge variant="secondary" className="mb-1">Meta Ads</Badge>
+                                <Badge variant="secondary" className="mb-1">YouTube</Badge>
+                                <Badge variant="secondary" className="mb-1">Roku</Badge>
+                                <Badge variant="secondary" className="mb-1">NBC Universal Ads</Badge>
                               </div>
                             </div>
                             

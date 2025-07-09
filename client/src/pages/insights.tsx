@@ -460,6 +460,20 @@ export default function Insights() {
               <p className="text-muted-foreground mb-4">
                 Creative {selectedVideoIndex + 1} of {videos.length}
               </p>
+              
+              {/* Creative Summary */}
+              {currentVideo?.summary && (
+                <div className="mb-4 p-4 bg-muted/30 rounded-lg border border-muted">
+                  <h4 className="text-sm font-semibold text-foreground mb-2">Creative Analysis Summary</h4>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {currentVideo.summary.length > 300 
+                      ? `${currentVideo.summary.substring(0, 300)}...` 
+                      : currentVideo.summary
+                    }
+                  </p>
+                </div>
+              )}
+              
               <div className="flex items-center gap-6">
                 <div>
                   <span className="text-sm text-muted-foreground">Duration:</span>

@@ -432,12 +432,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "Insights not found" });
       }
 
-      const csv = convertContentToCSV(insight.content as any[]);
+      // Check if we have new format content recommendations with resonance scores
+      const contentData = insight.content as any[];
+      const isNewFormat = contentData.some((item: any) => item.resonanceScore !== undefined);
+      
+      const csv = isNewFormat 
+        ? convertContentRecommendationsToCSV(contentData)
+        : convertContentToCSV(contentData);
+      
+      const filename = isNewFormat ? 'content-recommendations.csv' : 'content-profiles.csv';
+      
       res.setHeader('Content-Type', 'text/csv');
-      res.setHeader('Content-Disposition', 'attachment; filename=content-profiles.csv');
+      res.setHeader('Content-Disposition', `attachment; filename=${filename}`);
       res.send(csv);
     } catch (error) {
-      res.status(500).json({ message: "Failed to export content profiles" });
+      res.status(500).json({ message: "Failed to export content data" });
     }
   });
 
@@ -579,6 +588,34 @@ function convertContentToCSV(content: any[]): string {
     c.category || "",
     c.rationale || "",
     c.description || ""
+  ]);
+  
+  return [headers, ...rows].map(row => 
+    row.map(field => `"${field.replace(/"/g, '""')}"`).join(",")
+  ).join("\n");
+}
+
+function convertContentRecommendationsToCSV(recommendations: any[]): string {
+  const headers = [
+    "Audience Name", 
+    "Resonance Score", 
+    "Content Profiles", 
+    "Category", 
+    "Channels", 
+    "Recommended Inventory", 
+    "Rationale", 
+    "Placement Recommendations"
+  ];
+  
+  const rows = recommendations.map(item => [
+    item.audienceName || "",
+    item.resonanceScore?.toString() || "0",
+    (item.contentProfiles || []).join("; "),
+    item.category || "",
+    (item.channels || []).join("; "),
+    (item.platforms || []).join("; "),
+    item.rationale || "",
+    (item.placements || []).join("; ")
   ]);
   
   return [headers, ...rows].map(row => 

@@ -138,9 +138,9 @@ Then, create content recommendation groups that connect audiences to content pro
 - resonanceScore: calculated score (60-95) based on creative-audience alignment
 - contentProfiles: array of 2-4 related content profile names for this audience
 - category: content category (Educational, Testimonial, Narrative, Authority, Emotional)
-- placements: array of specific placement recommendations
-- channels: recommended channels (Social, Display, Video, Audio, etc.)
-- platforms: specific platforms (YouTube, Facebook, Instagram, etc.)
+- placements: array of at least 5 specific placement recommendations with detailed targeting and format info
+- channels: recommended channels (Social, Display, Video, Audio, CTV, etc.)
+- platforms: specific inventory platforms (TTD, Google DV360, Meta Ads, YouTube, Roku, etc.)
 - rationale: why this content-audience combination has this resonance score
 
 Group content by resonance score - higher scores indicate stronger creative-audience-content alignment.
