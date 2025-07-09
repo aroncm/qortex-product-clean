@@ -90,11 +90,24 @@ export default function AudienceCard({
     }
   };
 
+  const getMatchBannerColor = (level: string) => {
+    switch (level) {
+      case "High Match":
+        return "bg-green-500 text-white";
+      case "Medium Match":
+        return "bg-yellow-500 text-white";
+      case "Low Match":
+        return "bg-red-500 text-white";
+      default:
+        return "bg-gray-500 text-white";
+    }
+  };
+
   return (
     <Card className="card-shadow hover:shadow-lg transition-all duration-200 border-border bg-card relative">
       {/* Top-left corner banner for match level */}
       <div className="absolute top-0 left-0 z-10">
-        <div className="bg-purple-600 text-white px-3 py-1 text-xs font-semibold rounded-br-lg">
+        <div className={`${getMatchBannerColor(matchLevel)} px-3 py-1 text-xs font-semibold rounded-br-lg`}>
           {matchLevel}
         </div>
       </div>
