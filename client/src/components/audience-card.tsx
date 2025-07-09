@@ -128,14 +128,16 @@ export default function AudienceCard({
           </div>
         </div>
 
-        {/* View Content Recommendations Button */}
-        {contentRecommendation && (
+        {/* Buttons section - always same height for alignment */}
+        <div className="mt-4 space-y-2">
+          {/* View Content Recommendations Button */}
+          {contentRecommendation ? (
           <Dialog>
             <DialogTrigger asChild>
               <Button
                 variant="outline"
                 size="sm"
-                className="w-full mt-4 mb-2 bg-primary/10 hover:bg-primary/20 text-primary border-primary/20"
+                className="w-full bg-primary/10 hover:bg-primary/20 text-primary border-primary/20"
               >
                 <Eye className="h-4 w-4 mr-1" />
                 Content Recommendations
@@ -218,25 +220,28 @@ export default function AudienceCard({
               </ScrollArea>
             </DialogContent>
           </Dialog>
-        )}
-
-        {/* Activate Audience Button */}
-        <Link href="/activation">
-          <Button
-            variant="outline"
-            size="sm"
-            className="w-full mt-2 mb-2 bg-secondary/10 hover:bg-secondary/20 text-secondary-foreground border-secondary/20"
-          >
-            <Zap className="h-4 w-4 mr-1" />
-            Activate Audience
-          </Button>
-        </Link>
+          ) : (
+            <div className="h-[34px]"></div>
+          )}
+          
+          {/* Activate Audience Button */}
+          <Link href="/activation">
+            <Button
+              variant="outline"
+              size="sm"
+              className="w-full bg-yellow-100 hover:bg-yellow-200 text-yellow-800 border-yellow-300 dark:bg-yellow-900/30 dark:hover:bg-yellow-900/50 dark:text-yellow-300 dark:border-yellow-700"
+            >
+              <Zap className="h-4 w-4 mr-1" />
+              Activate Audience
+            </Button>
+          </Link>
+        </div>
 
         {onExport && (
           <Button
             variant="outline"
             size="sm"
-            className="w-full mt-0"
+            className="w-full mt-2"
             onClick={onExport}
           >
             Export Details
