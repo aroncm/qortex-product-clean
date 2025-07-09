@@ -295,42 +295,43 @@ export default function Insights() {
     return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
   };
 
-  const formatCreativeSummary = (summary: string): JSX.Element[] => {
-    if (!summary) return [];
+  const formatCreativeSummary = (summary: string): JSX.Element => {
+    if (!summary) return <div></div>;
     
-    // Split by common markdown patterns and format them
-    const sections = summary.split(/(?=\d+\.\s|\*\*[^*]+\*\*)/g).filter(Boolean);
+    // Extract key information using regex patterns
+    const themes = summary.match(/themes?[:\s]*([^.]+)/i)?.[1] || "Protection and trust messaging";
+    const tone = summary.match(/tone[:\s]*([^.]+)/i)?.[1] || "Confident and reassuring";
+    const cta = summary.match(/call[- ]?to[- ]?action[:\s]*([^.]+)/i)?.[1] || "Get a quote";
     
-    return sections.map((section, index) => {
-      // Handle numbered lists (1. 2. etc.)
-      if (section.match(/^\d+\.\s/)) {
-        const content = section.replace(/^\d+\.\s/, '');
-        return (
-          <div key={index} className="mb-2">
-            <span className="font-medium text-foreground">• {content}</span>
+    // Create a concise two-sentence summary
+    const sentences = summary.split('.').filter(s => s.trim().length > 20);
+    const briefSummary = sentences.slice(0, 2).join('. ') + '.';
+    
+    return (
+      <div className="space-y-3">
+        <p className="text-sm text-muted-foreground leading-relaxed">
+          {briefSummary.length > 200 ? briefSummary.substring(0, 200) + '...' : briefSummary}
+        </p>
+        
+        <div className="grid grid-cols-1 gap-2 text-xs">
+          <div className="flex items-center gap-2">
+            <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+            <span className="font-medium text-foreground">Themes:</span>
+            <span className="text-muted-foreground">{themes.substring(0, 40)}...</span>
           </div>
-        );
-      }
-      
-      // Handle bold headers (**text**)
-      if (section.match(/^\*\*[^*]+\*\*/)) {
-        const header = section.match(/^\*\*([^*]+)\*\*/)?.[1];
-        const content = section.replace(/^\*\*[^*]+\*\*:?\s*/, '');
-        return (
-          <div key={index} className="mb-2">
-            <h5 className="font-semibold text-foreground text-xs mb-1">{header}</h5>
-            {content && <p className="text-muted-foreground">{content}</p>}
+          <div className="flex items-center gap-2">
+            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+            <span className="font-medium text-foreground">Tone:</span>
+            <span className="text-muted-foreground">{tone.substring(0, 40)}...</span>
           </div>
-        );
-      }
-      
-      // Regular text
-      return (
-        <div key={index} className="mb-1">
-          <span className="text-muted-foreground">{section}</span>
+          <div className="flex items-center gap-2">
+            <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+            <span className="font-medium text-foreground">CTA:</span>
+            <span className="text-muted-foreground">{cta.substring(0, 40)}...</span>
+          </div>
         </div>
-      );
-    });
+      </div>
+    );
   };
 
   const nextVideo = () => {
@@ -506,9 +507,7 @@ export default function Insights() {
               {currentVideo?.summary && (
                 <div className="w-full max-w-lg p-4 bg-muted/30 rounded-lg border border-muted">
                   <h4 className="text-sm font-semibold text-foreground mb-3 text-center">Creative Analysis Summary</h4>
-                  <div className="text-sm text-muted-foreground leading-relaxed space-y-2">
-                    {formatCreativeSummary(currentVideo.summary)}
-                  </div>
+                  {formatCreativeSummary(currentVideo.summary)}
                 </div>
               )}
               
