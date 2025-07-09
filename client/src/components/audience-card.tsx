@@ -121,98 +121,87 @@ export default function AudienceCard({
               <Button
                 variant="outline"
                 size="sm"
-                className="w-full mt-4 mb-2"
+                className="w-full mt-4 mb-2 bg-primary/10 hover:bg-primary/20 text-primary border-primary/20"
               >
-                <Eye className="mr-2 h-4 w-4" />
-                View Content Recommendations
+                <Eye className="h-4 w-4 mr-1" />
+                View Recommendations
               </Button>
             </DialogTrigger>
-            <DialogContent className="max-w-4xl max-h-[80vh]">
+            <DialogContent className="max-w-3xl">
               <DialogHeader>
-                <DialogTitle className="text-xl font-semibold">
-                  Content Recommendations for {name}
+                <DialogTitle className="text-xl">
+                  {contentRecommendation.audienceName} - Content Recommendation
                 </DialogTitle>
               </DialogHeader>
-              <ScrollArea className="max-h-[60vh] pr-4">
-                <div className="space-y-6">
-                  {/* Resonance Score */}
-                  <div className="flex items-center gap-4">
-                    <div className="text-sm font-medium text-muted-foreground">Resonance Score:</div>
-                    <Badge className={`${getResonanceColor(contentRecommendation.resonanceScore)} font-semibold px-3 py-1`}>
-                      {contentRecommendation.resonanceScore}
-                    </Badge>
+              <ScrollArea className="max-h-[500px] pr-4">
+                <div className="space-y-4">
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <h4 className="font-medium mb-2">Resonance Score</h4>
+                      <div className={`inline-flex items-center justify-center w-16 h-16 rounded-lg text-xl font-bold ${getResonanceColor(contentRecommendation.resonanceScore)}`}>
+                        {contentRecommendation.resonanceScore}
+                      </div>
+                    </div>
+                    <div>
+                      <h4 className="font-medium mb-2">Category</h4>
+                      <Badge className={getCategoryColor(contentRecommendation.category)}>
+                        {contentRecommendation.category}
+                      </Badge>
+                    </div>
                   </div>
-
-                  {/* Content Profiles */}
+                  
                   <div>
-                    <h4 className="text-sm font-medium text-muted-foreground mb-2">Content Profiles</h4>
-                    <div className="flex flex-wrap gap-2">
+                    <h4 className="font-medium mb-2">Content Profiles</h4>
+                    <div className="space-y-1">
                       {contentRecommendation.contentProfiles.map((profile, index) => (
-                        <Badge key={index} variant="secondary" className="text-sm">
+                        <Badge key={index} variant="secondary" className="mr-2 mb-2">
                           {profile}
                         </Badge>
                       ))}
                     </div>
                   </div>
-
-                  {/* Category */}
+                  
                   <div>
-                    <h4 className="text-sm font-medium text-muted-foreground mb-2">Category</h4>
-                    <Badge className={`${getCategoryColor(contentRecommendation.category)} font-medium`}>
-                      {contentRecommendation.category}
-                    </Badge>
-                  </div>
-
-                  {/* Channels */}
-                  <div>
-                    <h4 className="text-sm font-medium text-muted-foreground mb-2">Recommended Channels</h4>
+                    <h4 className="font-medium mb-2">Recommended Channels</h4>
                     <div className="flex flex-wrap gap-2">
                       {contentRecommendation.channels.map((channel, index) => (
-                        <Badge key={index} variant="outline" className="text-sm">
+                        <Badge key={index} variant="secondary" className="mb-1">
                           {channel}
                         </Badge>
                       ))}
                     </div>
                   </div>
-
-                  {/* Platforms */}
+                  
                   <div>
-                    <h4 className="text-sm font-medium text-muted-foreground mb-2">Recommended Platforms</h4>
+                    <h4 className="font-medium mb-2">Recommended Platforms</h4>
                     <div className="flex flex-wrap gap-2">
                       {contentRecommendation.platforms.map((platform, index) => (
-                        <Badge key={index} variant="outline" className="text-sm">
+                        <Badge key={index} variant="secondary" className="mb-1">
                           {platform}
                         </Badge>
                       ))}
                     </div>
                   </div>
-
-                  {/* Placement Recommendations */}
-                  <div>
-                    <h4 className="text-sm font-medium text-muted-foreground mb-2">Placement Recommendations</h4>
-                    <div className="space-y-2">
-                      {contentRecommendation.placements.map((placement, index) => (
-                        <div key={index} className="bg-muted/50 p-3 rounded-lg">
-                          <p className="text-sm text-foreground">{placement}</p>
-                        </div>
-                      ))}
+                  
+                  {contentRecommendation.placements && contentRecommendation.placements.length > 0 && (
+                    <div>
+                      <h4 className="font-medium mb-2">Placement Recommendations ({contentRecommendation.placements.length})</h4>
+                      <div className="space-y-2">
+                        {contentRecommendation.placements.map((placement, index) => (
+                          <div key={index} className="p-3 bg-muted rounded-lg">
+                            <p className="text-sm text-foreground">{placement}</p>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-
-                  {/* Rationale */}
+                  )}
+                  
                   <div>
-                    <h4 className="text-sm font-medium text-muted-foreground mb-2">Rationale</h4>
-                    <p className="text-sm text-foreground leading-relaxed bg-muted/30 p-4 rounded-lg">
-                      {contentRecommendation.rationale}
-                    </p>
+                    <h4 className="font-medium mb-2">Rationale</h4>
+                    <p className="text-muted-foreground">{contentRecommendation.rationale}</p>
                   </div>
                 </div>
               </ScrollArea>
-              <div className="flex justify-end pt-4">
-                <DialogClose asChild>
-                  <Button variant="outline">Close</Button>
-                </DialogClose>
-              </div>
             </DialogContent>
           </Dialog>
         )}
