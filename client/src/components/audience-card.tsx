@@ -232,7 +232,7 @@ export default function AudienceCard({
           )}
           
           {/* Activate Audience Button */}
-          <Link href="/activation">
+          <Link href={`/activation?from=${encodeURIComponent(window.location.pathname)}`}>
             <Button
               variant="outline"
               size="sm"

@@ -8,14 +8,13 @@ export default function Activation() {
   const [referrer, setReferrer] = useState<string | null>(null);
   
   useEffect(() => {
-    // Check if we came from an insights page
-    const lastPage = document.referrer;
-    const currentHost = window.location.origin;
+    // Check URL parameters for the 'from' parameter
+    const urlParams = new URLSearchParams(window.location.search);
+    const fromParam = urlParams.get('from');
     
-    // If referrer contains insights and is from our domain
-    if (lastPage.includes('/insights/') && lastPage.startsWith(currentHost)) {
-      const insightsPath = lastPage.replace(currentHost, '');
-      setReferrer(insightsPath);
+    // If we have a 'from' parameter and it's an insights page
+    if (fromParam && fromParam.includes('/insights/')) {
+      setReferrer(decodeURIComponent(fromParam));
     }
   }, []);
 
