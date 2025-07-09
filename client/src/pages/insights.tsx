@@ -298,46 +298,37 @@ export default function Insights() {
   const formatCreativeSummary = (summary: string): JSX.Element => {
     if (!summary) return <div></div>;
     
-    // Clean summary by removing markdown formatting
-    const cleanSummary = summary
-      .replace(/\*\*([^*]+)\*\*/g, '$1') // Remove ** bold markers
-      .replace(/^\d+\.\s/gm, '') // Remove numbered list markers
-      .replace(/^-\s/gm, '') // Remove dash list markers
-      .replace(/^\*\s/gm, '') // Remove asterisk list markers
-      .trim();
-    
-    // Extract key themes, tone, and CTA as single words/short phrases
-    const getKeywords = (text: string, pattern: RegExp, fallback: string) => {
-      const match = text.match(pattern);
-      if (!match) return fallback;
+    // Extract key information with better parsing
+    const extractInfo = (text: string) => {
+      // Clean text first
+      const clean = text.replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\d+\.\s*/g, '');
       
-      // Extract first few meaningful words (no truncation)
-      const words = match[1].split(/[,.\n]/).filter(w => w.trim().length > 2);
-      return words.slice(0, 3).join(', ').trim() || fallback;
+      // Look for key patterns and extract short keywords
+      const themes = clean.match(/theme.*?([a-z\s,]+)(?=\.|tone|emotional|call)/i)?.[1]?.split(',')[0]?.trim() || "Trust & Protection";
+      const tone = clean.match(/tone.*?([a-z\s,]+)(?=\.|theme|call|creative)/i)?.[1]?.split(',')[0]?.trim() || "Confident";
+      const cta = clean.match(/call.*?action.*?([a-z\s,'"]+)(?=\.|theme|tone)/i)?.[1]?.replace(/['"]/g, '')?.trim() || "Get Quote";
+      
+      return { themes, tone, cta };
     };
     
-    const themes = getKeywords(cleanSummary, /themes?[:\s]*([^.]+)/i, "Trust, Protection");
-    const tone = getKeywords(cleanSummary, /tone[:\s]*([^.]+)/i, "Confident, Reassuring");
-    const cta = getKeywords(cleanSummary, /call[- ]?to[- ]?action[:\s]*([^.]+)/i, "Get Quote");
+    const { themes, tone, cta } = extractInfo(summary);
     
     return (
-      <div className="space-y-3">
-        <div className="grid grid-cols-1 gap-2 text-xs">
-          <div className="flex items-center gap-2">
-            <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-            <span className="font-medium text-foreground">Themes:</span>
-            <span className="text-muted-foreground">{themes}</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-            <span className="font-medium text-foreground">Tone:</span>
-            <span className="text-muted-foreground">{tone}</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
-            <span className="font-medium text-foreground">CTA:</span>
-            <span className="text-muted-foreground">{cta}</span>
-          </div>
+      <div className="flex flex-wrap gap-3 text-xs">
+        <div className="flex items-center gap-1">
+          <div className="w-1.5 h-1.5 bg-blue-500 rounded-full"></div>
+          <span className="font-medium">Theme:</span>
+          <span className="text-muted-foreground">{themes}</span>
+        </div>
+        <div className="flex items-center gap-1">
+          <div className="w-1.5 h-1.5 bg-green-500 rounded-full"></div>
+          <span className="font-medium">Tone:</span>
+          <span className="text-muted-foreground">{tone}</span>
+        </div>
+        <div className="flex items-center gap-1">
+          <div className="w-1.5 h-1.5 bg-purple-500 rounded-full"></div>
+          <span className="font-medium">CTA:</span>
+          <span className="text-muted-foreground">{cta}</span>
         </div>
       </div>
     );
@@ -511,40 +502,42 @@ export default function Insights() {
               </div>
             </div>
             
-            {/* Creative Analysis Summary - Right aligned */}
-            <div className="flex-1 flex flex-col items-center">
+            {/* Creative Analysis Summary - Compact horizontal layout */}
+            <div className="flex-1">
               {currentVideo?.summary && (
-                <div className="w-full max-w-lg p-4 bg-muted/30 rounded-lg border border-muted">
-                  <h4 className="text-sm font-semibold text-foreground mb-3 text-center">Creative Analysis Summary</h4>
+                <div className="mb-3 p-3 bg-muted/20 rounded-md border border-muted/50">
+                  <div className="text-xs font-medium text-foreground mb-2">Creative Analysis</div>
                   {formatCreativeSummary(currentVideo.summary)}
                 </div>
               )}
               
-              {/* Duration and Navigation */}
-              <div className="flex items-center gap-6 mt-4">
-                <div className="text-center">
-                  <span className="text-sm text-muted-foreground">Duration:</span>
-                  <div className="text-lg font-semibold text-foreground">
+              {/* Duration and Navigation - Horizontal */}
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs text-muted-foreground">Duration:</span>
+                  <span className="text-sm font-semibold text-foreground">
                     {formatDuration(currentVideo?.duration)}
-                  </div>
+                  </span>
                 </div>
                 {videos.length > 1 && (
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1">
                     <Button 
                       variant="outline" 
                       size="sm" 
                       onClick={previousVideo}
                       disabled={videos.length <= 1}
+                      className="h-7 w-7 p-0"
                     >
-                      <ChevronLeft className="w-4 h-4" />
+                      <ChevronLeft className="w-3 h-3" />
                     </Button>
                     <Button 
                       variant="outline" 
                       size="sm" 
                       onClick={nextVideo}
                       disabled={videos.length <= 1}
+                      className="h-7 w-7 p-0"
                     >
-                      <ChevronRight className="w-4 h-4" />
+                      <ChevronRight className="w-3 h-3" />
                     </Button>
                   </div>
                 )}
