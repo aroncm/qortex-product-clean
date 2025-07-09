@@ -295,67 +295,7 @@ export default function Insights() {
     return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
   };
 
-  const formatCreativeSummary = (summary: string): JSX.Element => {
-    if (!summary) return <div></div>;
-    
-    // Extract key information with better parsing
-    const extractInfo = (text: string) => {
-      // Clean text first
-      const clean = text.replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\d+\.\s*/g, '');
-      
-      // Extract themes as tags
-      const themeMatches = clean.match(/theme.*?([^.]+)/i)?.[1] || "Trust and protection messaging";
-      const themes = themeMatches.split(/[,&]/).map(t => t.trim()).filter(t => t.length > 2).slice(0, 3);
-      
-      // Extract tone as tags
-      const toneMatches = clean.match(/tone.*?([^.]+)/i)?.[1] || "Confident and reassuring";
-      const tones = toneMatches.split(/[,&]/).map(t => t.trim()).filter(t => t.length > 2).slice(0, 2);
-      
-      // Extract full CTA description
-      const ctaMatch = clean.match(/call[- ]?to[- ]?action.*?([^.]+\.?[^.]*)/i)?.[1] || 
-                      "Urges listener to consider their current auto insurance and prompting them to take action to ensure they are fully protected against unexpected costs.";
-      
-      return { themes, tones, cta: ctaMatch.trim() };
-    };
-    
-    const { themes, tones, cta } = extractInfo(summary);
-    
-    return (
-      <div className="space-y-3">
-        {/* Themes */}
-        <div>
-          <h4 className="text-sm font-semibold text-foreground mb-2">Themes</h4>
-          <div className="flex flex-wrap gap-1">
-            {themes.map((theme, idx) => (
-              <Badge key={idx} variant="outline" className="text-xs">
-                {theme}
-              </Badge>
-            ))}
-          </div>
-        </div>
-        
-        {/* Tone */}
-        <div>
-          <h4 className="text-sm font-semibold text-foreground mb-2">Tone</h4>
-          <div className="flex flex-wrap gap-1">
-            {tones.map((tone, idx) => (
-              <Badge key={idx} variant="outline" className="text-xs">
-                {tone}
-              </Badge>
-            ))}
-          </div>
-        </div>
-        
-        {/* Call to Action */}
-        <div>
-          <h4 className="text-sm font-semibold text-foreground mb-2">Call to Action</h4>
-          <p className="text-xs text-muted-foreground leading-relaxed">
-            {cta}
-          </p>
-        </div>
-      </div>
-    );
-  };
+
 
   const nextVideo = () => {
     setSelectedVideoIndex((prev) => (prev + 1) % videos.length);
@@ -525,21 +465,9 @@ export default function Insights() {
               </div>
             </div>
             
-            {/* Creative Analysis Summary - Professional table style */}
-            <div className="flex-1">
-              {currentVideo?.summary && (
-                <div className="mb-4 bg-card border border-border rounded-lg overflow-hidden">
-                  <div className="bg-muted/50 px-4 py-3 border-b border-border">
-                    <h3 className="text-sm font-semibold text-foreground">Creative Analysis Summary</h3>
-                  </div>
-                  <div className="p-4">
-                    {formatCreativeSummary(currentVideo.summary)}
-                  </div>
-                </div>
-              )}
-              
-              {/* Duration and Navigation - Horizontal */}
-              <div className="flex items-center justify-between">
+            {/* Duration and Navigation */}
+            <div className="flex-1 flex justify-end">
+              <div className="flex items-center justify-between gap-6">
                 <div className="flex items-center gap-2">
                   <span className="text-xs text-muted-foreground">Duration:</span>
                   <span className="text-sm font-semibold text-foreground">
