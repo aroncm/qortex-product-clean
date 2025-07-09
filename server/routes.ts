@@ -8,6 +8,10 @@ import { transcribeVideo, summarizeCreative, generateInsights } from "./openai";
 import multer from "multer";
 import path from "path";
 import fs from "fs";
+import { exec } from "child_process";
+import { promisify } from "util";
+
+const execAsync = promisify(exec);
 
 const upload = multer({ 
   dest: 'uploads/',
@@ -36,6 +40,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
     const client = wsClients.get(campaignId);
     if (client && client.readyState === WebSocket.OPEN) {
       client.send(JSON.stringify(progress));
+    }
+  }
+
+  // Helper function to extract video duration using ffprobe
+  async function getVideoDuration(filePath: string): Promise<number> {
+    try {
+      const { stdout } = await execAsync(`ffprobe -v quiet -show_entries format=duration -of csv=p=0 "${filePath}"`);
+      const duration = parseFloat(stdout.trim());
+      return isNaN(duration) ? 30 : duration; // fallback to 30 if parsing fails
+    } catch (error) {
+      console.warn('Failed to extract video duration:', error);
+      return 30; // fallback duration
     }
   }
 
@@ -95,13 +111,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "Campaign not found" });
       }
 
-      // Extract basic video metadata (duration would require ffprobe in production)
-      // For now, setting a default duration that will be updated during AI processing
+      // Extract actual video duration using ffprobe
+      const actualDuration = await getVideoDuration(req.file.path);
       const assetData = {
         url: `/uploads/${path.basename(req.file.path)}`, // Use web-accessible URL
         fileName: req.file.originalname,
         fileSize: req.file.size.toString(),
-        duration: "30.00", // Default duration, could be extracted with ffprobe
+        duration: actualDuration.toString(),
         campaignId,
       };
 
