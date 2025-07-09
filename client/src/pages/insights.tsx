@@ -285,6 +285,13 @@ export default function Insights() {
   const currentAudiences = insights?.audiences || [];
   const currentContentProfiles = insights?.content || [];
   
+  // Function to find content recommendation for an audience
+  const findContentRecommendation = (audienceName: string) => {
+    return currentContentProfiles.find((content: any) => 
+      content.audienceName === audienceName
+    );
+  };
+  
   // Format duration for display
   const formatDuration = (duration: string | number | null) => {
     if (!duration || duration === "0.00" || duration === "0") return "0:30"; // Default for demo videos
@@ -549,6 +556,7 @@ export default function Insights() {
                 demographics={audience.demographics}
                 matchLevel={audience.matchLevel}
                 icon={audience.icon}
+                contentRecommendation={findContentRecommendation(audience.name)}
               />
             ))}
           </div>
