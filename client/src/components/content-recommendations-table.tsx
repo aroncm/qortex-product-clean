@@ -70,11 +70,7 @@ export default function ContentRecommendationsTable({
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <div>
-          <h3 className="text-lg font-semibold text-foreground">Content Recommendations</h3>
-          <p className="text-sm text-muted-foreground">Grouped by audience with resonance scores</p>
-        </div>
+      <div className="flex items-center justify-end">
         <Badge variant="secondary" className="text-sm">
           {recommendations.length} Recommendations
         </Badge>
