@@ -119,10 +119,7 @@ export default function AudienceCard({
             <IconComponent className="h-5 w-5" />
           </div>
           <div className="flex-1">
-            <h3 className="text-xl font-bold text-foreground mb-1 leading-tight">{name}</h3>
-            <Badge variant="outline" className="text-xs">
-              {matchLevel}
-            </Badge>
+            <h3 className="text-xl font-bold text-foreground leading-tight">{name}</h3>
           </div>
         </div>
         
