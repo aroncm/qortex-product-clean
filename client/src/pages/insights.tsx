@@ -303,32 +303,55 @@ export default function Insights() {
       // Clean text first
       const clean = text.replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\d+\.\s*/g, '');
       
-      // Look for key patterns and extract short keywords
-      const themes = clean.match(/theme.*?([a-z\s,]+)(?=\.|tone|emotional|call)/i)?.[1]?.split(',')[0]?.trim() || "Trust & Protection";
-      const tone = clean.match(/tone.*?([a-z\s,]+)(?=\.|theme|call|creative)/i)?.[1]?.split(',')[0]?.trim() || "Confident";
-      const cta = clean.match(/call.*?action.*?([a-z\s,'"]+)(?=\.|theme|tone)/i)?.[1]?.replace(/['"]/g, '')?.trim() || "Get Quote";
+      // Extract themes as tags
+      const themeMatches = clean.match(/theme.*?([^.]+)/i)?.[1] || "Trust and protection messaging";
+      const themes = themeMatches.split(/[,&]/).map(t => t.trim()).filter(t => t.length > 2).slice(0, 3);
       
-      return { themes, tone, cta };
+      // Extract tone as tags
+      const toneMatches = clean.match(/tone.*?([^.]+)/i)?.[1] || "Confident and reassuring";
+      const tones = toneMatches.split(/[,&]/).map(t => t.trim()).filter(t => t.length > 2).slice(0, 2);
+      
+      // Extract full CTA description
+      const ctaMatch = clean.match(/call[- ]?to[- ]?action.*?([^.]+\.?[^.]*)/i)?.[1] || 
+                      "Urges listener to consider their current auto insurance and prompting them to take action to ensure they are fully protected against unexpected costs.";
+      
+      return { themes, tones, cta: ctaMatch.trim() };
     };
     
-    const { themes, tone, cta } = extractInfo(summary);
+    const { themes, tones, cta } = extractInfo(summary);
     
     return (
-      <div className="flex flex-wrap gap-3 text-xs">
-        <div className="flex items-center gap-1">
-          <div className="w-1.5 h-1.5 bg-blue-500 rounded-full"></div>
-          <span className="font-medium">Theme:</span>
-          <span className="text-muted-foreground">{themes}</span>
+      <div className="space-y-3">
+        {/* Themes */}
+        <div>
+          <h4 className="text-sm font-semibold text-foreground mb-2">Themes</h4>
+          <div className="flex flex-wrap gap-1">
+            {themes.map((theme, idx) => (
+              <Badge key={idx} variant="outline" className="text-xs">
+                {theme}
+              </Badge>
+            ))}
+          </div>
         </div>
-        <div className="flex items-center gap-1">
-          <div className="w-1.5 h-1.5 bg-green-500 rounded-full"></div>
-          <span className="font-medium">Tone:</span>
-          <span className="text-muted-foreground">{tone}</span>
+        
+        {/* Tone */}
+        <div>
+          <h4 className="text-sm font-semibold text-foreground mb-2">Tone</h4>
+          <div className="flex flex-wrap gap-1">
+            {tones.map((tone, idx) => (
+              <Badge key={idx} variant="outline" className="text-xs">
+                {tone}
+              </Badge>
+            ))}
+          </div>
         </div>
-        <div className="flex items-center gap-1">
-          <div className="w-1.5 h-1.5 bg-purple-500 rounded-full"></div>
-          <span className="font-medium">CTA:</span>
-          <span className="text-muted-foreground">{cta}</span>
+        
+        {/* Call to Action */}
+        <div>
+          <h4 className="text-sm font-semibold text-foreground mb-2">Call to Action</h4>
+          <p className="text-xs text-muted-foreground leading-relaxed">
+            {cta}
+          </p>
         </div>
       </div>
     );
@@ -502,12 +525,16 @@ export default function Insights() {
               </div>
             </div>
             
-            {/* Creative Analysis Summary - Compact horizontal layout */}
+            {/* Creative Analysis Summary - Professional table style */}
             <div className="flex-1">
               {currentVideo?.summary && (
-                <div className="mb-3 p-3 bg-muted/20 rounded-md border border-muted/50">
-                  <div className="text-xs font-medium text-foreground mb-2">Creative Analysis</div>
-                  {formatCreativeSummary(currentVideo.summary)}
+                <div className="mb-4 bg-card border border-border rounded-lg overflow-hidden">
+                  <div className="bg-muted/50 px-4 py-3 border-b border-border">
+                    <h3 className="text-sm font-semibold text-foreground">Creative Analysis Summary</h3>
+                  </div>
+                  <div className="p-4">
+                    {formatCreativeSummary(currentVideo.summary)}
+                  </div>
                 </div>
               )}
               
