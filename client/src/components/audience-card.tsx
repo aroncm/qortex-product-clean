@@ -137,7 +137,7 @@ export default function AudienceCard({
               <Button
                 variant="outline"
                 size="sm"
-                className="w-full mb-2 bg-primary/10 hover:bg-primary/20 text-primary border-primary/20"
+                className="w-full mb-3 bg-primary/10 hover:bg-primary/20 text-primary border-primary/20"
               >
                 <Eye className="h-4 w-4 mr-1" />
                 Content Recommendations
@@ -221,7 +221,7 @@ export default function AudienceCard({
             </DialogContent>
           </Dialog>
           ) : (
-            <div className="h-[34px] mb-2"></div>
+            <div className="h-[34px] mb-3"></div>
           )}
           
           {/* Activate Audience Button */}
@@ -229,7 +229,7 @@ export default function AudienceCard({
             <Button
               variant="outline"
               size="sm"
-              className="w-full bg-primary/10 hover:bg-primary/20 text-primary border-primary/20"
+              className="w-full bg-primary hover:bg-primary/90 text-black border-primary"
             >
               <Zap className="h-4 w-4 mr-1" />
               Activate Audience
