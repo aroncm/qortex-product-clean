@@ -185,7 +185,7 @@ export default function ContentRecommendationsTable({
                           </div>
                           
                           <div>
-                            <h4 className="font-medium mb-2">Recommended Inventory</h4>
+                            <h4 className="font-medium mb-2">Recommended Platforms</h4>
                             <div className="flex flex-wrap gap-2">
                               {recommendation.platforms.map((platform, idx) => (
                                 <Badge key={idx} variant="secondary" className="mb-1">
@@ -193,23 +193,6 @@ export default function ContentRecommendationsTable({
                                 </Badge>
                               ))}
                             </div>
-                          </div>
-                          
-                          <div>
-                            <h4 className="font-medium mb-2">Recommended Platforms</h4>
-                            <div className="flex flex-wrap gap-2">
-                              <Badge variant="secondary" className="mb-1">TTD</Badge>
-                              <Badge variant="secondary" className="mb-1">Google DV360</Badge>
-                              <Badge variant="secondary" className="mb-1">Meta Ads</Badge>
-                              <Badge variant="secondary" className="mb-1">YouTube</Badge>
-                              <Badge variant="secondary" className="mb-1">Roku</Badge>
-                              <Badge variant="secondary" className="mb-1">NBC Universal Ads</Badge>
-                            </div>
-                          </div>
-                          
-                          <div>
-                            <h4 className="font-medium mb-2">Rationale</h4>
-                            <p className="text-muted-foreground">{recommendation.rationale}</p>
                           </div>
                           
                           {recommendation.placements && recommendation.placements.length > 0 && (
@@ -224,6 +207,11 @@ export default function ContentRecommendationsTable({
                               </div>
                             </div>
                           )}
+                          
+                          <div>
+                            <h4 className="font-medium mb-2">Rationale</h4>
+                            <p className="text-muted-foreground">{recommendation.rationale}</p>
+                          </div>
                         </div>
                       </ScrollArea>
                     </DialogContent>

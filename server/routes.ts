@@ -617,10 +617,10 @@ function convertContentRecommendationsToCSV(recommendations: any[]): string {
     "Resonance Score", 
     "Content Profiles", 
     "Category", 
-    "Channels", 
-    "Recommended Inventory", 
-    "Rationale", 
-    "Placement Recommendations"
+    "Recommended Channels", 
+    "Recommended Platforms", 
+    "Placement Recommendations", 
+    "Rationale"
   ];
   
   const rows = recommendations.map(item => [
@@ -630,8 +630,8 @@ function convertContentRecommendationsToCSV(recommendations: any[]): string {
     item.category || "",
     (item.channels || []).join("; "),
     (item.platforms || []).join("; "),
-    item.rationale || "",
-    (item.placements || []).join("; ")
+    (item.placements || []).join("; "),
+    item.rationale || ""
   ]);
   
   return [headers, ...rows].map(row => 
