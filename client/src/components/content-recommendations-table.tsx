@@ -116,7 +116,7 @@ export default function ContentRecommendationsTable({
                 <TableCell>
                   <div className="space-y-1">
                     {recommendation.contentProfiles.map((profile, idx) => (
-                      <Badge key={idx} variant="outline" className="mr-1 mb-1">
+                      <Badge key={idx} variant="secondary" className="mr-1 mb-1">
                         {profile}
                       </Badge>
                     ))}
@@ -166,7 +166,7 @@ export default function ContentRecommendationsTable({
                             <h4 className="font-medium mb-2">Content Profiles</h4>
                             <div className="space-y-1">
                               {recommendation.contentProfiles.map((profile, idx) => (
-                                <Badge key={idx} variant="outline" className="mr-2 mb-2">
+                                <Badge key={idx} variant="secondary" className="mr-2 mb-2">
                                   {profile}
                                 </Badge>
                               ))}
