@@ -454,50 +454,53 @@ export default function Insights() {
                 )}
               </div>
               
-              {/* File name below video */}
+              {/* File name and duration below video */}
               <div className="mt-2 text-center">
                 <h3 className="text-lg font-bold text-foreground">
                   {currentVideo?.fileName?.replace(/\.[^/.]+$/, "") || 'Video Creative'}
                 </h3>
-                <p className="text-sm text-muted-foreground">
-                  Creative {selectedVideoIndex + 1} of {videos.length}
-                </p>
-              </div>
-            </div>
-            
-            {/* Duration and Navigation */}
-            <div className="flex-1 flex justify-end">
-              <div className="flex items-center justify-between gap-6">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center justify-center gap-2 mt-1">
                   <span className="text-xs text-muted-foreground">Duration:</span>
                   <span className="text-sm font-semibold text-foreground">
                     {formatDuration(currentVideo?.duration)}
                   </span>
                 </div>
-                {videos.length > 1 && (
-                  <div className="flex items-center gap-1">
-                    <Button 
-                      variant="outline" 
-                      size="sm" 
-                      onClick={previousVideo}
-                      disabled={videos.length <= 1}
-                      className="h-7 w-7 p-0"
-                    >
-                      <ChevronLeft className="w-3 h-3" />
-                    </Button>
-                    <Button 
-                      variant="outline" 
-                      size="sm" 
-                      onClick={nextVideo}
-                      disabled={videos.length <= 1}
-                      className="h-7 w-7 p-0"
-                    >
-                      <ChevronRight className="w-3 h-3" />
-                    </Button>
-                  </div>
-                )}
+              </div>
+              
+              {/* Navigation controls closer to video */}
+              <div className="mt-3 text-center">
+                <div className="flex items-center justify-center gap-4">
+                  <p className="text-sm text-muted-foreground">
+                    Creative {selectedVideoIndex + 1} of {videos.length}
+                  </p>
+                  {videos.length > 1 && (
+                    <div className="flex items-center gap-1">
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        onClick={previousVideo}
+                        disabled={videos.length <= 1}
+                        className="h-7 w-7 p-0"
+                      >
+                        <ChevronLeft className="w-3 h-3" />
+                      </Button>
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        onClick={nextVideo}
+                        disabled={videos.length <= 1}
+                        className="h-7 w-7 p-0"
+                      >
+                        <ChevronRight className="w-3 h-3" />
+                      </Button>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
+            
+            {/* Right side content area */}
+            <div className="flex-1"></div>
           </div>
         </CardContent>
       </Card>
