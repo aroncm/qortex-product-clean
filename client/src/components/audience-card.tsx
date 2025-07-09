@@ -124,7 +124,7 @@ export default function AudienceCard({
                 className="w-full mt-4 mb-2 bg-primary/10 hover:bg-primary/20 text-primary border-primary/20"
               >
                 <Eye className="h-4 w-4 mr-1" />
-                View Recommendations
+                Content Recommendations
               </Button>
             </DialogTrigger>
             <DialogContent className="max-w-3xl">
