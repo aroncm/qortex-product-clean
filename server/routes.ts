@@ -560,11 +560,19 @@ async function processInsights(campaignId: string, campaign: any, broadcastProgr
       message: "Calculating relevance scores..."
     });
 
+    // Filter content recommendations by resonance score threshold (70 or above)
+    const RESONANCE_THRESHOLD = 70;
+    const filteredContent = insights.content.filter((item: any) => 
+      item.resonanceScore && item.resonanceScore >= RESONANCE_THRESHOLD
+    );
+
+    console.log(`Applied resonance threshold of ${RESONANCE_THRESHOLD}: ${insights.content.length} -> ${filteredContent.length} content recommendations`);
+
     // Save insights
     await storage.createInsight({
       campaignId,
       audiences: insights.audiences,
-      content: insights.content
+      content: filteredContent
     });
 
     broadcastProgress(campaignId, {

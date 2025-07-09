@@ -135,7 +135,7 @@ First, identify 6-8 audience archetypes that are SIMILAR to but NOT exactly the 
 
 Then, create content recommendation groups that connect audiences to content profiles through RESONANCE SCORES. Each group should have:
 - audienceName: which audience this content targets
-- resonanceScore: calculated score (60-95) based on creative-audience alignment
+- resonanceScore: calculated score (60-95) based on creative-audience alignment. Only include audiences with scores 70 or above.
 - contentProfiles: array of 2-4 related content profile names for this audience
 - category: content category (Educational, Testimonial, Narrative, Authority, Emotional)
 - placements: array of EXACTLY 5 specific placement recommendations with detailed targeting and format info
