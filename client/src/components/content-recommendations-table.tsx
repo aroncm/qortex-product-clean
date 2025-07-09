@@ -69,138 +69,148 @@ export default function ContentRecommendationsTable({
   };
 
   return (
-    <div className="space-y-4">
-      <div className="bg-card border border-border rounded-lg overflow-hidden">
+    <div className="space-y-6">
+      <div className="bg-card border border-border rounded-lg overflow-hidden shadow-lg">
         <Table>
           <TableHeader>
-            <TableRow className="bg-muted/50">
-              <TableHead className="w-[200px] text-foreground font-semibold">Audience Name</TableHead>
-              <TableHead className="text-center text-foreground font-semibold">
+            <TableRow className="bg-muted/50 border-b-2 border-border">
+              <TableHead className="w-[220px] text-foreground font-bold text-sm uppercase tracking-wide py-4 px-6">
+                Audience Name
+              </TableHead>
+              <TableHead className="w-[140px] text-center text-foreground font-bold text-sm uppercase tracking-wide py-4 px-6">
                 <Button 
                   variant="ghost" 
-                  className="flex items-center gap-2 p-0 h-auto font-semibold"
+                  className="flex items-center gap-2 p-0 h-auto font-bold text-sm uppercase tracking-wide hover:bg-transparent"
                   onClick={toggleSort}
                 >
                   Resonance Score
                   <ArrowUpDown className="h-4 w-4" />
                 </Button>
               </TableHead>
-              <TableHead className="text-foreground font-semibold">Content Profiles</TableHead>
-              <TableHead className="text-foreground font-semibold">Category</TableHead>
-              <TableHead className="w-[120px] text-center text-foreground font-semibold">Recommendations</TableHead>
+              <TableHead className="text-foreground font-bold text-sm uppercase tracking-wide py-4 px-6">
+                Content Profiles
+              </TableHead>
+              <TableHead className="w-[120px] text-foreground font-bold text-sm uppercase tracking-wide py-4 px-6">
+                Category
+              </TableHead>
+              <TableHead className="w-[160px] text-center text-foreground font-bold text-sm uppercase tracking-wide py-4 px-6">
+                Actions
+              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {sortedRecommendations.map((recommendation, index) => (
-              <TableRow key={index} className="hover:bg-muted/30 transition-colors">
-                <TableCell>
-                  <div className="font-medium text-foreground">{recommendation.audienceName}</div>
+              <TableRow key={index} className="hover:bg-muted/30 transition-colors border-b border-border/50">
+                <TableCell className="py-6 px-6">
+                  <div className="font-semibold text-foreground text-base leading-tight">
+                    {recommendation.audienceName}
+                  </div>
                 </TableCell>
-                <TableCell className="text-center">
+                <TableCell className="text-center py-6 px-6">
                   <div className="flex items-center justify-center">
-                    <div className={`inline-flex items-center justify-center w-12 h-12 rounded-lg text-lg font-bold ${getResonanceColor(recommendation.resonanceScore)}`}>
+                    <div className={`inline-flex items-center justify-center w-14 h-14 rounded-xl text-xl font-bold shadow-md ${getResonanceColor(recommendation.resonanceScore)}`}>
                       {recommendation.resonanceScore}
                     </div>
                   </div>
                 </TableCell>
-                <TableCell>
-                  <div className="space-y-1">
+                <TableCell className="py-6 px-6">
+                  <div className="flex flex-wrap gap-2">
                     {recommendation.contentProfiles.map((profile, idx) => (
-                      <Badge key={idx} variant="secondary" className="mr-1 mb-1">
+                      <Badge key={idx} variant="secondary" className="text-xs font-medium px-2 py-1">
                         {profile}
                       </Badge>
                     ))}
                   </div>
                 </TableCell>
-                <TableCell>
-                  <Badge className={getCategoryColor(recommendation.category)}>
+                <TableCell className="py-6 px-6">
+                  <Badge className={`${getCategoryColor(recommendation.category)} text-xs font-medium px-3 py-1`}>
                     {recommendation.category}
                   </Badge>
                 </TableCell>
-                <TableCell className="text-center">
+                <TableCell className="text-center py-6 px-6">
                   <Dialog>
                     <DialogTrigger asChild>
                       <Button
                         variant="outline"
                         size="sm"
-                        className="bg-primary/10 hover:bg-primary/20 text-primary border-primary/20"
+                        className="bg-primary/10 hover:bg-primary/20 text-primary border-primary/20 font-medium"
                       >
-                        <Eye className="h-4 w-4 mr-1" />
-                        View Recommendations
+                        <Eye className="h-4 w-4 mr-2" />
+                        View Details
                       </Button>
                     </DialogTrigger>
-                    <DialogContent className="max-w-3xl">
+                    <DialogContent className="max-w-4xl">
                       <DialogHeader>
-                        <DialogTitle className="text-xl">
+                        <DialogTitle className="text-2xl font-bold text-foreground">
                           {recommendation.audienceName} - Content Recommendation
                         </DialogTitle>
                       </DialogHeader>
-                      <ScrollArea className="max-h-[500px] pr-4">
-                        <div className="space-y-4">
-                          <div className="grid grid-cols-2 gap-4">
-                            <div>
-                              <h4 className="font-medium mb-2">Resonance Score</h4>
-                              <div className={`inline-flex items-center justify-center w-16 h-16 rounded-lg text-xl font-bold ${getResonanceColor(recommendation.resonanceScore)}`}>
+                      <ScrollArea className="max-h-[600px] pr-4">
+                        <div className="space-y-6">
+                          <div className="grid grid-cols-2 gap-6">
+                            <div className="space-y-2">
+                              <h4 className="font-semibold text-sm text-muted-foreground uppercase tracking-wide">Resonance Score</h4>
+                              <div className={`inline-flex items-center justify-center w-20 h-20 rounded-xl text-2xl font-bold shadow-lg ${getResonanceColor(recommendation.resonanceScore)}`}>
                                 {recommendation.resonanceScore}
                               </div>
                             </div>
-                            <div>
-                              <h4 className="font-medium mb-2">Category</h4>
-                              <Badge className={getCategoryColor(recommendation.category)}>
+                            <div className="space-y-2">
+                              <h4 className="font-semibold text-sm text-muted-foreground uppercase tracking-wide">Category</h4>
+                              <Badge className={`${getCategoryColor(recommendation.category)} text-sm font-medium px-3 py-1`}>
                                 {recommendation.category}
                               </Badge>
                             </div>
                           </div>
                           
-                          <div>
-                            <h4 className="font-medium mb-2">Content Profiles</h4>
-                            <div className="space-y-1">
+                          <div className="space-y-2">
+                            <h4 className="font-semibold text-sm text-muted-foreground uppercase tracking-wide">Content Profiles</h4>
+                            <div className="flex flex-wrap gap-2">
                               {recommendation.contentProfiles.map((profile, idx) => (
-                                <Badge key={idx} variant="secondary" className="mr-2 mb-2">
+                                <Badge key={idx} variant="secondary" className="text-sm font-medium px-3 py-1">
                                   {profile}
                                 </Badge>
                               ))}
                             </div>
                           </div>
                           
-                          <div>
-                            <h4 className="font-medium mb-2">Recommended Channels</h4>
+                          <div className="space-y-2">
+                            <h4 className="font-semibold text-sm text-muted-foreground uppercase tracking-wide">Recommended Placements</h4>
+                            <div className="flex flex-wrap gap-2">
+                              {recommendation.placements.map((placement, idx) => (
+                                <Badge key={idx} variant="outline" className="text-sm font-medium px-3 py-1">
+                                  {placement}
+                                </Badge>
+                              ))}
+                            </div>
+                          </div>
+                          
+                          <div className="space-y-2">
+                            <h4 className="font-semibold text-sm text-muted-foreground uppercase tracking-wide">Channels</h4>
                             <div className="flex flex-wrap gap-2">
                               {recommendation.channels.map((channel, idx) => (
-                                <Badge key={idx} variant="secondary" className="mb-1">
+                                <Badge key={idx} variant="outline" className="text-sm font-medium px-3 py-1">
                                   {channel}
                                 </Badge>
                               ))}
                             </div>
                           </div>
                           
-                          <div>
-                            <h4 className="font-medium mb-2">Recommended Platforms</h4>
+                          <div className="space-y-2">
+                            <h4 className="font-semibold text-sm text-muted-foreground uppercase tracking-wide">Platforms</h4>
                             <div className="flex flex-wrap gap-2">
                               {recommendation.platforms.map((platform, idx) => (
-                                <Badge key={idx} variant="secondary" className="mb-1">
+                                <Badge key={idx} variant="outline" className="text-sm font-medium px-3 py-1">
                                   {platform}
                                 </Badge>
                               ))}
                             </div>
                           </div>
                           
-                          {recommendation.placements && recommendation.placements.length > 0 && (
-                            <div>
-                              <h4 className="font-medium mb-2">Placement Recommendations ({recommendation.placements.length})</h4>
-                              <div className="space-y-2">
-                                {recommendation.placements.map((placement, idx) => (
-                                  <div key={idx} className="p-3 bg-muted rounded-lg">
-                                    <p className="text-sm text-foreground">{placement}</p>
-                                  </div>
-                                ))}
-                              </div>
-                            </div>
-                          )}
-                          
-                          <div>
-                            <h4 className="font-medium mb-2">Rationale</h4>
-                            <p className="text-muted-foreground">{recommendation.rationale}</p>
+                          <div className="space-y-2">
+                            <h4 className="font-semibold text-sm text-muted-foreground uppercase tracking-wide">Rationale</h4>
+                            <p className="text-sm text-foreground leading-relaxed">
+                              {recommendation.rationale}
+                            </p>
                           </div>
                         </div>
                       </ScrollArea>
