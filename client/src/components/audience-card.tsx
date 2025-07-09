@@ -113,21 +113,7 @@ export default function AudienceCard({
         </div>
       </div>
       
-      {/* Top-right corner Activate Audience button */}
-      <div className="absolute top-3 right-3 z-10">
-        <Link href="/activation">
-          <Button
-            variant="outline"
-            size="sm"
-            className="bg-primary text-primary-foreground hover:bg-primary/90 border-primary px-3 py-1 text-xs font-semibold"
-          >
-            <Zap className="h-3 w-3 mr-1" />
-            Activate Audience
-          </Button>
-        </Link>
-      </div>
-      
-      <CardContent className="p-6 pt-12">
+      <CardContent className="p-6 pt-8">
         <h3 className="text-lg font-semibold text-foreground mb-3 leading-tight">{name}</h3>
         
         <div className="space-y-3">
@@ -234,11 +220,23 @@ export default function AudienceCard({
           </Dialog>
         )}
 
+        {/* Activate Audience Button */}
+        <Link href="/activation">
+          <Button
+            variant="outline"
+            size="sm"
+            className="w-full mt-2 mb-2 bg-secondary/10 hover:bg-secondary/20 text-secondary-foreground border-secondary/20"
+          >
+            <Zap className="h-4 w-4 mr-1" />
+            Activate Audience
+          </Button>
+        </Link>
+
         {onExport && (
           <Button
             variant="outline"
             size="sm"
-            className="w-full mt-2"
+            className="w-full mt-0"
             onClick={onExport}
           >
             Export Details
