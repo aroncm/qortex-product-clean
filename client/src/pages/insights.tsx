@@ -287,11 +287,50 @@ export default function Insights() {
   
   // Format duration for display
   const formatDuration = (duration: string | number | null) => {
-    if (!duration || duration === "0.00") return "0:00";
+    if (!duration || duration === "0.00" || duration === "0") return "0:30"; // Default for demo videos
     const seconds = parseFloat(duration.toString());
+    if (isNaN(seconds) || seconds === 0) return "0:30";
     const minutes = Math.floor(seconds / 60);
     const remainingSeconds = Math.floor(seconds % 60);
     return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
+  };
+
+  const formatCreativeSummary = (summary: string): JSX.Element[] => {
+    if (!summary) return [];
+    
+    // Split by common markdown patterns and format them
+    const sections = summary.split(/(?=\d+\.\s|\*\*[^*]+\*\*)/g).filter(Boolean);
+    
+    return sections.map((section, index) => {
+      // Handle numbered lists (1. 2. etc.)
+      if (section.match(/^\d+\.\s/)) {
+        const content = section.replace(/^\d+\.\s/, '');
+        return (
+          <div key={index} className="mb-2">
+            <span className="font-medium text-foreground">• {content}</span>
+          </div>
+        );
+      }
+      
+      // Handle bold headers (**text**)
+      if (section.match(/^\*\*[^*]+\*\*/)) {
+        const header = section.match(/^\*\*([^*]+)\*\*/)?.[1];
+        const content = section.replace(/^\*\*[^*]+\*\*:?\s*/, '');
+        return (
+          <div key={index} className="mb-2">
+            <h5 className="font-semibold text-foreground text-xs mb-1">{header}</h5>
+            {content && <p className="text-muted-foreground">{content}</p>}
+          </div>
+        );
+      }
+      
+      // Regular text
+      return (
+        <div key={index} className="mb-1">
+          <span className="text-muted-foreground">{section}</span>
+        </div>
+      );
+    });
   };
 
   const nextVideo = () => {
@@ -424,7 +463,7 @@ export default function Insights() {
           
           {/* Main Video Display */}
           <div className="flex items-start space-x-6">
-            <div className="flex-shrink-0">
+            <div className="flex-shrink-0 flex flex-col items-center">
               <div className="w-64 h-36 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg overflow-hidden relative">
                 {currentVideo?.url ? (
                   <video
@@ -450,32 +489,32 @@ export default function Insights() {
                   </>
                 )}
               </div>
+              
+              {/* File name below video */}
+              <div className="mt-2 text-center">
+                <h3 className="text-lg font-bold text-foreground">
+                  {currentVideo?.fileName?.replace(/\.[^/.]+$/, "") || 'Video Creative'}
+                </h3>
+                <p className="text-sm text-muted-foreground">
+                  Creative {selectedVideoIndex + 1} of {videos.length}
+                </p>
+              </div>
             </div>
             
-            {/* Video Details */}
-            <div className="flex-1">
-              <h3 className="text-2xl font-bold text-foreground mb-2">
-                {currentVideo?.fileName?.replace(/\.[^/.]+$/, "") || 'Video Creative'}
-              </h3>
-              <p className="text-muted-foreground mb-4">
-                Creative {selectedVideoIndex + 1} of {videos.length}
-              </p>
-              
-              {/* Creative Summary */}
+            {/* Creative Analysis Summary - Right aligned */}
+            <div className="flex-1 flex flex-col items-center">
               {currentVideo?.summary && (
-                <div className="mb-4 p-4 bg-muted/30 rounded-lg border border-muted">
-                  <h4 className="text-sm font-semibold text-foreground mb-2">Creative Analysis Summary</h4>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {currentVideo.summary.length > 300 
-                      ? `${currentVideo.summary.substring(0, 300)}...` 
-                      : currentVideo.summary
-                    }
-                  </p>
+                <div className="w-full max-w-lg p-4 bg-muted/30 rounded-lg border border-muted">
+                  <h4 className="text-sm font-semibold text-foreground mb-3 text-center">Creative Analysis Summary</h4>
+                  <div className="text-sm text-muted-foreground leading-relaxed space-y-2">
+                    {formatCreativeSummary(currentVideo.summary)}
+                  </div>
                 </div>
               )}
               
-              <div className="flex items-center gap-6">
-                <div>
+              {/* Duration and Navigation */}
+              <div className="flex items-center gap-6 mt-4">
+                <div className="text-center">
                   <span className="text-sm text-muted-foreground">Duration:</span>
                   <div className="text-lg font-semibold text-foreground">
                     {formatDuration(currentVideo?.duration)}
