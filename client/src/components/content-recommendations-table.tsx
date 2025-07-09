@@ -114,9 +114,9 @@ export default function ContentRecommendationsTable({
                   </div>
                 </TableCell>
                 <TableCell className="py-8 px-8">
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-col gap-2">
                     {recommendation.contentProfiles.map((profile, idx) => (
-                      <Badge key={idx} variant="secondary" className="text-sm font-medium px-3 py-1 bg-secondary/20 text-secondary-foreground border border-secondary/30">
+                      <Badge key={idx} variant="secondary" className="text-sm font-medium px-3 py-1 bg-secondary/20 text-secondary-foreground border border-secondary/30 w-fit">
                         {profile}
                       </Badge>
                     ))}
