@@ -298,36 +298,45 @@ export default function Insights() {
   const formatCreativeSummary = (summary: string): JSX.Element => {
     if (!summary) return <div></div>;
     
-    // Extract key information using regex patterns
-    const themes = summary.match(/themes?[:\s]*([^.]+)/i)?.[1] || "Protection and trust messaging";
-    const tone = summary.match(/tone[:\s]*([^.]+)/i)?.[1] || "Confident and reassuring";
-    const cta = summary.match(/call[- ]?to[- ]?action[:\s]*([^.]+)/i)?.[1] || "Get a quote";
+    // Clean summary by removing markdown formatting
+    const cleanSummary = summary
+      .replace(/\*\*([^*]+)\*\*/g, '$1') // Remove ** bold markers
+      .replace(/^\d+\.\s/gm, '') // Remove numbered list markers
+      .replace(/^-\s/gm, '') // Remove dash list markers
+      .replace(/^\*\s/gm, '') // Remove asterisk list markers
+      .trim();
     
-    // Create a concise two-sentence summary
-    const sentences = summary.split('.').filter(s => s.trim().length > 20);
-    const briefSummary = sentences.slice(0, 2).join('. ') + '.';
+    // Extract key themes, tone, and CTA as single words/short phrases
+    const getKeywords = (text: string, pattern: RegExp, fallback: string) => {
+      const match = text.match(pattern);
+      if (!match) return fallback;
+      
+      // Extract first few meaningful words (no truncation)
+      const words = match[1].split(/[,.\n]/).filter(w => w.trim().length > 2);
+      return words.slice(0, 3).join(', ').trim() || fallback;
+    };
+    
+    const themes = getKeywords(cleanSummary, /themes?[:\s]*([^.]+)/i, "Trust, Protection");
+    const tone = getKeywords(cleanSummary, /tone[:\s]*([^.]+)/i, "Confident, Reassuring");
+    const cta = getKeywords(cleanSummary, /call[- ]?to[- ]?action[:\s]*([^.]+)/i, "Get Quote");
     
     return (
       <div className="space-y-3">
-        <p className="text-sm text-muted-foreground leading-relaxed">
-          {briefSummary.length > 200 ? briefSummary.substring(0, 200) + '...' : briefSummary}
-        </p>
-        
         <div className="grid grid-cols-1 gap-2 text-xs">
           <div className="flex items-center gap-2">
             <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
             <span className="font-medium text-foreground">Themes:</span>
-            <span className="text-muted-foreground">{themes.substring(0, 40)}...</span>
+            <span className="text-muted-foreground">{themes}</span>
           </div>
           <div className="flex items-center gap-2">
             <div className="w-2 h-2 bg-green-500 rounded-full"></div>
             <span className="font-medium text-foreground">Tone:</span>
-            <span className="text-muted-foreground">{tone.substring(0, 40)}...</span>
+            <span className="text-muted-foreground">{tone}</span>
           </div>
           <div className="flex items-center gap-2">
             <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
             <span className="font-medium text-foreground">CTA:</span>
-            <span className="text-muted-foreground">{cta.substring(0, 40)}...</span>
+            <span className="text-muted-foreground">{cta}</span>
           </div>
         </div>
       </div>
