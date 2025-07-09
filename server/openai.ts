@@ -138,16 +138,28 @@ Then, create content recommendation groups that connect audiences to content pro
 - resonanceScore: calculated score (60-95) based on creative-audience alignment
 - contentProfiles: array of 2-4 related content profile names for this audience
 - category: content category (Educational, Testimonial, Narrative, Authority, Emotional)
-- placements: array of at least 5 specific placement recommendations with detailed targeting and format info
+- placements: array of EXACTLY 5 specific placement recommendations with detailed targeting and format info
 - channels: recommended channels (Social, Display, Video, Audio, CTV, etc.)
-- platforms: specific inventory platforms (TTD, Google DV360, Meta Ads, YouTube, Roku, etc.)
+- platforms: specific inventory platforms that match placement types - use contextually appropriate platforms for each placement
 - rationale: why this content-audience combination has this resonance score
 
-Group content by resonance score - higher scores indicate stronger creative-audience-content alignment.
+PLATFORM MATCHING RULES:
+- For web display/open web: The Trade Desk, Google DV360, Amazon DSP
+- For YouTube: Google Ads, YouTube Ads Manager
+- For Meta properties: Meta Ads Manager, Facebook Business Manager
+- For TV/CTV: Roku Advertising, Samsung Ads, LG Ads
+- For NBC properties: NBCUniversal Ads, Peacock Ads
+- For financial websites: Direct publisher relationships, programmatic exchanges
+- For streaming: Hulu Ad Manager, Amazon Prime Video Ads, Netflix Ads
+- For audio: Spotify Ad Studio, Pandora AMP, SiriusXM Media
+
+PLACEMENT EXAMPLES (use 5 per audience):
+[
   "TV: CNBC's Morning Business News - Financial news programming (30-second commercial spots)",
   "Website: https://mint.com/blog - Mint Financial Blog (In-content video integrations)",
   "YouTube: https://youtube.com/@daveramsey - Dave Ramsey Financial Advice (Mid-roll video ads)",
-  "Website: https://bankrate.com/ - Bankrate Financial Tools (Video case studies and testimonials)"
+  "Website: https://bankrate.com/ - Bankrate Financial Tools (Video case studies and testimonials)",
+  "CTV: Roku's Financial News Channel - Smart TV financial content (15-second pre-roll ads)"
 ]
 
 Return response as JSON with "audiences" and "content" arrays.`;
