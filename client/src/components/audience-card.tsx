@@ -105,7 +105,7 @@ export default function AudienceCard({
   };
 
   return (
-    <Card className="card-shadow hover:shadow-lg transition-all duration-200 border-border bg-card relative">
+    <Card className="card-shadow hover:shadow-lg transition-all duration-200 border-border bg-card relative h-full flex flex-col">
       {/* Top-left corner banner for match level */}
       <div className="absolute top-0 left-0 z-10">
         <div className={`${getMatchBannerColor(matchLevel)} px-3 py-1 text-xs font-semibold rounded-br-lg`}>
@@ -113,23 +113,33 @@ export default function AudienceCard({
         </div>
       </div>
       
-      <CardContent className="p-6 pt-8">
-        <h3 className="text-lg font-semibold text-foreground mb-3 leading-tight">{name}</h3>
+      <CardContent className="p-6 pt-8 flex-grow flex flex-col">
+        <div className="flex items-start gap-3 mb-4">
+          <div className={`p-2 rounded-lg ${getIconColor(matchLevel)}`}>
+            <IconComponent className="h-5 w-5" />
+          </div>
+          <div className="flex-1">
+            <h3 className="text-xl font-bold text-foreground mb-1 leading-tight">{name}</h3>
+            <Badge variant="outline" className="text-xs">
+              {matchLevel}
+            </Badge>
+          </div>
+        </div>
         
-        <div className="space-y-3">
+        <div className="space-y-4 flex-grow">
           <div>
-            <h4 className="text-sm font-medium text-muted-foreground mb-1">Rationale</h4>
-            <p className="text-sm text-foreground leading-relaxed">{rationale}</p>
+            <h4 className="text-sm font-semibold text-muted-foreground mb-2 uppercase tracking-wide">Rationale</h4>
+            <p className="text-sm text-foreground leading-relaxed line-clamp-4">{rationale}</p>
           </div>
           
           <div>
-            <h4 className="text-sm font-medium text-muted-foreground mb-1">Demographics</h4>
-            <p className="text-sm text-foreground leading-relaxed">{formatDemographics(demographics)}</p>
+            <h4 className="text-sm font-semibold text-muted-foreground mb-2 uppercase tracking-wide">Demographics</h4>
+            <p className="text-sm text-foreground leading-relaxed line-clamp-3">{formatDemographics(demographics)}</p>
           </div>
         </div>
 
         {/* Buttons section - always same height for alignment */}
-        <div className="mt-4">
+        <div className="mt-auto pt-4">
           {/* View Content Recommendations Button */}
           {contentRecommendation ? (
           <Dialog>
