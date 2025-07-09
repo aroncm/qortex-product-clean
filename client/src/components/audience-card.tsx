@@ -129,7 +129,7 @@ export default function AudienceCard({
         </div>
 
         {/* Buttons section - always same height for alignment */}
-        <div className="mt-4 space-y-2">
+        <div className="mt-4">
           {/* View Content Recommendations Button */}
           {contentRecommendation ? (
           <Dialog>
@@ -137,7 +137,7 @@ export default function AudienceCard({
               <Button
                 variant="outline"
                 size="sm"
-                className="w-full bg-primary/10 hover:bg-primary/20 text-primary border-primary/20"
+                className="w-full mb-2 bg-primary/10 hover:bg-primary/20 text-primary border-primary/20"
               >
                 <Eye className="h-4 w-4 mr-1" />
                 Content Recommendations
@@ -221,7 +221,7 @@ export default function AudienceCard({
             </DialogContent>
           </Dialog>
           ) : (
-            <div className="h-[34px]"></div>
+            <div className="h-[34px] mb-2"></div>
           )}
           
           {/* Activate Audience Button */}
@@ -229,7 +229,7 @@ export default function AudienceCard({
             <Button
               variant="outline"
               size="sm"
-              className="w-full bg-yellow-100 hover:bg-yellow-200 text-yellow-800 border-yellow-300 dark:bg-yellow-900/30 dark:hover:bg-yellow-900/50 dark:text-yellow-300 dark:border-yellow-700"
+              className="w-full bg-primary/10 hover:bg-primary/20 text-primary border-primary/20"
             >
               <Zap className="h-4 w-4 mr-1" />
               Activate Audience
