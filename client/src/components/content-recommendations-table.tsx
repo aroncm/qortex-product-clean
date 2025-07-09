@@ -54,17 +54,17 @@ export default function ContentRecommendationsTable({
   const getCategoryColor = (category: string) => {
     switch (category.toLowerCase()) {
       case "educational":
-        return "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300";
+        return "bg-blue-500/10 text-blue-400 border-blue-500/20";
       case "testimonial":
-        return "bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300";
+        return "bg-purple-500/10 text-purple-400 border-purple-500/20";
       case "narrative":
-        return "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300";
+        return "bg-green-500/10 text-green-400 border-green-500/20";
       case "authority":
-        return "bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-300";
+        return "bg-gray-500/10 text-gray-400 border-gray-500/20";
       case "emotional":
-        return "bg-pink-100 text-pink-800 dark:bg-pink-900/30 dark:text-pink-300";
+        return "bg-pink-500/10 text-pink-400 border-pink-500/20";
       default:
-        return "bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-300";
+        return "bg-gray-500/10 text-gray-400 border-gray-500/20";
     }
   };
 
@@ -73,67 +73,67 @@ export default function ContentRecommendationsTable({
       <div className="bg-card border border-border rounded-lg overflow-hidden shadow-lg">
         <Table>
           <TableHeader>
-            <TableRow className="bg-muted/50 border-b-2 border-border">
-              <TableHead className="w-[220px] text-foreground font-bold text-sm uppercase tracking-wide py-4 px-6">
+            <TableRow className="bg-muted/30 border-b border-border">
+              <TableHead className="w-[240px] text-foreground font-semibold text-base py-5 px-8">
                 Audience Name
               </TableHead>
-              <TableHead className="w-[140px] text-center text-foreground font-bold text-sm uppercase tracking-wide py-4 px-6">
+              <TableHead className="w-[140px] text-center text-foreground font-semibold text-base py-5 px-8">
                 <Button 
                   variant="ghost" 
-                  className="flex items-center gap-2 p-0 h-auto font-bold text-sm uppercase tracking-wide hover:bg-transparent"
+                  className="flex items-center gap-2 p-0 h-auto font-semibold text-base hover:bg-transparent hover:text-primary transition-colors"
                   onClick={toggleSort}
                 >
                   Resonance Score
                   <ArrowUpDown className="h-4 w-4" />
                 </Button>
               </TableHead>
-              <TableHead className="text-foreground font-bold text-sm uppercase tracking-wide py-4 px-6">
+              <TableHead className="text-foreground font-semibold text-base py-5 px-8">
                 Content Profiles
               </TableHead>
-              <TableHead className="w-[120px] text-foreground font-bold text-sm uppercase tracking-wide py-4 px-6">
+              <TableHead className="w-[130px] text-foreground font-semibold text-base py-5 px-8">
                 Category
               </TableHead>
-              <TableHead className="w-[160px] text-center text-foreground font-bold text-sm uppercase tracking-wide py-4 px-6">
-                Actions
+              <TableHead className="w-[160px] text-center text-foreground font-semibold text-base py-5 px-8">
+                Recommendations
               </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {sortedRecommendations.map((recommendation, index) => (
-              <TableRow key={index} className="hover:bg-muted/30 transition-colors border-b border-border/50">
-                <TableCell className="py-6 px-6">
-                  <div className="font-semibold text-foreground text-base leading-tight">
+              <TableRow key={index} className="hover:bg-muted/20 transition-all duration-200 border-b border-border/30">
+                <TableCell className="py-8 px-8">
+                  <div className="font-semibold text-foreground text-lg leading-tight">
                     {recommendation.audienceName}
                   </div>
                 </TableCell>
-                <TableCell className="text-center py-6 px-6">
+                <TableCell className="text-center py-8 px-8">
                   <div className="flex items-center justify-center">
-                    <div className={`inline-flex items-center justify-center w-14 h-14 rounded-xl text-xl font-bold shadow-md ${getResonanceColor(recommendation.resonanceScore)}`}>
+                    <div className={`inline-flex items-center justify-center w-16 h-16 rounded-2xl text-2xl font-bold shadow-lg border-2 border-white/20 ${getResonanceColor(recommendation.resonanceScore)}`}>
                       {recommendation.resonanceScore}
                     </div>
                   </div>
                 </TableCell>
-                <TableCell className="py-6 px-6">
+                <TableCell className="py-8 px-8">
                   <div className="flex flex-wrap gap-2">
                     {recommendation.contentProfiles.map((profile, idx) => (
-                      <Badge key={idx} variant="secondary" className="text-xs font-medium px-2 py-1">
+                      <Badge key={idx} variant="secondary" className="text-sm font-medium px-3 py-1 bg-secondary/20 text-secondary-foreground border border-secondary/30">
                         {profile}
                       </Badge>
                     ))}
                   </div>
                 </TableCell>
-                <TableCell className="py-6 px-6">
-                  <Badge className={`${getCategoryColor(recommendation.category)} text-xs font-medium px-3 py-1`}>
+                <TableCell className="py-8 px-8">
+                  <Badge variant="outline" className={`${getCategoryColor(recommendation.category)} text-sm font-medium px-4 py-2 border`}>
                     {recommendation.category}
                   </Badge>
                 </TableCell>
-                <TableCell className="text-center py-6 px-6">
+                <TableCell className="text-center py-8 px-8">
                   <Dialog>
                     <DialogTrigger asChild>
                       <Button
                         variant="outline"
-                        size="sm"
-                        className="bg-primary/10 hover:bg-primary/20 text-primary border-primary/20 font-medium"
+                        size="default"
+                        className="bg-primary/10 hover:bg-primary/20 text-primary border-primary/20 font-medium px-4 py-2"
                       >
                         <Eye className="h-4 w-4 mr-2" />
                         View Details
@@ -156,7 +156,7 @@ export default function ContentRecommendationsTable({
                             </div>
                             <div className="space-y-2">
                               <h4 className="font-semibold text-sm text-muted-foreground uppercase tracking-wide">Category</h4>
-                              <Badge className={`${getCategoryColor(recommendation.category)} text-sm font-medium px-3 py-1`}>
+                              <Badge variant="outline" className={`${getCategoryColor(recommendation.category)} text-sm font-medium px-3 py-1 border`}>
                                 {recommendation.category}
                               </Badge>
                             </div>
