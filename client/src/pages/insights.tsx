@@ -571,6 +571,11 @@ export default function Insights() {
                   Showing insights for: <span className="font-medium">{currentVideo?.fileName?.replace(/\.[^/.]+$/, "") || `Creative ${selectedVideoIndex + 1}`}</span>
                 </p>
               )}
+              <div className="mt-2">
+                <Badge variant="secondary" className="text-sm">
+                  {currentContentProfiles?.length || 0} Recommendations
+                </Badge>
+              </div>
             </div>
             <Button variant="outline" onClick={handleExportContent}>
               <Download className="w-4 h-4 mr-2" />

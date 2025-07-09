@@ -70,12 +70,6 @@ export default function ContentRecommendationsTable({
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-end">
-        <Badge variant="secondary" className="text-sm">
-          {recommendations.length} Recommendations
-        </Badge>
-      </div>
-      
       <div className="bg-card border border-border rounded-lg overflow-hidden">
         <Table>
           <TableHeader>
