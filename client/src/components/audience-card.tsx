@@ -3,7 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogClose } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Users, Laptop, ChartLine, Building, Eye } from "lucide-react";
+import { Users, Laptop, ChartLine, Building, Eye, Zap } from "lucide-react";
+import { Link } from "wouter";
 
 interface ContentRecommendation {
   audienceName: string;
@@ -112,7 +113,21 @@ export default function AudienceCard({
         </div>
       </div>
       
-      <CardContent className="p-6 pt-8">
+      {/* Top-right corner Activate Audience button */}
+      <div className="absolute top-3 right-3 z-10">
+        <Link href="/activation">
+          <Button
+            variant="outline"
+            size="sm"
+            className="bg-primary text-primary-foreground hover:bg-primary/90 border-primary px-3 py-1 text-xs font-semibold"
+          >
+            <Zap className="h-3 w-3 mr-1" />
+            Activate Audience
+          </Button>
+        </Link>
+      </div>
+      
+      <CardContent className="p-6 pt-12">
         <h3 className="text-lg font-semibold text-foreground mb-3 leading-tight">{name}</h3>
         
         <div className="space-y-3">
