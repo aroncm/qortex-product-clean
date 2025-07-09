@@ -1,4 +1,4 @@
-import { ArrowUpDown, Download, Eye } from "lucide-react";
+import { ArrowUpDown, Eye } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -97,7 +97,7 @@ export default function ContentRecommendationsTable({
               </TableHead>
               <TableHead className="text-foreground font-semibold">Content Profiles</TableHead>
               <TableHead className="text-foreground font-semibold">Category</TableHead>
-              <TableHead className="w-[100px] text-center text-foreground font-semibold">Actions</TableHead>
+              <TableHead className="w-[120px] text-center text-foreground font-semibold">Recommendations</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -128,119 +128,106 @@ export default function ContentRecommendationsTable({
                   </Badge>
                 </TableCell>
                 <TableCell className="text-center">
-                  <div className="flex items-center justify-center gap-2">
-                    <Dialog>
-                      <DialogTrigger asChild>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="bg-primary/10 hover:bg-primary/20 text-primary border-primary/20"
-                        >
-                          <Eye className="h-4 w-4 mr-1" />
-                          View Details
-                        </Button>
-                      </DialogTrigger>
-                      <DialogContent className="max-w-3xl">
-                        <DialogHeader>
-                          <DialogTitle className="text-xl">
-                            {recommendation.audienceName} - Content Recommendation
-                          </DialogTitle>
-                        </DialogHeader>
-                        <ScrollArea className="max-h-[500px] pr-4">
-                          <div className="space-y-4">
-                            <div className="grid grid-cols-2 gap-4">
-                              <div>
-                                <h4 className="font-medium mb-2">Resonance Score</h4>
-                                <div className={`inline-flex items-center justify-center w-16 h-16 rounded-lg text-xl font-bold ${getResonanceColor(recommendation.resonanceScore)}`}>
-                                  {recommendation.resonanceScore}
-                                </div>
-                              </div>
-                              <div>
-                                <h4 className="font-medium mb-2">Category</h4>
-                                <Badge className={getCategoryColor(recommendation.category)}>
-                                  {recommendation.category}
-                                </Badge>
-                              </div>
-                            </div>
-                            
-                            <div>
-                              <h4 className="font-medium mb-2">Content Profiles</h4>
-                              <div className="space-y-1">
-                                {recommendation.contentProfiles.map((profile, idx) => (
-                                  <Badge key={idx} variant="outline" className="mr-2 mb-2">
-                                    {profile}
-                                  </Badge>
-                                ))}
-                              </div>
-                            </div>
-                            
-                            <div>
-                              <h4 className="font-medium mb-2">Recommended Channels</h4>
-                              <div className="flex flex-wrap gap-2">
-                                {recommendation.channels.map((channel, idx) => (
-                                  <Badge key={idx} variant="secondary" className="mb-1">
-                                    {channel}
-                                  </Badge>
-                                ))}
-                              </div>
-                            </div>
-                            
-                            <div>
-                              <h4 className="font-medium mb-2">Recommended Inventory</h4>
-                              <div className="flex flex-wrap gap-2">
-                                {recommendation.platforms.map((platform, idx) => (
-                                  <Badge key={idx} variant="secondary" className="mb-1">
-                                    {platform}
-                                  </Badge>
-                                ))}
-                              </div>
-                            </div>
-                            
-                            <div>
-                              <h4 className="font-medium mb-2">Recommended Platforms</h4>
-                              <div className="flex flex-wrap gap-2">
-                                <Badge variant="secondary" className="mb-1">TTD</Badge>
-                                <Badge variant="secondary" className="mb-1">Google DV360</Badge>
-                                <Badge variant="secondary" className="mb-1">Meta Ads</Badge>
-                                <Badge variant="secondary" className="mb-1">YouTube</Badge>
-                                <Badge variant="secondary" className="mb-1">Roku</Badge>
-                                <Badge variant="secondary" className="mb-1">NBC Universal Ads</Badge>
-                              </div>
-                            </div>
-                            
-                            <div>
-                              <h4 className="font-medium mb-2">Rationale</h4>
-                              <p className="text-muted-foreground">{recommendation.rationale}</p>
-                            </div>
-                            
-                            {recommendation.placements && recommendation.placements.length > 0 && (
-                              <div>
-                                <h4 className="font-medium mb-2">Placement Recommendations ({recommendation.placements.length})</h4>
-                                <div className="space-y-2">
-                                  {recommendation.placements.map((placement, idx) => (
-                                    <div key={idx} className="p-3 bg-muted rounded-lg">
-                                      <p className="text-sm text-foreground">{placement}</p>
-                                    </div>
-                                  ))}
-                                </div>
-                              </div>
-                            )}
-                          </div>
-                        </ScrollArea>
-                      </DialogContent>
-                    </Dialog>
-                    
-                    {onExportRecommendation && (
+                  <Dialog>
+                    <DialogTrigger asChild>
                       <Button
-                        variant="ghost"
+                        variant="outline"
                         size="sm"
-                        className="h-8 w-8 p-0"
-                        onClick={() => onExportRecommendation(recommendation)}
+                        className="bg-primary/10 hover:bg-primary/20 text-primary border-primary/20"
                       >
-                        <Download className="h-4 w-4" />
+                        <Eye className="h-4 w-4 mr-1" />
+                        View Recommendations
                       </Button>
-                    )}
-                  </div>
+                    </DialogTrigger>
+                    <DialogContent className="max-w-3xl">
+                      <DialogHeader>
+                        <DialogTitle className="text-xl">
+                          {recommendation.audienceName} - Content Recommendation
+                        </DialogTitle>
+                      </DialogHeader>
+                      <ScrollArea className="max-h-[500px] pr-4">
+                        <div className="space-y-4">
+                          <div className="grid grid-cols-2 gap-4">
+                            <div>
+                              <h4 className="font-medium mb-2">Resonance Score</h4>
+                              <div className={`inline-flex items-center justify-center w-16 h-16 rounded-lg text-xl font-bold ${getResonanceColor(recommendation.resonanceScore)}`}>
+                                {recommendation.resonanceScore}
+                              </div>
+                            </div>
+                            <div>
+                              <h4 className="font-medium mb-2">Category</h4>
+                              <Badge className={getCategoryColor(recommendation.category)}>
+                                {recommendation.category}
+                              </Badge>
+                            </div>
+                          </div>
+                          
+                          <div>
+                            <h4 className="font-medium mb-2">Content Profiles</h4>
+                            <div className="space-y-1">
+                              {recommendation.contentProfiles.map((profile, idx) => (
+                                <Badge key={idx} variant="outline" className="mr-2 mb-2">
+                                  {profile}
+                                </Badge>
+                              ))}
+                            </div>
+                          </div>
+                          
+                          <div>
+                            <h4 className="font-medium mb-2">Recommended Channels</h4>
+                            <div className="flex flex-wrap gap-2">
+                              {recommendation.channels.map((channel, idx) => (
+                                <Badge key={idx} variant="secondary" className="mb-1">
+                                  {channel}
+                                </Badge>
+                              ))}
+                            </div>
+                          </div>
+                          
+                          <div>
+                            <h4 className="font-medium mb-2">Recommended Inventory</h4>
+                            <div className="flex flex-wrap gap-2">
+                              {recommendation.platforms.map((platform, idx) => (
+                                <Badge key={idx} variant="secondary" className="mb-1">
+                                  {platform}
+                                </Badge>
+                              ))}
+                            </div>
+                          </div>
+                          
+                          <div>
+                            <h4 className="font-medium mb-2">Recommended Platforms</h4>
+                            <div className="flex flex-wrap gap-2">
+                              <Badge variant="secondary" className="mb-1">TTD</Badge>
+                              <Badge variant="secondary" className="mb-1">Google DV360</Badge>
+                              <Badge variant="secondary" className="mb-1">Meta Ads</Badge>
+                              <Badge variant="secondary" className="mb-1">YouTube</Badge>
+                              <Badge variant="secondary" className="mb-1">Roku</Badge>
+                              <Badge variant="secondary" className="mb-1">NBC Universal Ads</Badge>
+                            </div>
+                          </div>
+                          
+                          <div>
+                            <h4 className="font-medium mb-2">Rationale</h4>
+                            <p className="text-muted-foreground">{recommendation.rationale}</p>
+                          </div>
+                          
+                          {recommendation.placements && recommendation.placements.length > 0 && (
+                            <div>
+                              <h4 className="font-medium mb-2">Placement Recommendations ({recommendation.placements.length})</h4>
+                              <div className="space-y-2">
+                                {recommendation.placements.map((placement, idx) => (
+                                  <div key={idx} className="p-3 bg-muted rounded-lg">
+                                    <p className="text-sm text-foreground">{placement}</p>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      </ScrollArea>
+                    </DialogContent>
+                  </Dialog>
                 </TableCell>
               </TableRow>
             ))}
