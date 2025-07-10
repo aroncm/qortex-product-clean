@@ -89,6 +89,12 @@ AVIIG is an enterprise-grade web application that analyzes video content and bra
 
 ## Changelog
 
+- July 10, 2025: Fixed CSV export functionality
+  - Resolved critical bug where CSV conversion functions failed on object-to-string conversion
+  - Updated convertAudiencesToCSV to handle demographics objects with JSON.stringify
+  - Fixed convertContentRecommendationsToCSV to properly handle channels as strings vs arrays
+  - Added String() casting for all field values to prevent .replace() errors on non-string data
+  - Both audience and content recommendation exports now work correctly with proper CSV formatting
 - July 10, 2025: Enhanced visual hierarchy for Premium Rating vs Resonance Score  
   - Made Resonance Score more prominent as the final output with larger sizing (20x20 vs 10x10 in table)
   - Added dynamic level indicators in main table showing "HIGH", "MEDIUM", or "LOW" based on score

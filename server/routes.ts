@@ -464,11 +464,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "Insights not found" });
       }
 
+
+
       const csv = convertAudiencesToCSV(insight.audiences as any[]);
       res.setHeader('Content-Type', 'text/csv');
       res.setHeader('Content-Disposition', 'attachment; filename=audiences.csv');
       res.send(csv);
     } catch (error) {
+      console.error("Export audiences error:", error);
       res.status(500).json({ message: "Failed to export audiences" });
     }
   });
@@ -494,6 +497,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.setHeader('Content-Disposition', `attachment; filename=${filename}`);
       res.send(csv);
     } catch (error) {
+      console.error("Export content error:", error);
       res.status(500).json({ message: "Failed to export content data" });
     }
   });
@@ -627,12 +631,12 @@ function convertAudiencesToCSV(audiences: any[]): string {
   const rows = audiences.map(a => [
     a.name || "",
     a.rationale || "",
-    a.demographics || "",
+    typeof a.demographics === 'object' ? JSON.stringify(a.demographics) : (a.demographics || ""),
     a.matchLevel || ""
   ]);
   
   return [headers, ...rows].map(row => 
-    row.map(field => `"${field.replace(/"/g, '""')}"`).join(",")
+    row.map(field => `"${String(field).replace(/"/g, '""')}"`).join(",")
   ).join("\n");
 }
 
@@ -647,7 +651,7 @@ function convertContentToCSV(content: any[]): string {
   ]);
   
   return [headers, ...rows].map(row => 
-    row.map(field => `"${field.replace(/"/g, '""')}"`).join(",")
+    row.map(field => `"${String(field).replace(/"/g, '""')}"`).join(",")
   ).join("\n");
 }
 
@@ -670,13 +674,13 @@ function convertContentRecommendationsToCSV(recommendations: any[]): string {
     item.resonanceScore?.toString() || "0",
     (item.contentProfiles || []).join("; "),
     item.category || "",
-    (item.channels || []).join("; "),
-    (item.platforms || []).join("; "),
-    (item.placements || []).join("; "),
+    Array.isArray(item.channels) ? item.channels.join("; ") : (item.channels || ""),
+    Array.isArray(item.platforms) ? item.platforms.join("; ") : (item.platforms || []).join("; "),
+    Array.isArray(item.placements) ? item.placements.join("; ") : (item.placements || []).join("; "),
     item.rationale || ""
   ]);
   
   return [headers, ...rows].map(row => 
-    row.map(field => `"${field.replace(/"/g, '""')}"`).join(",")
+    row.map(field => `"${String(field).replace(/"/g, '""')}"`).join(",")
   ).join("\n");
 }
