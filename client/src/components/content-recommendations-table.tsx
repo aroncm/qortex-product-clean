@@ -170,7 +170,7 @@ export default function ContentRecommendationsTable({
                     <div className={`inline-flex items-center justify-center w-10 h-10 rounded-md text-sm font-semibold ${getPremiumRatingColor(recommendation.premiumRating)}`}>
                       {recommendation.premiumRating}
                     </div>
-                    <span className="text-xs text-muted-foreground mt-1 font-medium">Premium</span>
+                    <span className="text-xs text-muted-foreground mt-1 font-medium">{getPremiumLevel(recommendation.premiumRating).toUpperCase()}</span>
                   </div>
                 </TableCell>
                 <TableCell className="text-center py-8 px-8">
@@ -210,9 +210,11 @@ export default function ContentRecommendationsTable({
                             </div>
                             <div className="text-center">
                               <h4 className="font-medium text-sm mb-3 text-center">Content Category</h4>
-                              <Badge variant="outline" className={`${getCategoryColor(recommendation.category)} border w-32 h-12 flex items-center justify-center text-center`}>
-                                {recommendation.category}
-                              </Badge>
+                              <div className="flex justify-center">
+                                <Badge variant="outline" className={`${getCategoryColor(recommendation.category)} border w-32 h-12 flex items-center justify-center text-center`}>
+                                  {recommendation.category}
+                                </Badge>
+                              </div>
                             </div>
                           </div>
                           
