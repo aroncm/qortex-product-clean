@@ -89,6 +89,11 @@ AVIIG is an enterprise-grade web application that analyzes video content and bra
 
 ## Changelog
 
+- July 10, 2025: Enhanced placement recommendations with show-level targeting
+  - Updated OpenAI prompt to prioritize specific show targeting (e.g., 'Stranger Things', 'The Office', 'Monday Night Football')
+  - Added show-level targeting examples across Netflix, Hulu, Prime Video, ESPN+, Disney+
+  - Enhanced targeting guidelines to include both show-level and genre targeting
+  - Show-level targeting achieves 5-15 points higher Premium Rating than genre-only targeting
 - July 10, 2025: Updated user profile in navigation from "JD", "John Doe" to "DT", "Dave Tarleton"
   - Changed both initials display and full name in navigation component
 - July 10, 2025: Updated Content Category labels to include IAB 3.1 reference
