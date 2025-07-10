@@ -144,17 +144,6 @@ export default function ContentRecommendationsTable({
                           </div>
                           
                           <div>
-                            <h4 className="font-medium mb-2">Content Profiles</h4>
-                            <div className="space-y-1">
-                              {recommendation.contentProfiles.map((profile, idx) => (
-                                <Badge key={idx} variant="secondary" className="mr-2 mb-2">
-                                  {profile}
-                                </Badge>
-                              ))}
-                            </div>
-                          </div>
-                          
-                          <div>
                             <h4 className="font-medium mb-2">Recommended Channels</h4>
                             <div className="flex flex-wrap gap-2">
                               {recommendation.channels.map((channel, idx) => (
