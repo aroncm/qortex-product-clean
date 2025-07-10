@@ -84,8 +84,8 @@ export default function Analysis() {
     },
     {
       id: "score",
-      title: "Relevance Scoring",
-      description: "Calculating algorithmic scores for content profiles",
+      title: "Premium Rating & Resonance Scoring",
+      description: "Calculating Premium Rating and Resonance Score metrics",
       status: progress?.step === "scoring" ? "in-progress" : 
               progress?.step === "complete" ? "completed" : "pending" as const,
     },
@@ -114,7 +114,7 @@ export default function Analysis() {
       <div className="mb-8">
         <h2 className="text-4xl font-bold text-foreground mb-2">AI Analysis in Progress</h2>
         <p className="text-muted-foreground">
-          Our AI is analyzing your videos and brand brief to generate actionable insights.
+          Our AI is analyzing your videos and brand brief to generate actionable insights with Premium Rating and Resonance Score metrics.
         </p>
       </div>
 
@@ -155,6 +155,10 @@ export default function Analysis() {
               <div className="flex justify-between text-sm">
                 <span className="text-muted-foreground">Progress</span>
                 <span className="font-medium text-foreground">{progress?.progress || 0}%</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span className="text-muted-foreground">Scoring System</span>
+                <span className="font-medium text-foreground text-xs">Premium Rating + Resonance Score</span>
               </div>
               <div className="flex justify-between text-sm">
                 <span className="text-muted-foreground">Campaign ID</span>
