@@ -78,10 +78,10 @@ export default function ContentRecommendationsTable({
                 Audience Name
               </TableHead>
               <TableHead className="w-[130px] text-foreground font-semibold text-base py-5 px-8">
-                Category
+                Content Category
               </TableHead>
               <TableHead className="w-[160px] text-center text-foreground font-semibold text-base py-5 px-8">
-                Recommendations
+                Content Recommendations
               </TableHead>
               <TableHead className="w-[140px] text-center text-foreground font-semibold text-base py-5 px-8">
                 <Button 
