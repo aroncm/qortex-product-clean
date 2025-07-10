@@ -196,17 +196,6 @@ export default function AudienceCard({
                   </div>
                   
                   <div>
-                    <h4 className="font-medium mb-2">Content Profiles</h4>
-                    <div className="space-y-1">
-                      {contentRecommendation.contentProfiles.map((profile, index) => (
-                        <Badge key={index} variant="secondary" className="mr-2 mb-2">
-                          {profile}
-                        </Badge>
-                      ))}
-                    </div>
-                  </div>
-                  
-                  <div>
                     <h4 className="font-medium mb-2">Recommended Channels</h4>
                     <div className="flex flex-wrap gap-2">
                       {contentRecommendation.channels.map((channel, index) => (
