@@ -89,6 +89,13 @@ AVIIG is an enterprise-grade web application that analyzes video content and bra
 
 ## Changelog
 
+- July 10, 2025: Enhanced visual hierarchy for Premium Rating vs Resonance Score
+  - Made Resonance Score more prominent as the final output with larger sizing (20x20 vs 10x10 in table)
+  - Added "FINAL SCORE" label and enhanced styling for Resonance Score in main table
+  - Updated modal view to clearly distinguish "FINAL RESONANCE SCORE" as primary metric
+  - Added descriptive labels: "Primary Targeting Metric" and "Supporting Metric"
+  - Premium Rating now smaller and labeled as "Premium" with muted styling
+  - Maintained all existing color coding for both metrics
 - July 10, 2025: Premium Rating feature implementation
   - Added Premium Rating column to Content Recommendations table with sorting functionality
   - Implemented Premium Rating badges with color coding (Green ≥75, Yellow 50-74, Red <50)

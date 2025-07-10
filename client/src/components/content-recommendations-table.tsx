@@ -154,8 +154,11 @@ export default function ContentRecommendationsTable({
                   </Badge>
                 </TableCell>
                 <TableCell className="text-center py-8 px-8">
-                  <div className={`inline-flex items-center justify-center w-12 h-12 rounded-lg text-lg font-bold ${getPremiumRatingColor(recommendation.premiumRating)}`}>
-                    {recommendation.premiumRating}
+                  <div className="flex flex-col items-center">
+                    <div className={`inline-flex items-center justify-center w-10 h-10 rounded-md text-sm font-semibold ${getPremiumRatingColor(recommendation.premiumRating)}`}>
+                      {recommendation.premiumRating}
+                    </div>
+                    <span className="text-xs text-muted-foreground mt-1 font-medium">Premium</span>
                   </div>
                 </TableCell>
                 <TableCell className="text-center py-8 px-8">
@@ -178,21 +181,23 @@ export default function ContentRecommendationsTable({
                       </DialogHeader>
                       <ScrollArea className="max-h-[500px] pr-4">
                         <div className="space-y-4">
-                          <div className="grid grid-cols-3 gap-4">
-                            <div>
-                              <h4 className="font-medium mb-2">Resonance Score</h4>
-                              <div className={`inline-flex items-center justify-center w-16 h-16 rounded-lg text-xl font-bold ${getResonanceColor(recommendation.resonanceScore)}`}>
+                          <div className="grid grid-cols-3 gap-6">
+                            <div className="text-center">
+                              <h4 className="font-bold text-lg mb-3 text-foreground">FINAL RESONANCE SCORE</h4>
+                              <div className={`inline-flex items-center justify-center w-24 h-24 rounded-2xl text-3xl font-black shadow-lg border-4 border-white/30 ${getResonanceColor(recommendation.resonanceScore)}`}>
                                 {recommendation.resonanceScore}
                               </div>
+                              <p className="text-sm text-muted-foreground mt-2 font-medium">Primary Targeting Metric</p>
                             </div>
-                            <div>
-                              <h4 className="font-medium mb-2">Premium Rating</h4>
-                              <div className={`inline-flex items-center justify-center w-16 h-16 rounded-lg text-xl font-bold ${getPremiumRatingColor(recommendation.premiumRating)}`}>
+                            <div className="text-center">
+                              <h4 className="font-medium text-sm mb-3 text-muted-foreground">Premium Rating</h4>
+                              <div className={`inline-flex items-center justify-center w-16 h-16 rounded-lg text-lg font-semibold ${getPremiumRatingColor(recommendation.premiumRating)}`}>
                                 {recommendation.premiumRating}
                               </div>
+                              <p className="text-xs text-muted-foreground mt-2">Supporting Metric</p>
                             </div>
-                            <div>
-                              <h4 className="font-medium mb-2">Category</h4>
+                            <div className="text-center">
+                              <h4 className="font-medium text-sm mb-3">Content Category</h4>
                               <Badge variant="outline" className={`${getCategoryColor(recommendation.category)} border w-32 h-12 flex items-center justify-center text-center`}>
                                 {recommendation.category}
                               </Badge>
@@ -242,10 +247,11 @@ export default function ContentRecommendationsTable({
                   </Dialog>
                 </TableCell>
                 <TableCell className="text-center py-8 px-8">
-                  <div className="flex items-center justify-center">
-                    <div className={`inline-flex items-center justify-center w-16 h-16 rounded-2xl text-2xl font-bold shadow-lg border-2 border-white/20 ${getResonanceColor(recommendation.resonanceScore)}`}>
+                  <div className="flex flex-col items-center">
+                    <div className={`inline-flex items-center justify-center w-20 h-20 rounded-2xl text-3xl font-black shadow-xl border-4 border-white/30 transform hover:scale-105 transition-transform ${getResonanceColor(recommendation.resonanceScore)}`}>
                       {recommendation.resonanceScore}
                     </div>
+                    <span className="text-sm text-foreground mt-2 font-bold tracking-wide">FINAL SCORE</span>
                   </div>
                 </TableCell>
               </TableRow>

@@ -187,21 +187,23 @@ export default function AudienceCard({
               </DialogHeader>
               <ScrollArea className="max-h-[500px] pr-4">
                 <div className="space-y-4">
-                  <div className="grid grid-cols-3 gap-4">
-                    <div>
-                      <h4 className="font-medium mb-2">Resonance Score</h4>
-                      <div className={`inline-flex items-center justify-center w-16 h-16 rounded-lg text-xl font-bold ${getResonanceColor(contentRecommendation.resonanceScore)}`}>
+                  <div className="grid grid-cols-3 gap-6">
+                    <div className="text-center">
+                      <h4 className="font-bold text-lg mb-3 text-foreground">FINAL RESONANCE SCORE</h4>
+                      <div className={`inline-flex items-center justify-center w-24 h-24 rounded-2xl text-3xl font-black shadow-lg border-4 border-white/30 ${getResonanceColor(contentRecommendation.resonanceScore)}`}>
                         {contentRecommendation.resonanceScore}
                       </div>
+                      <p className="text-sm text-muted-foreground mt-2 font-medium">Primary Targeting Metric</p>
                     </div>
-                    <div>
-                      <h4 className="font-medium mb-2">Premium Rating</h4>
-                      <div className={`inline-flex items-center justify-center w-16 h-16 rounded-lg text-xl font-bold ${getPremiumRatingColor(contentRecommendation.premiumRating)}`}>
+                    <div className="text-center">
+                      <h4 className="font-medium text-sm mb-3 text-muted-foreground">Premium Rating</h4>
+                      <div className={`inline-flex items-center justify-center w-16 h-16 rounded-lg text-lg font-semibold ${getPremiumRatingColor(contentRecommendation.premiumRating)}`}>
                         {contentRecommendation.premiumRating}
                       </div>
+                      <p className="text-xs text-muted-foreground mt-2">Supporting Metric</p>
                     </div>
-                    <div>
-                      <h4 className="font-medium mb-2">Category</h4>
+                    <div className="text-center">
+                      <h4 className="font-medium text-sm mb-3">Content Category</h4>
                       <Badge className={`${getCategoryColor(contentRecommendation.category)} w-32 h-12 flex items-center justify-center text-center`}>
                         {contentRecommendation.category}
                       </Badge>
