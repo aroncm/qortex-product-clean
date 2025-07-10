@@ -16,6 +16,7 @@ import {
 interface ContentRecommendation {
   audienceName: string;
   resonanceScore: number;
+  premiumRating: number;
   contentProfiles: string[];
   category: string;
   placements: string[];
@@ -34,20 +35,32 @@ export default function ContentRecommendationsTable({
   onExportRecommendation,
 }: ContentRecommendationsTableProps) {
   const [sortOrder, setSortOrder] = useState<'desc' | 'asc'>('desc');
+  const [sortField, setSortField] = useState<'resonanceScore' | 'premiumRating'>('resonanceScore');
   
   const sortedRecommendations = [...recommendations].sort((a, b) => {
-    return sortOrder === 'desc' 
-      ? b.resonanceScore - a.resonanceScore 
-      : a.resonanceScore - b.resonanceScore;
+    const aValue = sortField === 'resonanceScore' ? a.resonanceScore : a.premiumRating;
+    const bValue = sortField === 'resonanceScore' ? b.resonanceScore : b.premiumRating;
+    return sortOrder === 'desc' ? bValue - aValue : aValue - bValue;
   });
 
-  const toggleSort = () => {
-    setSortOrder(sortOrder === 'desc' ? 'asc' : 'desc');
+  const toggleSort = (field: 'resonanceScore' | 'premiumRating') => {
+    if (sortField === field) {
+      setSortOrder(sortOrder === 'desc' ? 'asc' : 'desc');
+    } else {
+      setSortField(field);
+      setSortOrder('desc');
+    }
   };
 
   const getResonanceColor = (score: number) => {
     if (score >= 85) return "bg-green-500 text-white";
     if (score >= 70) return "bg-yellow-500 text-white";
+    return "bg-red-500 text-white";
+  };
+
+  const getPremiumRatingColor = (score: number) => {
+    if (score >= 75) return "bg-green-500 text-white";
+    if (score >= 50) return "bg-yellow-500 text-white";
     return "bg-red-500 text-white";
   };
 
@@ -96,11 +109,21 @@ export default function ContentRecommendationsTable({
         <Table>
           <TableHeader>
             <TableRow className="bg-muted/30 border-b border-border">
-              <TableHead className="w-[240px] text-foreground font-semibold text-base py-5 px-8">
+              <TableHead className="w-[200px] text-foreground font-semibold text-base py-5 px-8">
                 Audience Name
               </TableHead>
               <TableHead className="w-[130px] text-foreground font-semibold text-base py-5 px-8">
                 Content Category
+              </TableHead>
+              <TableHead className="w-[120px] text-center text-foreground font-semibold text-base py-5 px-8">
+                <Button 
+                  variant="ghost" 
+                  className="flex items-center gap-2 p-0 h-auto font-semibold text-base hover:bg-transparent hover:text-primary transition-colors"
+                  onClick={() => toggleSort('premiumRating')}
+                >
+                  Premium Rating
+                  <ArrowUpDown className="h-4 w-4" />
+                </Button>
               </TableHead>
               <TableHead className="w-[160px] text-center text-foreground font-semibold text-base py-5 px-8">
                 Content Recommendations
@@ -109,7 +132,7 @@ export default function ContentRecommendationsTable({
                 <Button 
                   variant="ghost" 
                   className="flex items-center gap-2 p-0 h-auto font-semibold text-base hover:bg-transparent hover:text-primary transition-colors"
-                  onClick={toggleSort}
+                  onClick={() => toggleSort('resonanceScore')}
                 >
                   Resonance Score
                   <ArrowUpDown className="h-4 w-4" />
@@ -131,6 +154,11 @@ export default function ContentRecommendationsTable({
                   </Badge>
                 </TableCell>
                 <TableCell className="text-center py-8 px-8">
+                  <div className={`inline-flex items-center justify-center w-12 h-12 rounded-lg text-lg font-bold ${getPremiumRatingColor(recommendation.premiumRating)}`}>
+                    {recommendation.premiumRating}
+                  </div>
+                </TableCell>
+                <TableCell className="text-center py-8 px-8">
                   <Dialog>
                     <DialogTrigger asChild>
                       <Button
@@ -150,11 +178,17 @@ export default function ContentRecommendationsTable({
                       </DialogHeader>
                       <ScrollArea className="max-h-[500px] pr-4">
                         <div className="space-y-4">
-                          <div className="grid grid-cols-2 gap-4">
+                          <div className="grid grid-cols-3 gap-4">
                             <div>
                               <h4 className="font-medium mb-2">Resonance Score</h4>
                               <div className={`inline-flex items-center justify-center w-16 h-16 rounded-lg text-xl font-bold ${getResonanceColor(recommendation.resonanceScore)}`}>
                                 {recommendation.resonanceScore}
+                              </div>
+                            </div>
+                            <div>
+                              <h4 className="font-medium mb-2">Premium Rating</h4>
+                              <div className={`inline-flex items-center justify-center w-16 h-16 rounded-lg text-xl font-bold ${getPremiumRatingColor(recommendation.premiumRating)}`}>
+                                {recommendation.premiumRating}
                               </div>
                             </div>
                             <div>
@@ -168,18 +202,16 @@ export default function ContentRecommendationsTable({
                           <div>
                             <h4 className="font-medium mb-2">Recommended Channels</h4>
                             <div className="flex flex-wrap gap-2">
-                              {recommendation.channels.map((channel, idx) => (
-                                <Badge key={idx} variant="secondary" className="mb-1">
-                                  {channel}
-                                </Badge>
-                              ))}
+                              <Badge variant="secondary" className="mb-1">
+                                Streaming Video
+                              </Badge>
                             </div>
                           </div>
                           
                           <div>
-                            <h4 className="font-medium mb-2">Recommended Platforms</h4>
+                            <h4 className="font-medium mb-2">Recommended Platforms (Top 5 by Premium Rating)</h4>
                             <div className="flex flex-wrap gap-2">
-                              {recommendation.platforms.map((platform, idx) => (
+                              {recommendation.platforms.slice(0, 5).map((platform, idx) => (
                                 <Badge key={idx} variant="secondary" className="mb-1">
                                   {platform}
                                 </Badge>

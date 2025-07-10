@@ -654,6 +654,7 @@ function convertContentToCSV(content: any[]): string {
 function convertContentRecommendationsToCSV(recommendations: any[]): string {
   const headers = [
     "Audience Name", 
+    "Premium Rating",
     "Resonance Score", 
     "Content Profiles", 
     "Category", 
@@ -665,6 +666,7 @@ function convertContentRecommendationsToCSV(recommendations: any[]): string {
   
   const rows = recommendations.map(item => [
     item.audienceName || "",
+    item.premiumRating?.toString() || "0",
     item.resonanceScore?.toString() || "0",
     (item.contentProfiles || []).join("; "),
     item.category || "",

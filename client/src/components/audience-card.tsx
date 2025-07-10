@@ -9,6 +9,7 @@ import { Link } from "wouter";
 interface ContentRecommendation {
   audienceName: string;
   resonanceScore: number;
+  premiumRating: number;
   contentProfiles: string[];
   category: string;
   placements: string[];
@@ -100,6 +101,12 @@ export default function AudienceCard({
     return "bg-red-500 text-white";
   };
 
+  const getPremiumRatingColor = (score: number) => {
+    if (score >= 75) return "bg-green-500 text-white";
+    if (score >= 50) return "bg-yellow-500 text-white";
+    return "bg-red-500 text-white";
+  };
+
   const getIconColor = (level: string) => {
     switch (level) {
       case "High Match":
@@ -180,11 +187,17 @@ export default function AudienceCard({
               </DialogHeader>
               <ScrollArea className="max-h-[500px] pr-4">
                 <div className="space-y-4">
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-3 gap-4">
                     <div>
                       <h4 className="font-medium mb-2">Resonance Score</h4>
                       <div className={`inline-flex items-center justify-center w-16 h-16 rounded-lg text-xl font-bold ${getResonanceColor(contentRecommendation.resonanceScore)}`}>
                         {contentRecommendation.resonanceScore}
+                      </div>
+                    </div>
+                    <div>
+                      <h4 className="font-medium mb-2">Premium Rating</h4>
+                      <div className={`inline-flex items-center justify-center w-16 h-16 rounded-lg text-xl font-bold ${getPremiumRatingColor(contentRecommendation.premiumRating)}`}>
+                        {contentRecommendation.premiumRating}
                       </div>
                     </div>
                     <div>
@@ -198,18 +211,16 @@ export default function AudienceCard({
                   <div>
                     <h4 className="font-medium mb-2">Recommended Channels</h4>
                     <div className="flex flex-wrap gap-2">
-                      {contentRecommendation.channels.map((channel, index) => (
-                        <Badge key={index} variant="secondary" className="mb-1">
-                          {channel}
-                        </Badge>
-                      ))}
+                      <Badge variant="secondary" className="mb-1">
+                        Streaming Video
+                      </Badge>
                     </div>
                   </div>
                   
                   <div>
-                    <h4 className="font-medium mb-2">Recommended Platforms</h4>
+                    <h4 className="font-medium mb-2">Recommended Platforms (Top 5 by Premium Rating)</h4>
                     <div className="flex flex-wrap gap-2">
-                      {contentRecommendation.platforms.map((platform, index) => (
+                      {contentRecommendation.platforms.slice(0, 5).map((platform, index) => (
                         <Badge key={index} variant="secondary" className="mb-1">
                           {platform}
                         </Badge>

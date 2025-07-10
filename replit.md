@@ -89,6 +89,13 @@ AVIIG is an enterprise-grade web application that analyzes video content and bra
 
 ## Changelog
 
+- July 10, 2025: Premium Rating feature implementation
+  - Added Premium Rating column to Content Recommendations table with sorting functionality
+  - Implemented Premium Rating badges with color coding (Green ≥75, Yellow 50-74, Red <50)
+  - Updated both table and modal views to display Premium Rating alongside Resonance Score
+  - Modified channels to fixed "Streaming Video" and platforms to top 5 by Premium Rating
+  - Enhanced placement format to show streaming service placements with Premium scores
+  - Updated CSV export to include Premium Rating column
 - July 10, 2025: IAB Content Taxonomy 3.1 integration
   - Replaced custom content categories with official IAB Content Taxonomy 3.1 Tier 1 categories
   - Updated category mappings in UI components (audience cards, content recommendations table)

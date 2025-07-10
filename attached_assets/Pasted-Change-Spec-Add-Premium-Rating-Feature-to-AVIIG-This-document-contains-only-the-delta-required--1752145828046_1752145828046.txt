@@ -1,0 +1,74 @@
+Change Spec – Add “Premium Rating” Feature to AVIIG
+
+This document contains only the delta required to introduce the Premium Rating dimension into the existing Agentic Video Intelligence Insights Generator (AVIIG). Assume the current code-base, data model, and UI match the screenshots shared on 10 Jul 2025.
+
+⸻
+
+1. Rationale
+
+Premium Rating is a 0-100 score that quantifies how “premium” a CTV ad placement feels to viewers. It influences the existing Resonance Score (lower premium ⇒ lower resonance).
+
+⸻
+
+2. Algorithm
+
+Factor	Description	Weight
+Ad Quality	Inverse of ad-load/pod length on the streaming platform (lower ad-load ⇒ higher score). Normalise 0-100.	0.4
+Viewer Intent	Real-time engagement for the show/title via Reddit, X, Google Trends (0-100).	0.3
+Content Quality	Production value & popularity from IMDb, Rotten Tomatoes, TMDB (0-100).	0.3
+
+premiumRating = 0.4*(100 - adLoad) + 0.3*viewerIntent + 0.3*contentQuality; // clamp 0-100
+if (premiumRating < 50) resonanceScore -= (50 - premiumRating) * 0.3; // clamp 0-100
+
+Supported platforms for scoring (initial cohort): Netflix, Hulu, Paramount+, Roku, Prime Video, Peacock, Tubi, ESPN+, Freevee, Pluto TV, Disney+, Fox Sports, Samsung TV Plus.
+
+⸻
+
+3. Data Layer
+	1.	Prisma / Supabase – add premiumRating  Int to every ContentProfile JSON object (or column if using a dedicated table).
+	2.	Back-fill existing rows with null or computed values.
+
+⸻
+
+4. Pipeline Updates (tRPC generateInsights)
+	1.	After GPT returns content profiles, loop through each CTV placement candidate.
+	2.	Fetch adLoad, viewerIntent, contentQuality (cache 24 h in Supabase KV).
+	3.	Compute premiumRating, adjust resonanceScore, and write back to DB.
+
+⸻
+
+5. Front-End Changes
+
+5.1 Table (Content Recommendations)
+
+| Audience Name | Content Category | Premium Rating | Content Recommendations | Resonance Score |
+	•	Add PremiumRatingBadge (same styling logic as Resonance; colours: Green ≥ 75, Yellow 50-74, Red < 50).
+	•	Enable sorting on the new column.
+
+5.2 View Details Modal
+	1.	Keep existing Resonance Score & Category elements.
+	2.	Insert large Premium Rating badge (with tooltip showing factor breakdown).
+	3.	Replace “Recommended Channels” pill list with a single fixed pill Streaming Video.
+	4.	Pills for Recommended Platforms → top 5 services with highest Premium Rating.
+	5.	Placement Recommendations (5) – each line:
+Platform – PlacementType (Pre-Roll/Mid-Roll/Binge-Ad): Genre – Show (Premium XX)
+
+⸻
+
+6. Component Checklist
+	•	PremiumRatingBadge.tsx – variant of ScoreBadge.
+	•	Update ContentProfileTable.tsx column schema.
+	•	Extend DetailsModal.tsx with new section + dynamic list.
+	•	Adjust CSV export to include premiumRating.
+
+⸻
+
+7. QA / Acceptance
+	•	Table renders new column on desktop & mobile.
+	•	Sorting by Premium Rating functions.
+	•	Modal shows badge & five streaming placements.
+	•	resonanceScore decreases appropriately when premiumRating < 50.
+
+⸻
+
+End of Change Spec
