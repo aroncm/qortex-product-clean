@@ -63,14 +63,14 @@ export default function Analysis() {
     },
     {
       id: "transcribe",
-      title: "Audio Transcription (Whisper AI)",
+      title: "Audio Transcription",
       description: "Generated transcripts for video files",
       status: progress?.step === "transcribing" ? "in-progress" : 
               progress?.progress >= 50 ? "completed" : "pending" as const,
     },
     {
       id: "analyze",
-      title: "Creative Analysis (GPT-4o)",
+      title: "Creative Analysis",
       description: "Analyzing themes, emotions, and CTAs from video content",
       status: progress?.step === "analyzing" ? "in-progress" : 
               progress?.progress >= 80 ? "completed" : "pending" as const,
