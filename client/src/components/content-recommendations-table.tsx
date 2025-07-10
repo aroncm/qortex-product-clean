@@ -77,6 +77,12 @@ export default function ContentRecommendationsTable({
               <TableHead className="w-[240px] text-foreground font-semibold text-base py-5 px-8">
                 Audience Name
               </TableHead>
+              <TableHead className="w-[130px] text-foreground font-semibold text-base py-5 px-8">
+                Category
+              </TableHead>
+              <TableHead className="w-[160px] text-center text-foreground font-semibold text-base py-5 px-8">
+                Recommendations
+              </TableHead>
               <TableHead className="w-[140px] text-center text-foreground font-semibold text-base py-5 px-8">
                 <Button 
                   variant="ghost" 
@@ -87,15 +93,6 @@ export default function ContentRecommendationsTable({
                   <ArrowUpDown className="h-4 w-4" />
                 </Button>
               </TableHead>
-              <TableHead className="text-foreground font-semibold text-base py-5 px-8">
-                Content Profiles
-              </TableHead>
-              <TableHead className="w-[130px] text-foreground font-semibold text-base py-5 px-8">
-                Category
-              </TableHead>
-              <TableHead className="w-[160px] text-center text-foreground font-semibold text-base py-5 px-8">
-                Recommendations
-              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -104,22 +101,6 @@ export default function ContentRecommendationsTable({
                 <TableCell className="py-8 px-8">
                   <div className="font-semibold text-foreground text-lg leading-tight">
                     {recommendation.audienceName}
-                  </div>
-                </TableCell>
-                <TableCell className="text-center py-8 px-8">
-                  <div className="flex items-center justify-center">
-                    <div className={`inline-flex items-center justify-center w-16 h-16 rounded-2xl text-2xl font-bold shadow-lg border-2 border-white/20 ${getResonanceColor(recommendation.resonanceScore)}`}>
-                      {recommendation.resonanceScore}
-                    </div>
-                  </div>
-                </TableCell>
-                <TableCell className="py-8 px-8">
-                  <div className="flex flex-col gap-2">
-                    {recommendation.contentProfiles.map((profile, idx) => (
-                      <Badge key={idx} variant="secondary" className="text-sm font-medium px-3 py-1 bg-secondary/20 text-secondary-foreground border border-secondary/30 w-fit">
-                        {profile}
-                      </Badge>
-                    ))}
                   </div>
                 </TableCell>
                 <TableCell className="py-8 px-8">
@@ -216,6 +197,13 @@ export default function ContentRecommendationsTable({
                       </ScrollArea>
                     </DialogContent>
                   </Dialog>
+                </TableCell>
+                <TableCell className="text-center py-8 px-8">
+                  <div className="flex items-center justify-center">
+                    <div className={`inline-flex items-center justify-center w-16 h-16 rounded-2xl text-2xl font-bold shadow-lg border-2 border-white/20 ${getResonanceColor(recommendation.resonanceScore)}`}>
+                      {recommendation.resonanceScore}
+                    </div>
+                  </div>
                 </TableCell>
               </TableRow>
             ))}
