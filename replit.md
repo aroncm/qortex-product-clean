@@ -89,6 +89,11 @@ AVIIG is an enterprise-grade web application that analyzes video content and bra
 
 ## Changelog
 
+- July 10, 2025: IAB Content Taxonomy 3.1 integration
+  - Replaced custom content categories with official IAB Content Taxonomy 3.1 Tier 1 categories
+  - Updated category mappings in UI components (audience cards, content recommendations table)
+  - Modified OpenAI prompt to generate insights using standardized IAB categories
+  - Enhanced color coding system for 16 IAB Tier 1 categories
 - July 08, 2025: Production API integration completed
   - OpenAI API key properly configured and tested
   - Real video transcription with Whisper API enabled  

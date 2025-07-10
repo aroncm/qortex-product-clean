@@ -53,16 +53,38 @@ export default function ContentRecommendationsTable({
 
   const getCategoryColor = (category: string) => {
     switch (category.toLowerCase()) {
-      case "educational":
-        return "bg-blue-500/10 text-blue-400 border-blue-500/20";
-      case "testimonial":
+      case "attractions":
         return "bg-purple-500/10 text-purple-400 border-purple-500/20";
-      case "narrative":
-        return "bg-green-500/10 text-green-400 border-green-500/20";
-      case "authority":
-        return "bg-gray-500/10 text-gray-400 border-gray-500/20";
-      case "emotional":
+      case "automotive":
+        return "bg-blue-500/10 text-blue-400 border-blue-500/20";
+      case "books and literature":
+        return "bg-amber-500/10 text-amber-400 border-amber-500/20";
+      case "business and finance":
+        return "bg-emerald-500/10 text-emerald-400 border-emerald-500/20";
+      case "careers":
+        return "bg-cyan-500/10 text-cyan-400 border-cyan-500/20";
+      case "communication":
+        return "bg-indigo-500/10 text-indigo-400 border-indigo-500/20";
+      case "crime":
+        return "bg-red-500/10 text-red-400 border-red-500/20";
+      case "disasters":
+        return "bg-orange-500/10 text-orange-400 border-orange-500/20";
+      case "education":
+        return "bg-blue-600/10 text-blue-600 border-blue-600/20";
+      case "entertainment":
         return "bg-pink-500/10 text-pink-400 border-pink-500/20";
+      case "events":
+        return "bg-violet-500/10 text-violet-400 border-violet-500/20";
+      case "family and relationships":
+        return "bg-rose-500/10 text-rose-400 border-rose-500/20";
+      case "fine art":
+        return "bg-fuchsia-500/10 text-fuchsia-400 border-fuchsia-500/20";
+      case "food & drink":
+        return "bg-lime-500/10 text-lime-400 border-lime-500/20";
+      case "genres":
+        return "bg-teal-500/10 text-teal-400 border-teal-500/20";
+      case "healthy living":
+        return "bg-green-500/10 text-green-400 border-green-500/20";
       default:
         return "bg-gray-500/10 text-gray-400 border-gray-500/20";
     }

@@ -137,7 +137,7 @@ Then, create content recommendation groups that connect audiences to content pro
 - audienceName: which audience this content targets
 - resonanceScore: calculated score (60-95) based on creative-audience alignment. Only include audiences with scores 70 or above.
 - contentProfiles: array of 2-4 related content profile names for this audience
-- category: content category (Educational, Testimonial, Narrative, Authority, Emotional)
+- category: content category (Attractions, Automotive, Books and Literature, Business and Finance, Careers, Communication, Crime, Disasters, Education, Entertainment, Events, Family and Relationships, Fine Art, Food & Drink, Genres, Healthy Living)
 - placements: array of EXACTLY 5 specific placement recommendations with detailed targeting and format info
 - channels: recommended channels (Social, Display, Video, Audio, CTV, etc.)
 - platforms: specific inventory platforms that match placement types - use contextually appropriate platforms for each placement
@@ -215,7 +215,7 @@ Return response as JSON with "audiences" and "content" arrays.`;
           name: "Expert Consultation",
           description: "Agent-led guidance content emphasizing personalized service",
           score: 89,
-          category: "Authority",
+          category: "Business and Finance",
           rationale: "Builds trust through professional expertise positioning",
           contentPieces: [
             "YouTube: https://youtube.com/@allstate - Allstate Official Channel (Agent testimonial videos with 15-second pre-roll)",
@@ -234,7 +234,7 @@ Return response as JSON with "audiences" and "content" arrays.`;
           name: "Protection Stories",
           description: "Real customer testimonials about coverage benefits",
           score: 84,
-          category: "Testimonial",
+          category: "Entertainment",
           rationale: "Emotional appeal through relatable protection scenarios",
           contentPieces: [
             "YouTube: https://youtube.com/@allstate - Allstate Claims Stories (Customer testimonial videos as sponsored content)",
