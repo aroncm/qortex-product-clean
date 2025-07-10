@@ -149,7 +149,7 @@ export default function ContentRecommendationsTable({
                   </div>
                 </TableCell>
                 <TableCell className="py-8 px-8">
-                  <Badge variant="outline" className={`${getCategoryColor(recommendation.category)} text-sm font-medium border w-32 h-8 flex items-center justify-center text-center`}>
+                  <Badge variant="outline" className={`${getCategoryColor(recommendation.category)} text-sm font-medium border w-32 h-12 flex items-center justify-center text-center`}>
                     {recommendation.category}
                   </Badge>
                 </TableCell>
@@ -193,7 +193,7 @@ export default function ContentRecommendationsTable({
                             </div>
                             <div>
                               <h4 className="font-medium mb-2">Category</h4>
-                              <Badge variant="outline" className={`${getCategoryColor(recommendation.category)} border w-32 h-8 flex items-center justify-center text-center`}>
+                              <Badge variant="outline" className={`${getCategoryColor(recommendation.category)} border w-32 h-12 flex items-center justify-center text-center`}>
                                 {recommendation.category}
                               </Badge>
                             </div>

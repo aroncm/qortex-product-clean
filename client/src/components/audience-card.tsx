@@ -202,7 +202,7 @@ export default function AudienceCard({
                     </div>
                     <div>
                       <h4 className="font-medium mb-2">Category</h4>
-                      <Badge className={`${getCategoryColor(contentRecommendation.category)} w-32 h-8 flex items-center justify-center text-center`}>
+                      <Badge className={`${getCategoryColor(contentRecommendation.category)} w-32 h-12 flex items-center justify-center text-center`}>
                         {contentRecommendation.category}
                       </Badge>
                     </div>
