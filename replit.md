@@ -89,6 +89,8 @@ AVIIG is an enterprise-grade web application that analyzes video content and bra
 
 ## Changelog
 
+- July 10, 2025: Updated user profile in navigation from "JD", "John Doe" to "DT", "Dave Tarleton"
+  - Changed both initials display and full name in navigation component
 - July 10, 2025: Updated Content Category labels to include IAB 3.1 reference
   - Changed all "Content Category" headers to "Content Category (IAB 3.1)" across components
   - Updated audience card modal, content recommendations table, and content profile table

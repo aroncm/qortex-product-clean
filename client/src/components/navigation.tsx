@@ -61,9 +61,9 @@ export default function Navigation() {
             </button>
             <div className="flex items-center space-x-2">
               <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
-                <span className="text-primary-foreground text-sm font-medium">JD</span>
+                <span className="text-primary-foreground text-sm font-medium">DT</span>
               </div>
-              <span className="text-sm font-medium text-foreground">John Doe</span>
+              <span className="text-sm font-medium text-foreground">Dave Tarleton</span>
             </div>
           </div>
         </div>
