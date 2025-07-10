@@ -59,39 +59,39 @@ export default function AudienceCard({
   const getCategoryColor = (category: string) => {
     switch (category.toLowerCase()) {
       case "attractions":
-        return "bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300";
+        return "bg-purple-500 text-white border-purple-500";
       case "automotive":
-        return "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300";
+        return "bg-blue-500 text-white border-blue-500";
       case "books and literature":
-        return "bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300";
+        return "bg-amber-500 text-white border-amber-500";
       case "business and finance":
-        return "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300";
+        return "bg-emerald-500 text-white border-emerald-500";
       case "careers":
-        return "bg-cyan-100 text-cyan-800 dark:bg-cyan-900/30 dark:text-cyan-300";
+        return "bg-cyan-500 text-white border-cyan-500";
       case "communication":
-        return "bg-indigo-100 text-indigo-800 dark:bg-indigo-900/30 dark:text-indigo-300";
+        return "bg-indigo-500 text-white border-indigo-500";
       case "crime":
-        return "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300";
+        return "bg-red-500 text-white border-red-500";
       case "disasters":
-        return "bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-300";
+        return "bg-orange-500 text-white border-orange-500";
       case "education":
-        return "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300";
+        return "bg-blue-600 text-white border-blue-600";
       case "entertainment":
-        return "bg-pink-100 text-pink-800 dark:bg-pink-900/30 dark:text-pink-300";
+        return "bg-pink-500 text-white border-pink-500";
       case "events":
-        return "bg-violet-100 text-violet-800 dark:bg-violet-900/30 dark:text-violet-300";
+        return "bg-violet-500 text-white border-violet-500";
       case "family and relationships":
-        return "bg-rose-100 text-rose-800 dark:bg-rose-900/30 dark:text-rose-300";
+        return "bg-rose-500 text-white border-rose-500";
       case "fine art":
-        return "bg-fuchsia-100 text-fuchsia-800 dark:bg-fuchsia-900/30 dark:text-fuchsia-300";
+        return "bg-fuchsia-500 text-white border-fuchsia-500";
       case "food & drink":
-        return "bg-lime-100 text-lime-800 dark:bg-lime-900/30 dark:text-lime-300";
+        return "bg-lime-500 text-white border-lime-500";
       case "genres":
-        return "bg-teal-100 text-teal-800 dark:bg-teal-900/30 dark:text-teal-300";
+        return "bg-teal-500 text-white border-teal-500";
       case "healthy living":
-        return "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300";
+        return "bg-green-500 text-white border-green-500";
       default:
-        return "bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-300";
+        return "bg-gray-500 text-white border-gray-500";
     }
   };
 
@@ -202,7 +202,7 @@ export default function AudienceCard({
                     </div>
                     <div>
                       <h4 className="font-medium mb-2">Category</h4>
-                      <Badge className={getCategoryColor(contentRecommendation.category)}>
+                      <Badge className={`${getCategoryColor(contentRecommendation.category)} w-32 h-8 flex items-center justify-center text-center`}>
                         {contentRecommendation.category}
                       </Badge>
                     </div>
