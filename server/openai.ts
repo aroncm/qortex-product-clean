@@ -133,14 +133,15 @@ First, identify 6-8 audience archetypes that are SIMILAR to but NOT exactly the 
 - matchLevel: "High Match", "Medium Match", or "Low Match"
 - icon: icon name (user-graduate, wallet, car, shield, etc.)
 
-Then, create content recommendation groups that connect audiences to content profiles through RESONANCE SCORES. Each group should have:
+Then, create content recommendation groups that connect audiences to content profiles through RESONANCE SCORES and PREMIUM RATINGS. Each group should have:
 - audienceName: which audience this content targets
 - resonanceScore: calculated score (60-95) based on creative-audience alignment. Only include audiences with scores 70 or above.
+- premiumRating: calculated score (40-90) based on streaming platform premium inventory quality and targeting precision
 - contentProfiles: array of 2-4 related content profile names for this audience
 - category: content category (Attractions, Automotive, Books and Literature, Business and Finance, Careers, Communication, Crime, Disasters, Education, Entertainment, Events, Family and Relationships, Fine Art, Food & Drink, Genres, Healthy Living)
-- placements: array of EXACTLY 5 specific placement recommendations with detailed targeting and format info
-- channels: recommended channels (Social, Display, Video, Audio, CTV, etc.)
-- platforms: specific inventory platforms that match placement types - use contextually appropriate platforms for each placement
+- placements: array of EXACTLY 5 specific placement recommendations with detailed targeting (including Genre, Daypart, and other targeting types since Show Level Targeting is not always available programmatically) and format info. Each placement should include Premium Rating score.
+- channels: should always be "Streaming Video" for video content
+- platforms: top 5 streaming platforms ranked by Premium Rating (Netflix, Hulu, Prime Video, ESPN+, Disney+, HBO Max, Paramount+, Apple TV+, Peacock, Discovery+)
 - rationale: why this content-audience combination has this resonance score
 
 PLATFORM MATCHING RULES:
@@ -153,14 +154,22 @@ PLATFORM MATCHING RULES:
 - For streaming: Hulu Ad Manager, Amazon Prime Video Ads, Netflix Ads
 - For audio: Spotify Ad Studio, Pandora AMP, SiriusXM Media
 
-PLACEMENT EXAMPLES (use 5 per audience):
+PLACEMENT EXAMPLES (use 5 per audience with Genre/Targeting details):
 [
-  "TV: CNBC's Morning Business News - Financial news programming (30-second commercial spots)",
-  "Website: https://mint.com/blog - Mint Financial Blog (In-content video integrations)",
-  "YouTube: https://youtube.com/@daveramsey - Dave Ramsey Financial Advice (Mid-roll video ads)",
-  "Website: https://bankrate.com/ - Bankrate Financial Tools (Video case studies and testimonials)",
-  "CTV: Roku's Financial News Channel - Smart TV financial content (15-second pre-roll ads)"
+  "Netflix: Comedy Genre + Action/Adventure Genre targeting, Prime Time (8-10PM) daypart, 18-34 age demo (15-second pre-roll ads) - Premium Rating: 78",
+  "Hulu: Drama Series Genre + Documentary targeting, Evening (6-8PM) daypart, HH Income $75K+ (30-second mid-roll ads) - Premium Rating: 82", 
+  "Prime Video: Thriller Genre + Sci-Fi targeting, Late Night (10PM-12AM) daypart, Tech Interest behavioral (6-second bumper ads) - Premium Rating: 74",
+  "ESPN+: Sports Genre + Reality TV targeting, Weekend Prime (7-9PM) daypart, Male 25-54 demo (15-second pre-roll ads) - Premium Rating: 69",
+  "Disney+: Family Genre + Animation targeting, After School (3-6PM) daypart, Parents w/ Kids behavioral (30-second commercial breaks) - Premium Rating: 85"
 ]
+
+IMPORTANT TARGETING GUIDELINES:
+- Always include Genre targeting as primary targeting method (Comedy, Drama, Action, Sports, Documentary, etc.)
+- Add Daypart targeting (Prime Time, Morning, Evening, Late Night, Weekend, etc.) 
+- Include demographic targeting (Age ranges, Gender, HH Income levels)
+- Add behavioral/interest targeting when relevant (Tech Interest, Parents, Auto Intenders, etc.)
+- Specify ad format and duration for each placement
+- Include Premium Rating score (40-90 range) for each placement
 
 Return response as JSON with "audiences" and "content" arrays.`;
 
