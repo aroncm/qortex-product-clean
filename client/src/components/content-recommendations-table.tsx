@@ -127,6 +127,9 @@ export default function ContentRecommendationsTable({
               <TableHead className="w-[130px] text-foreground font-semibold text-base py-5 px-8">
                 Content Category (IAB 3.1)
               </TableHead>
+              <TableHead className="w-[160px] text-center text-foreground font-semibold text-base py-5 px-8">
+                Content Recommendations
+              </TableHead>
               <TableHead className="w-[120px] text-center text-foreground font-semibold text-base py-5 px-8">
                 <Button 
                   variant="ghost" 
@@ -136,9 +139,6 @@ export default function ContentRecommendationsTable({
                   Premium Rating
                   <ArrowUpDown className="h-4 w-4" />
                 </Button>
-              </TableHead>
-              <TableHead className="w-[160px] text-center text-foreground font-semibold text-base py-5 px-8">
-                Content Recommendations
               </TableHead>
               <TableHead className="w-[140px] text-center text-foreground font-semibold text-base py-5 px-8">
                 <Button 
@@ -164,14 +164,6 @@ export default function ContentRecommendationsTable({
                   <Badge variant="outline" className={`${getCategoryColor(recommendation.category)} text-sm font-medium border w-32 h-12 flex items-center justify-center text-center`}>
                     {recommendation.category}
                   </Badge>
-                </TableCell>
-                <TableCell className="text-center py-8 px-8">
-                  <div className="flex flex-col items-center">
-                    <div className={`inline-flex items-center justify-center w-10 h-10 rounded-md text-sm font-semibold ${getPremiumRatingColor(recommendation.premiumRating)}`}>
-                      {recommendation.premiumRating}
-                    </div>
-                    <span className="text-xs text-muted-foreground mt-1 font-medium">{getPremiumLevel(recommendation.premiumRating).toUpperCase()}</span>
-                  </div>
                 </TableCell>
                 <TableCell className="text-center py-8 px-8">
                   <Dialog>
@@ -259,6 +251,14 @@ export default function ContentRecommendationsTable({
                       </ScrollArea>
                     </DialogContent>
                   </Dialog>
+                </TableCell>
+                <TableCell className="text-center py-8 px-8">
+                  <div className="flex flex-col items-center">
+                    <div className={`inline-flex items-center justify-center w-10 h-10 rounded-md text-sm font-semibold ${getPremiumRatingColor(recommendation.premiumRating)}`}>
+                      {recommendation.premiumRating}
+                    </div>
+                    <span className="text-xs text-muted-foreground mt-1 font-medium">{getPremiumLevel(recommendation.premiumRating).toUpperCase()}</span>
+                  </div>
                 </TableCell>
                 <TableCell className="text-center py-8 px-8">
                   <div className="flex flex-col items-center">
