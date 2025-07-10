@@ -107,6 +107,18 @@ export default function AudienceCard({
     return "bg-red-500 text-white";
   };
 
+  const getResonanceLevel = (score: number) => {
+    if (score >= 85) return "High";
+    if (score >= 70) return "Medium";
+    return "Low";
+  };
+
+  const getPremiumLevel = (score: number) => {
+    if (score >= 75) return "High";
+    if (score >= 50) return "Medium";
+    return "Low";
+  };
+
   const getIconColor = (level: string) => {
     switch (level) {
       case "High Match":
@@ -193,14 +205,14 @@ export default function AudienceCard({
                       <div className={`inline-flex items-center justify-center w-24 h-24 rounded-2xl text-3xl font-black shadow-lg border-4 border-white/30 ${getResonanceColor(contentRecommendation.resonanceScore)}`}>
                         {contentRecommendation.resonanceScore}
                       </div>
-                      <p className="text-sm text-muted-foreground mt-2 font-medium">Primary Targeting Metric</p>
+                      <p className="text-sm text-muted-foreground mt-2 font-medium">{getResonanceLevel(contentRecommendation.resonanceScore)} - Primary Targeting Metric</p>
                     </div>
                     <div className="text-center">
                       <h4 className="font-medium text-sm mb-3 text-muted-foreground">Premium Rating</h4>
                       <div className={`inline-flex items-center justify-center w-16 h-16 rounded-lg text-lg font-semibold ${getPremiumRatingColor(contentRecommendation.premiumRating)}`}>
                         {contentRecommendation.premiumRating}
                       </div>
-                      <p className="text-xs text-muted-foreground mt-2">Supporting Metric</p>
+                      <p className="text-xs text-muted-foreground mt-2">{getPremiumLevel(contentRecommendation.premiumRating)} - Supporting Metric</p>
                     </div>
                     <div className="text-center">
                       <h4 className="font-medium text-sm mb-3">Content Category</h4>
