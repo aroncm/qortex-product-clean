@@ -117,7 +117,7 @@ export default function ContentProfileTable({
                   </Button>
                 </TableHead>
                 <TableHead className="font-medium text-muted-foreground uppercase tracking-wider">
-                  Content Category
+                  Content Category (IAB 3.1)
                 </TableHead>
                 <TableHead className="font-medium text-muted-foreground uppercase tracking-wider">
                   Content Targeting

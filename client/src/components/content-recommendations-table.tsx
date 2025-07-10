@@ -125,7 +125,7 @@ export default function ContentRecommendationsTable({
                 Audience Name
               </TableHead>
               <TableHead className="w-[130px] text-foreground font-semibold text-base py-5 px-8">
-                Content Category
+                Content Category (IAB 3.1)
               </TableHead>
               <TableHead className="w-[120px] text-center text-foreground font-semibold text-base py-5 px-8">
                 <Button 
@@ -209,7 +209,7 @@ export default function ContentRecommendationsTable({
                               <p className="text-xs text-muted-foreground mt-2 text-center">{getPremiumLevel(recommendation.premiumRating)} - Supporting Metric</p>
                             </div>
                             <div className="text-center">
-                              <h4 className="font-medium text-sm mb-3 text-center">Content Category</h4>
+                              <h4 className="font-medium text-sm mb-3 text-center">Content Category (IAB 3.1)</h4>
                               <div className="flex justify-center">
                                 <Badge variant="outline" className={`${getCategoryColor(recommendation.category)} border w-32 h-12 flex items-center justify-center text-center`}>
                                   {recommendation.category}

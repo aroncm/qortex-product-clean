@@ -89,6 +89,10 @@ AVIIG is an enterprise-grade web application that analyzes video content and bra
 
 ## Changelog
 
+- July 10, 2025: Updated Content Category labels to include IAB 3.1 reference
+  - Changed all "Content Category" headers to "Content Category (IAB 3.1)" across components
+  - Updated audience card modal, content recommendations table, and content profile table
+  - Reinforces the use of standardized IAB Content Taxonomy 3.1 categories
 - July 10, 2025: Fixed CSV export functionality
   - Resolved critical bug where CSV conversion functions failed on object-to-string conversion
   - Updated convertAudiencesToCSV to handle demographics objects with JSON.stringify

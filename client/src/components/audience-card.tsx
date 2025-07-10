@@ -215,7 +215,7 @@ export default function AudienceCard({
                       <p className="text-xs text-muted-foreground mt-2 text-center">{getPremiumLevel(contentRecommendation.premiumRating)} - Supporting Metric</p>
                     </div>
                     <div className="text-center">
-                      <h4 className="font-medium text-sm mb-3 text-center">Content Category</h4>
+                      <h4 className="font-medium text-sm mb-3 text-center">Content Category (IAB 3.1)</h4>
                       <div className="flex justify-center">
                         <Badge className={`${getCategoryColor(contentRecommendation.category)} w-32 h-12 flex items-center justify-center text-center`}>
                           {contentRecommendation.category}
