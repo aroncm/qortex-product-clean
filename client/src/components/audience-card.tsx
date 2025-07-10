@@ -201,21 +201,21 @@ export default function AudienceCard({
                 <div className="space-y-4">
                   <div className="grid grid-cols-3 gap-6">
                     <div className="text-center">
-                      <h4 className="font-bold text-lg mb-3 text-foreground">FINAL RESONANCE SCORE</h4>
+                      <h4 className="font-bold text-lg mb-3 text-foreground text-center">RESONANCE SCORE</h4>
                       <div className={`inline-flex items-center justify-center w-24 h-24 rounded-2xl text-3xl font-black shadow-lg border-4 border-white/30 ${getResonanceColor(contentRecommendation.resonanceScore)}`}>
                         {contentRecommendation.resonanceScore}
                       </div>
-                      <p className="text-sm text-muted-foreground mt-2 font-medium">{getResonanceLevel(contentRecommendation.resonanceScore)} - Primary Targeting Metric</p>
+                      <p className="text-sm text-muted-foreground mt-2 font-medium text-center">{getResonanceLevel(contentRecommendation.resonanceScore)} - Primary Targeting Metric</p>
                     </div>
                     <div className="text-center">
-                      <h4 className="font-medium text-sm mb-3 text-muted-foreground">Premium Rating</h4>
+                      <h4 className="font-medium text-sm mb-3 text-muted-foreground text-center">Premium Rating</h4>
                       <div className={`inline-flex items-center justify-center w-16 h-16 rounded-lg text-lg font-semibold ${getPremiumRatingColor(contentRecommendation.premiumRating)}`}>
                         {contentRecommendation.premiumRating}
                       </div>
-                      <p className="text-xs text-muted-foreground mt-2">{getPremiumLevel(contentRecommendation.premiumRating)} - Supporting Metric</p>
+                      <p className="text-xs text-muted-foreground mt-2 text-center">{getPremiumLevel(contentRecommendation.premiumRating)} - Supporting Metric</p>
                     </div>
                     <div className="text-center">
-                      <h4 className="font-medium text-sm mb-3">Content Category</h4>
+                      <h4 className="font-medium text-sm mb-3 text-center">Content Category</h4>
                       <Badge className={`${getCategoryColor(contentRecommendation.category)} w-32 h-12 flex items-center justify-center text-center`}>
                         {contentRecommendation.category}
                       </Badge>

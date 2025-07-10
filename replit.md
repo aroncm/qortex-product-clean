@@ -91,11 +91,11 @@ AVIIG is an enterprise-grade web application that analyzes video content and bra
 
 - July 10, 2025: Enhanced visual hierarchy for Premium Rating vs Resonance Score  
   - Made Resonance Score more prominent as the final output with larger sizing (20x20 vs 10x10 in table)
-  - Added "FINAL SCORE" label and enhanced styling for Resonance Score in main table
-  - Updated modal view to clearly distinguish "FINAL RESONANCE SCORE" as primary metric
+  - Added dynamic level indicators in main table showing "HIGH", "MEDIUM", or "LOW" based on score
+  - Updated modal view to clearly distinguish "RESONANCE SCORE" as primary metric
   - Added descriptive labels with performance levels: "High/Medium/Low - Primary Targeting Metric" and "High/Medium/Low - Supporting Metric"
   - Premium Rating now smaller and labeled as "Premium" with muted styling
-  - Maintained all existing color coding for both metrics
+  - Maintained all existing color coding for both metrics and ensured all headings are centered
   - Score level ranges: Resonance (High: ≥85, Medium: 70-84, Low: <70), Premium (High: ≥75, Medium: 50-74, Low: <50)
 - July 10, 2025: Premium Rating feature implementation
   - Added Premium Rating column to Content Recommendations table with sorting functionality

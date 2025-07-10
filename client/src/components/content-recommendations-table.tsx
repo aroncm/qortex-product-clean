@@ -195,21 +195,21 @@ export default function ContentRecommendationsTable({
                         <div className="space-y-4">
                           <div className="grid grid-cols-3 gap-6">
                             <div className="text-center">
-                              <h4 className="font-bold text-lg mb-3 text-foreground">FINAL RESONANCE SCORE</h4>
+                              <h4 className="font-bold text-lg mb-3 text-foreground text-center">RESONANCE SCORE</h4>
                               <div className={`inline-flex items-center justify-center w-24 h-24 rounded-2xl text-3xl font-black shadow-lg border-4 border-white/30 ${getResonanceColor(recommendation.resonanceScore)}`}>
                                 {recommendation.resonanceScore}
                               </div>
-                              <p className="text-sm text-muted-foreground mt-2 font-medium">{getResonanceLevel(recommendation.resonanceScore)} - Primary Targeting Metric</p>
+                              <p className="text-sm text-muted-foreground mt-2 font-medium text-center">{getResonanceLevel(recommendation.resonanceScore)} - Primary Targeting Metric</p>
                             </div>
                             <div className="text-center">
-                              <h4 className="font-medium text-sm mb-3 text-muted-foreground">Premium Rating</h4>
+                              <h4 className="font-medium text-sm mb-3 text-muted-foreground text-center">Premium Rating</h4>
                               <div className={`inline-flex items-center justify-center w-16 h-16 rounded-lg text-lg font-semibold ${getPremiumRatingColor(recommendation.premiumRating)}`}>
                                 {recommendation.premiumRating}
                               </div>
-                              <p className="text-xs text-muted-foreground mt-2">{getPremiumLevel(recommendation.premiumRating)} - Supporting Metric</p>
+                              <p className="text-xs text-muted-foreground mt-2 text-center">{getPremiumLevel(recommendation.premiumRating)} - Supporting Metric</p>
                             </div>
                             <div className="text-center">
-                              <h4 className="font-medium text-sm mb-3">Content Category</h4>
+                              <h4 className="font-medium text-sm mb-3 text-center">Content Category</h4>
                               <Badge variant="outline" className={`${getCategoryColor(recommendation.category)} border w-32 h-12 flex items-center justify-center text-center`}>
                                 {recommendation.category}
                               </Badge>
@@ -263,7 +263,7 @@ export default function ContentRecommendationsTable({
                     <div className={`inline-flex items-center justify-center w-20 h-20 rounded-2xl text-3xl font-black shadow-xl border-4 border-white/30 transform hover:scale-105 transition-transform ${getResonanceColor(recommendation.resonanceScore)}`}>
                       {recommendation.resonanceScore}
                     </div>
-                    <span className="text-sm text-foreground mt-2 font-bold tracking-wide">FINAL SCORE</span>
+                    <span className="text-sm text-foreground mt-2 font-bold tracking-wide">{getResonanceLevel(recommendation.resonanceScore).toUpperCase()}</span>
                   </div>
                 </TableCell>
               </TableRow>
