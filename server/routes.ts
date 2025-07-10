@@ -150,6 +150,38 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Regenerate insights route
+  app.post("/api/campaigns/:id/regenerate-insights", async (req, res) => {
+    try {
+      const campaignId = req.params.id;
+      console.log(`Starting insights regeneration for campaign: ${campaignId}`);
+      
+      const campaign = await storage.getCampaignWithAssets(campaignId);
+      if (!campaign) {
+        return res.status(404).json({ message: "Campaign not found" });
+      }
+
+      if (!campaign.videos || campaign.videos.length === 0) {
+        return res.status(400).json({ message: "No videos to analyze" });
+      }
+
+      res.json({ message: "Regeneration started", campaignId });
+
+      // Background processing with error handling
+      processInsights(campaignId, campaign, broadcastProgress).catch((error) => {
+        console.error('Insights regeneration error:', error);
+        broadcastProgress(campaignId, {
+          step: "error",
+          progress: 0,
+          message: `Regeneration failed: ${error.message}`
+        });
+      });
+    } catch (error) {
+      console.error("Regeneration error:", error);
+      res.status(500).json({ message: "Failed to start regeneration" });
+    }
+  });
+
   // Generate insights route
   app.post("/api/campaigns/:id/generate-insights", async (req, res) => {
     try {
