@@ -77,20 +77,12 @@ Transcript: ${transcript}`;
     const openai = getOpenAIClient();
     console.log('OpenAI client created, making API call...');
     
-    // Add timeout to prevent hanging
-    const timeoutPromise = new Promise((_, reject) => {
-      setTimeout(() => reject(new Error('Request timed out after 30 seconds')), 30000);
+    const response = await openai.chat.completions.create({
+      model: "gpt-4o",
+      messages: [{ role: "user", content: `Summarize this video transcript in 2-3 sentences - key theme, tone, call-to-action:\n\n${transcript.substring(0, 800)}` }],
+      max_tokens: 200,
+      temperature: 0.1
     });
-
-    const response = await Promise.race([
-      openai.chat.completions.create({
-        model: "gpt-4o", // the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
-        messages: [{ role: "user", content: prompt }],
-        max_tokens: 1000,
-        temperature: 0.7
-      }),
-      timeoutPromise
-    ]) as any;
 
     console.log('Creative summarization successful');
     return response.choices[0].message.content || "";
