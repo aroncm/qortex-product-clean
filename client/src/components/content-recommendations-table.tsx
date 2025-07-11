@@ -41,14 +41,19 @@ export default function ContentRecommendationsTable({
   
   // Get available channels from the data
   const availableChannels = useMemo(() => {
-    const channels = recommendations.flatMap(rec => rec.channels);
+    const channels = recommendations.flatMap(rec => 
+      Array.isArray(rec.channels) ? rec.channels : [rec.channels || 'Streaming Video']
+    );
     return [...new Set(channels)];
   }, [recommendations]);
 
   // Filter recommendations by selected channel
   const filteredRecommendations = useMemo(() => {
     if (selectedChannel === "All") return recommendations;
-    return recommendations.filter(rec => rec.channels.includes(selectedChannel));
+    return recommendations.filter(rec => {
+      const channels = Array.isArray(rec.channels) ? rec.channels : [rec.channels || 'Streaming Video'];
+      return channels.includes(selectedChannel);
+    });
   }, [recommendations, selectedChannel]);
 
   const sortedRecommendations = [...filteredRecommendations].sort((a, b) => {
@@ -239,7 +244,7 @@ export default function ContentRecommendationsTable({
                           <div>
                             <h4 className="font-medium mb-2">Recommended Channels</h4>
                             <div className="flex flex-wrap gap-2">
-                              {recommendation.channels.map((channel, idx) => (
+                              {(Array.isArray(recommendation.channels) ? recommendation.channels : [recommendation.channels || 'Streaming Video']).map((channel, idx) => (
                                 <Badge key={idx} variant="secondary" className="mb-1">
                                   {channel}
                                 </Badge>
