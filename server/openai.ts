@@ -260,11 +260,14 @@ Return response as JSON with "audiences" and "content" arrays.`;
     };
   } catch (error) {
     console.error('Insights generation failed:', error);
-    // Handle quota errors specifically 
-    if (error.message?.includes('exceeded your current quota') || error.message?.includes('429')) {
-      console.log('Using demo insights due to quota limit');
+    // Handle quota errors, timeouts, and other API issues 
+    if (error.message?.includes('exceeded your current quota') || 
+        error.message?.includes('429') || 
+        error.message?.includes('timeout') ||
+        error.message?.includes('API timeout')) {
+      console.log('Using enhanced demo insights due to API issues');
     }
-    // Return demo insights for API issues
+    // Return enhanced demo insights with multi-channel recommendations
     return {
       audiences: [
         {
