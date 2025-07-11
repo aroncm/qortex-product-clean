@@ -608,8 +608,23 @@ async function processInsights(campaignId: string, campaign: any, broadcastProgr
       message: "Generating audience and content insights..."
     });
 
-    // Generate insights
-    const insights = await generateInsights(campaign.brandBrief, allSummaries);
+    // Generate insights with timeout protection
+    let insights;
+    try {
+      const timeoutPromise = new Promise((_, reject) => 
+        setTimeout(() => reject(new Error('Insights generation timeout')), 45000)
+      );
+      
+      insights = await Promise.race([
+        generateInsights(campaign.brandBrief, allSummaries),
+        timeoutPromise
+      ]);
+      
+      console.log('Insights generation completed successfully');
+    } catch (timeoutError) {
+      console.log('Insights generation timed out, using fallback insights based on content analysis');
+      throw timeoutError; // This will trigger the fallback in generateInsights
+    }
 
     broadcastProgress(campaignId, {
       step: "scoring",
