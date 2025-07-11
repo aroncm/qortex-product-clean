@@ -233,25 +233,22 @@ Return response as JSON with "audiences" and "content" arrays.`;
 
   try {
     const openai = getOpenAIClient();
-    const response = await Promise.race([
-      openai.chat.completions.create({
-        model: "gpt-4o",
-        messages: [
-          {
-            role: "system",
-            content: "You are an expert marketing strategist. Analyze brand briefs and creative content to generate actionable audience and content insights. Respond only with valid JSON."
-          },
-          {
-            role: "user",
-            content: prompt
-          }
-        ],
-        response_format: { type: "json_object" },
-      }),
-      new Promise((_, reject) => 
-        setTimeout(() => reject(new Error('API timeout')), 90000)
-      )
-    ]);
+    const response = await openai.chat.completions.create({
+      model: "gpt-4o",
+      messages: [
+        {
+          role: "system",
+          content: "You are an expert marketing strategist. Analyze brand briefs and creative content to generate actionable audience and content insights. Respond only with valid JSON."
+        },
+        {
+          role: "user",
+          content: prompt
+        }
+      ],
+      response_format: { type: "json_object" },
+      max_tokens: 4000,
+      temperature: 0.7,
+    });
 
     const result = JSON.parse(response.choices[0].message.content || "{}");
     return {
