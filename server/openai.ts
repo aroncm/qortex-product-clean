@@ -247,10 +247,9 @@ Return response as JSON with "audiences" and "content" arrays.`;
           }
         ],
         response_format: { type: "json_object" },
-        timeout: 60000, // 60 second timeout
       }),
       new Promise((_, reject) => 
-        setTimeout(() => reject(new Error('API timeout')), 65000)
+        setTimeout(() => reject(new Error('API timeout')), 90000)
       )
     ]);
 
