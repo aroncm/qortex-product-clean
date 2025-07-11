@@ -221,14 +221,39 @@ FOR ONLINE VIDEO SPECIFICALLY:
 - Popular YouTube channels to reference: @MKBHD, @UnboxTherapy, @BingingwithBabish, @MrBeast, @PewDiePie, @Dude Perfect, @Good Mythical Morning, @The Tonight Show, @Saturday Night Live
 - News/Publisher video sites: techcrunch.com/video, cnn.com/videos, espn.com/video, bloomberg.com/multimedia/videos, wsj.com/video
 
-CHANNEL DISTRIBUTION:
-Generate content recommendations across ALL channels, not just Streaming Video. Aim for:
-- 30% Streaming Video (with Premium Rating)
-- 20% Online Video 
-- 20% Social Video
-- 15% Display
-- 10% Audio
-- 5% DOOH
+CHANNEL DISTRIBUTION - MANDATORY:
+You MUST generate content recommendations across ALL channels. This is not optional:
+- EXACTLY 2 entries with "channels": "Streaming Video" (with Premium Rating)
+- EXACTLY 2 entries with "channels": "Online Video" (no Premium Rating)
+- EXACTLY 2 entries with "channels": "Social Video" (no Premium Rating)
+
+CRITICAL: If you do not include Online Video and Social Video channels, the analysis will fail.
+
+REQUIRED EXAMPLE OUTPUT FORMAT:
+{
+  "audiences": [...],
+  "content": [
+    {
+      "audienceName": "Audience 1",
+      "resonanceScore": 85,
+      "premiumRating": 88,
+      "channels": "Streaming Video",
+      "placements": ["Netflix: 'Show Name' + 'Show Name' show targeting..."]
+    },
+    {
+      "audienceName": "Audience 2", 
+      "resonanceScore": 90,
+      "channels": "Online Video",
+      "placements": ["YouTube: https://youtube.com/@MKBHD - Tech Reviews..."]
+    },
+    {
+      "audienceName": "Audience 3",
+      "resonanceScore": 88,
+      "channels": "Social Video", 
+      "placements": ["Instagram Stories: Finance influencers..."]
+    }
+  ]
+}
 
 Return response as JSON with "audiences" and "content" arrays.`;
 
