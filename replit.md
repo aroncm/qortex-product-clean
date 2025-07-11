@@ -89,6 +89,12 @@ AVIIG is an enterprise-grade web application that analyzes video content and bra
 
 ## Changelog
 
+- July 11, 2025: Enhanced Online Video placement recommendations with granular targeting details
+  - Added specific YouTube channel URLs (@MKBHD, @UnboxTherapy, @BingingwithBabish) in OpenAI prompt
+  - Included website video sections (techcrunch.com/video, cnn.com/videos, espn.com/video)
+  - Enhanced targeting specifications with detailed ad format and demographic requirements
+  - Added timeout protection (60s) to prevent OpenAI API calls from hanging during insights generation
+  - Updated prompt examples to show granular Online Video placement format with URLs and targeting details
 - July 11, 2025: Implemented multi-channel content recommendations with conditional Premium Rating
   - Added channel filter component with segmented control for filtering by media channel
   - Updated backend prompt to generate insights across all channels (Streaming Video, Online Video, Social Video, Display, Audio, DOOH)
