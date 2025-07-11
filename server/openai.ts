@@ -162,10 +162,13 @@ STREAMING VIDEO (include Premium Rating and show-level targeting):
   "Hulu: 'The Handmaid's Tale' + 'Only Murders in the Building' show targeting, Drama Series Genre, Evening (6-8PM) daypart, HH Income $75K+ (30-second mid-roll ads) - Premium Rating: 85"
 ]
 
-ONLINE VIDEO (no Premium Rating):
+ONLINE VIDEO (no Premium Rating, include specific URLs and channels):
 [
-  "YouTube: Tech Review channels, Gaming Genre, Evening (6-8PM) daypart, 18-34 age demo (6-second bumper ads)",
-  "YouTube: Cooking channels, Food & Drink Genre, Weekend (12-3PM) daypart, 25-45 Female demo (15-second pre-roll ads)"
+  "YouTube: https://youtube.com/@MKBHD - Marques Brownlee Tech Reviews, Technology Genre, Evening (6-8PM) daypart, 18-34 tech enthusiasts demo (15-second pre-roll ads)",
+  "Website: https://techcrunch.com/video - TechCrunch Video Content, Technology Genre, Workday targeting (9AM-5PM), Tech Professionals demo (30-second in-stream video)",
+  "YouTube: https://youtube.com/@BingingwithBabish - Binging with Babish Cooking Channel, Food & Drink Genre, Weekend (12-3PM) daypart, 25-45 demo (15-second pre-roll ads)",
+  "Website: https://cnn.com/videos - CNN Video News Content, News Genre, Prime Time (6-9PM) daypart, News Consumers demo (15-second pre-roll ads)",
+  "YouTube: https://youtube.com/@UnboxTherapy - Unbox Therapy Product Reviews, Consumer Tech Genre, Afternoon (3-6PM) daypart, Product Researchers demo (6-second bumper ads)"
 ]
 
 SOCIAL VIDEO (no Premium Rating):
@@ -209,6 +212,13 @@ FOR ALL OTHER CHANNELS (Online Video, Social Video, Display, Audio, DOOH):
 - Include demographic targeting (Age ranges, Gender, HH Income levels)
 - Add behavioral/interest targeting when relevant (Tech Interest, Parents, Auto Intenders, etc.)
 - Specify ad format and duration for each placement
+
+FOR ONLINE VIDEO SPECIFICALLY:
+- Always include specific YouTube channel URLs (e.g., https://youtube.com/@MKBHD, https://youtube.com/@UnboxTherapy)
+- Include specific website video sections (e.g., https://techcrunch.com/video, https://cnn.com/videos, https://espn.com/video)
+- Mix of YouTube creators and news/publisher video content
+- Popular YouTube channels to reference: @MKBHD, @UnboxTherapy, @BingingwithBabish, @MrBeast, @PewDiePie, @Dude Perfect, @Good Mythical Morning, @The Tonight Show, @Saturday Night Live
+- News/Publisher video sites: techcrunch.com/video, cnn.com/videos, espn.com/video, bloomberg.com/multimedia/videos, wsj.com/video
 
 CHANNEL DISTRIBUTION:
 Generate content recommendations across ALL channels, not just Streaming Video. Aim for:
