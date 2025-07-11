@@ -1,0 +1,55 @@
+Incremental Change Spec – Channel Filter & Conditional Premium Rating
+
+Build on the existing Premium Rating integration while restoring multi-channel insights. Goal: let users toggle media channels in the UI. Premium Rating appears only when “Streaming Video” (CTV) is selected; other channels show the original Resonance Score.
+
+⸻
+
+1. Back-End Adjustments
+	1.	Insight Generation
+	•	Continue computing all channels (Online Video, Social Video, DOOH, etc.) exactly as pre-Premium rollout.
+	•	Compute premiumRating only if channel === "Streaming Video". Leave the field null for others.
+	2.	Schema – no change needed; premiumRating can remain optional (Int?).
+
+⸻
+
+2. UI Changes
+
+2.1 Channel Filter Control
+	•	Add a multi-select segmented control (or pill tabs) above the Content Recommendations table:
+	•	All • Streaming Video • Online Video • Social Video • DOOH …
+	•	Default state = All.
+	•	On select, table rows are filtered client-side (channel field match).
+
+2.2 Dynamic Column Rendering
+	•	Table column array becomes reactive:
+
+const baseCols = [audienceCol, categoryCol, viewDetailsCol, resonanceCol];
+const cols = selectedChannel === "Streaming Video" || selectedChannel === "All"
+  ? [audienceCol, categoryCol, premiumRatingCol, viewDetailsCol, resonanceCol]
+  : baseCols;
+
+	•	premiumRatingCol hidden when not applicable.
+	•	Sorting should auto-adjust (disable Premium sorting when column hidden).
+
+2.3 View Details Modal
+	•	Inside modal, conditionally render the Premium Rating badge/section only when content profile’s premiumRating is not null.
+	•	Recommended Channel pills remain; they now reflect the profile’s channel.
+
+⸻
+
+3. Front-End Component Checklist
+	•	ChannelFilter.tsx – segmented control, uses Zustand/Context to store selectedChannel.
+	•	Update ContentProfileTable.tsx to reference reactive cols.
+	•	Update DetailsModal.tsx conditional rendering.
+
+⸻
+
+4. Acceptance Criteria
+	1.	Selecting Streaming Video shows Premium Rating column with scores; other channels hide it.
+	2.	All shows entire dataset with Premium column—but rows without values display “—” or empty cell.
+	3.	Pipeline once again outputs insights for every historical channel type.
+	4.	CSV export respects current filter and includes Premium Rating column only when present.
+
+⸻
+
+End of Incremental Spec

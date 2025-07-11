@@ -16,6 +16,7 @@ import {
 interface ContentRecommendation {
   audienceName: string;
   resonanceScore: number;
+  premiumRating?: number;
   contentProfiles: string[];
   category: string;
   placements: string[];

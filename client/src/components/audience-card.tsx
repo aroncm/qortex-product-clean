@@ -9,7 +9,7 @@ import { Link } from "wouter";
 interface ContentRecommendation {
   audienceName: string;
   resonanceScore: number;
-  premiumRating: number;
+  premiumRating?: number;
   contentProfiles: string[];
   category: string;
   placements: string[];

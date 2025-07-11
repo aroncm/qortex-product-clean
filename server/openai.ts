@@ -136,11 +136,11 @@ First, identify 6-8 audience archetypes that are SIMILAR to but NOT exactly the 
 Then, create content recommendation groups that connect audiences to content profiles through RESONANCE SCORES and PREMIUM RATINGS. Each group should have:
 - audienceName: which audience this content targets
 - resonanceScore: calculated score (60-95) based on creative-audience alignment. Only include audiences with scores 70 or above.
-- premiumRating: calculated score (40-90) based on streaming platform premium inventory quality and targeting precision
+- premiumRating: calculated score (40-90) based on streaming platform premium inventory quality and targeting precision. Only include when channels = "Streaming Video"
 - contentProfiles: array of 2-4 related content profile names for this audience
 - category: content category (Attractions, Automotive, Books and Literature, Business and Finance, Careers, Communication, Crime, Disasters, Education, Entertainment, Events, Family and Relationships, Fine Art, Food & Drink, Genres, Healthy Living)
 - placements: array of EXACTLY 5 specific placement recommendations with detailed targeting (MUST include Show-Level Targeting with actual show names in quotes, plus Genre, Daypart, and other targeting types) and format info. Each placement should include Premium Rating score.
-- channels: should always be "Streaming Video" for video content
+- channels: one of ["Streaming Video", "Online Video", "Social Video", "DOOH", "Audio", "Display"]
 - platforms: top 5 streaming platforms ranked by Premium Rating (Netflix, Hulu, Prime Video, ESPN+, Disney+, HBO Max, Paramount+, Apple TV+, Peacock, Discovery+)
 - rationale: why this content-audience combination has this resonance score
 
@@ -154,26 +154,70 @@ PLATFORM MATCHING RULES:
 - For streaming: Hulu Ad Manager, Amazon Prime Video Ads, Netflix Ads
 - For audio: Spotify Ad Studio, Pandora AMP, SiriusXM Media
 
-PLACEMENT EXAMPLES - MUST INCLUDE SPECIFIC SHOW NAMES (use 5 per audience with Show-Level + Genre/Targeting details):
+PLACEMENT EXAMPLES BY CHANNEL TYPE:
+
+STREAMING VIDEO (include Premium Rating and show-level targeting):
 [
   "Netflix: 'Stranger Things' + 'The Umbrella Academy' show targeting, Sci-Fi/Drama Genre, Prime Time (8-10PM) daypart, 18-34 age demo (15-second pre-roll ads) - Premium Rating: 82",
-  "Hulu: 'The Handmaid's Tale' + 'Only Murders in the Building' show targeting, Drama Series Genre, Evening (6-8PM) daypart, HH Income $75K+ (30-second mid-roll ads) - Premium Rating: 85", 
-  "Prime Video: 'The Boys' + 'Jack Ryan' show targeting, Action/Thriller Genre, Late Night (10PM-12AM) daypart, Tech Interest behavioral (6-second bumper ads) - Premium Rating: 78",
-  "ESPN+: 'Monday Night Football' + 'SportsCenter' show targeting, Sports Genre, Weekend Prime (7-9PM) daypart, Male 25-54 demo (15-second pre-roll ads) - Premium Rating: 72",
-  "Disney+: 'The Mandalorian' + 'Loki' show targeting, Sci-Fi/Adventure Genre, After School (3-6PM) daypart, Parents w/ Kids behavioral (30-second commercial breaks) - Premium Rating: 88"
+  "Hulu: 'The Handmaid's Tale' + 'Only Murders in the Building' show targeting, Drama Series Genre, Evening (6-8PM) daypart, HH Income $75K+ (30-second mid-roll ads) - Premium Rating: 85"
+]
+
+ONLINE VIDEO (no Premium Rating):
+[
+  "YouTube: Tech Review channels, Gaming Genre, Evening (6-8PM) daypart, 18-34 age demo (6-second bumper ads)",
+  "YouTube: Cooking channels, Food & Drink Genre, Weekend (12-3PM) daypart, 25-45 Female demo (15-second pre-roll ads)"
+]
+
+SOCIAL VIDEO (no Premium Rating):
+[
+  "Instagram Stories: Lifestyle influencers, Fashion/Beauty Genre, Mobile-first, 18-34 Female demo (15-second vertical video)",
+  "TikTok: Comedy creators, Entertainment Genre, Prime Time (7-9PM), Gen Z demo (9-second native video)"
+]
+
+DISPLAY (no Premium Rating):
+[
+  "Google Display Network: Automotive websites, Programmatic buying, Desktop/Mobile, Auto Intenders behavioral (banner ads)",
+  "The Trade Desk: Finance websites, Premium publisher direct, 25-54 HH Income $75K+ (rich media ads)"
+]
+
+AUDIO (no Premium Rating):
+[
+  "Spotify: Podcast pre-roll, News/Talk Genre, Commute hours (7-9AM, 5-7PM), 25-45 demo (15-second audio)",
+  "Pandora: Music streaming, Rock/Pop Genre, Workday background (9AM-5PM), 18-35 demo (30-second audio)"
+]
+
+DOOH (no Premium Rating):
+[
+  "Clear Channel: Transit stations, Commuter targeting, Morning/Evening rush (7-9AM, 5-7PM), Urban demographics (15-second video loop)",
+  "Lamar: Highway billboards, Regional targeting, All-day exposure, Broad reach demographics (static creative)"
 ]
 
 CRITICAL TARGETING REQUIREMENTS:
+
+FOR STREAMING VIDEO CHANNEL:
 - EVERY placement MUST start with specific show names in quotes (e.g., 'The Office', 'Friends', 'Grey's Anatomy')
 - NEVER use only genre targeting - ALWAYS include actual show titles first
 - Popular shows to use: 'The Office', 'Friends', 'Stranger Things', 'The Crown', 'Bridgerton', 'Emily in Paris', 'Ozark', 'The Boys', 'Jack Ryan', 'The Marvelous Mrs. Maisel', 'Monday Night Football', 'SportsCenter', 'The Bachelor', 'Grey's Anatomy', 'This Is Us', 'The Mandalorian', 'Loki', 'WandaVision'
-- Then add Genre targeting as secondary method (Comedy, Drama, Action, Sports, Documentary, etc.)
+- Include Premium Rating score (40-90 range) for each placement
+- Show-Level Targeting increases Premium Rating by 5-15 points vs Genre-only targeting
+
+FOR ALL OTHER CHANNELS (Online Video, Social Video, Display, Audio, DOOH):
+- Focus on platform-specific targeting (YouTube channels, Instagram influencers, website categories, etc.)
+- NO Premium Rating scores for non-streaming channels
+- Include Genre targeting as appropriate for the channel
 - Add Daypart targeting (Prime Time, Morning, Evening, Late Night, Weekend, etc.) 
 - Include demographic targeting (Age ranges, Gender, HH Income levels)
 - Add behavioral/interest targeting when relevant (Tech Interest, Parents, Auto Intenders, etc.)
 - Specify ad format and duration for each placement
-- Include Premium Rating score (40-90 range) for each placement
-- Show-Level Targeting increases Premium Rating by 5-15 points vs Genre-only targeting
+
+CHANNEL DISTRIBUTION:
+Generate content recommendations across ALL channels, not just Streaming Video. Aim for:
+- 30% Streaming Video (with Premium Rating)
+- 20% Online Video 
+- 20% Social Video
+- 15% Display
+- 10% Audio
+- 5% DOOH
 
 Return response as JSON with "audiences" and "content" arrays.`;
 

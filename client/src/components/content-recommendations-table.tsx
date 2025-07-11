@@ -1,9 +1,10 @@
 import { ArrowUpDown, Eye } from "lucide-react";
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogClose } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import ChannelFilter from "./channel-filter";
 import {
   Table,
   TableBody,
@@ -16,7 +17,7 @@ import {
 interface ContentRecommendation {
   audienceName: string;
   resonanceScore: number;
-  premiumRating: number;
+  premiumRating?: number;
   contentProfiles: string[];
   category: string;
   placements: string[];
@@ -36,10 +37,23 @@ export default function ContentRecommendationsTable({
 }: ContentRecommendationsTableProps) {
   const [sortOrder, setSortOrder] = useState<'desc' | 'asc'>('desc');
   const [sortField, setSortField] = useState<'resonanceScore' | 'premiumRating'>('resonanceScore');
+  const [selectedChannel, setSelectedChannel] = useState<string>("All");
   
-  const sortedRecommendations = [...recommendations].sort((a, b) => {
-    const aValue = sortField === 'resonanceScore' ? a.resonanceScore : a.premiumRating;
-    const bValue = sortField === 'resonanceScore' ? b.resonanceScore : b.premiumRating;
+  // Get available channels from the data
+  const availableChannels = useMemo(() => {
+    const channels = recommendations.flatMap(rec => rec.channels);
+    return [...new Set(channels)];
+  }, [recommendations]);
+
+  // Filter recommendations by selected channel
+  const filteredRecommendations = useMemo(() => {
+    if (selectedChannel === "All") return recommendations;
+    return recommendations.filter(rec => rec.channels.includes(selectedChannel));
+  }, [recommendations, selectedChannel]);
+
+  const sortedRecommendations = [...filteredRecommendations].sort((a, b) => {
+    const aValue = sortField === 'resonanceScore' ? a.resonanceScore : (a.premiumRating || 0);
+    const bValue = sortField === 'resonanceScore' ? b.resonanceScore : (b.premiumRating || 0);
     return sortOrder === 'desc' ? bValue - aValue : aValue - bValue;
   });
 
@@ -51,6 +65,9 @@ export default function ContentRecommendationsTable({
       setSortOrder('desc');
     }
   };
+
+  // Determine if Premium Rating column should be shown
+  const showPremiumRating = selectedChannel === "All" || selectedChannel === "Streaming Video";
 
   const getResonanceColor = (score: number) => {
     if (score >= 85) return "bg-green-500 text-white";
@@ -117,6 +134,11 @@ export default function ContentRecommendationsTable({
 
   return (
     <div className="space-y-6">
+      <ChannelFilter 
+        selectedChannel={selectedChannel}
+        onChannelChange={setSelectedChannel}
+        availableChannels={availableChannels}
+      />
       <div className="bg-card border border-border rounded-lg overflow-hidden shadow-lg">
         <Table>
           <TableHeader>
@@ -130,16 +152,18 @@ export default function ContentRecommendationsTable({
               <TableHead className="w-[160px] text-center text-foreground font-semibold text-base py-5 px-8">
                 Content Recommendations
               </TableHead>
-              <TableHead className="w-[120px] text-center text-foreground font-semibold text-base py-5 px-8">
-                <Button 
-                  variant="ghost" 
-                  className="flex items-center gap-2 p-0 h-auto font-semibold text-base hover:bg-transparent hover:text-primary transition-colors"
-                  onClick={() => toggleSort('premiumRating')}
-                >
-                  Premium Rating
-                  <ArrowUpDown className="h-4 w-4" />
-                </Button>
-              </TableHead>
+              {showPremiumRating && (
+                <TableHead className="w-[120px] text-center text-foreground font-semibold text-base py-5 px-8">
+                  <Button 
+                    variant="ghost" 
+                    className="flex items-center gap-2 p-0 h-auto font-semibold text-base hover:bg-transparent hover:text-primary transition-colors"
+                    onClick={() => toggleSort('premiumRating')}
+                  >
+                    Premium Rating
+                    <ArrowUpDown className="h-4 w-4" />
+                  </Button>
+                </TableHead>
+              )}
               <TableHead className="w-[140px] text-center text-foreground font-semibold text-base py-5 px-8">
                 <Button 
                   variant="ghost" 
@@ -185,7 +209,7 @@ export default function ContentRecommendationsTable({
                       </DialogHeader>
                       <ScrollArea className="max-h-[500px] pr-4">
                         <div className="space-y-4">
-                          <div className="grid grid-cols-3 gap-6">
+                          <div className={`grid gap-6 ${recommendation.premiumRating ? 'grid-cols-3' : 'grid-cols-2'}`}>
                             <div className="text-center">
                               <h4 className="font-bold text-lg mb-3 text-foreground text-center">RESONANCE SCORE</h4>
                               <div className={`inline-flex items-center justify-center w-24 h-24 rounded-2xl text-3xl font-black shadow-lg border-4 border-white/30 ${getResonanceColor(recommendation.resonanceScore)}`}>
@@ -193,13 +217,15 @@ export default function ContentRecommendationsTable({
                               </div>
                               <p className="text-sm text-muted-foreground mt-2 font-medium text-center">{getResonanceLevel(recommendation.resonanceScore)} - Primary Targeting Metric</p>
                             </div>
-                            <div className="text-center">
-                              <h4 className="font-medium text-sm mb-3 text-muted-foreground text-center">Premium Rating</h4>
-                              <div className={`inline-flex items-center justify-center w-16 h-16 rounded-lg text-lg font-semibold ${getPremiumRatingColor(recommendation.premiumRating)}`}>
-                                {recommendation.premiumRating}
+                            {recommendation.premiumRating && (
+                              <div className="text-center">
+                                <h4 className="font-medium text-sm mb-3 text-muted-foreground text-center">Premium Rating</h4>
+                                <div className={`inline-flex items-center justify-center w-16 h-16 rounded-lg text-lg font-semibold ${getPremiumRatingColor(recommendation.premiumRating)}`}>
+                                  {recommendation.premiumRating}
+                                </div>
+                                <p className="text-xs text-muted-foreground mt-2 text-center">{getPremiumLevel(recommendation.premiumRating)} - Supporting Metric</p>
                               </div>
-                              <p className="text-xs text-muted-foreground mt-2 text-center">{getPremiumLevel(recommendation.premiumRating)} - Supporting Metric</p>
-                            </div>
+                            )}
                             <div className="text-center">
                               <h4 className="font-medium text-sm mb-3 text-center">Content Category (IAB 3.1)</h4>
                               <div className="flex justify-center">
@@ -213,9 +239,11 @@ export default function ContentRecommendationsTable({
                           <div>
                             <h4 className="font-medium mb-2">Recommended Channels</h4>
                             <div className="flex flex-wrap gap-2">
-                              <Badge variant="secondary" className="mb-1">
-                                Streaming Video
-                              </Badge>
+                              {recommendation.channels.map((channel, idx) => (
+                                <Badge key={idx} variant="secondary" className="mb-1">
+                                  {channel}
+                                </Badge>
+                              ))}
                             </div>
                           </div>
                           
@@ -252,14 +280,22 @@ export default function ContentRecommendationsTable({
                     </DialogContent>
                   </Dialog>
                 </TableCell>
-                <TableCell className="text-center py-8 px-8">
-                  <div className="flex flex-col items-center">
-                    <div className={`inline-flex items-center justify-center w-10 h-10 rounded-md text-sm font-semibold ${getPremiumRatingColor(recommendation.premiumRating)}`}>
-                      {recommendation.premiumRating}
+                {showPremiumRating && (
+                  <TableCell className="text-center py-8 px-8">
+                    <div className="flex flex-col items-center">
+                      {recommendation.premiumRating ? (
+                        <>
+                          <div className={`inline-flex items-center justify-center w-10 h-10 rounded-md text-sm font-semibold ${getPremiumRatingColor(recommendation.premiumRating)}`}>
+                            {recommendation.premiumRating}
+                          </div>
+                          <span className="text-xs text-muted-foreground mt-1 font-medium">{getPremiumLevel(recommendation.premiumRating).toUpperCase()}</span>
+                        </>
+                      ) : (
+                        <div className="text-gray-400">—</div>
+                      )}
                     </div>
-                    <span className="text-xs text-muted-foreground mt-1 font-medium">{getPremiumLevel(recommendation.premiumRating).toUpperCase()}</span>
-                  </div>
-                </TableCell>
+                  </TableCell>
+                )}
                 <TableCell className="text-center py-8 px-8">
                   <div className="flex flex-col items-center">
                     <div className={`inline-flex items-center justify-center w-20 h-20 rounded-2xl text-3xl font-black shadow-xl border-4 border-white/30 transform hover:scale-105 transition-transform ${getResonanceColor(recommendation.resonanceScore)}`}>

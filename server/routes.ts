@@ -670,7 +670,7 @@ function convertContentRecommendationsToCSV(recommendations: any[]): string {
   
   const rows = recommendations.map(item => [
     item.audienceName || "",
-    item.premiumRating?.toString() || "0",
+    item.premiumRating?.toString() || "—",
     item.resonanceScore?.toString() || "0",
     (item.contentProfiles || []).join("; "),
     item.category || "",

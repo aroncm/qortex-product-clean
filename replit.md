@@ -89,6 +89,13 @@ AVIIG is an enterprise-grade web application that analyzes video content and bra
 
 ## Changelog
 
+- July 11, 2025: Implemented multi-channel content recommendations with conditional Premium Rating
+  - Added channel filter component with segmented control for filtering by media channel
+  - Updated backend prompt to generate insights across all channels (Streaming Video, Online Video, Social Video, Display, Audio, DOOH)
+  - Premium Rating now only appears for "Streaming Video" channel content, other channels show "—"
+  - Dynamic column rendering hides/shows Premium Rating based on selected channel filter
+  - Updated modal views and CSV exports to handle optional Premium Rating values
+  - Maintained show-level targeting for Streaming Video placements with specific show names
 - July 10, 2025: Enhanced placement recommendations with show-level targeting
   - Updated OpenAI prompt to prioritize specific show targeting (e.g., 'Stranger Things', 'The Office', 'Monday Night Football')
   - Added show-level targeting examples across Netflix, Hulu, Prime Video, ESPN+, Disney+
