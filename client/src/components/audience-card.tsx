@@ -13,7 +13,7 @@ interface ContentRecommendation {
   contentProfiles: string[];
   category: string;
   placements: string[];
-  channels: string[];
+  channels: string;
   platforms: string[];
   rationale: string;
 }

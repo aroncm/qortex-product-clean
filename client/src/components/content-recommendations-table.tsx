@@ -21,7 +21,7 @@ interface ContentRecommendation {
   contentProfiles: string[];
   category: string;
   placements: string[];
-  channels: string[];
+  channels: string;
   platforms: string[];
   rationale: string;
 }
@@ -41,9 +41,7 @@ export default function ContentRecommendationsTable({
   
   // Get available channels from the data
   const availableChannels = useMemo(() => {
-    const channels = recommendations.flatMap(rec => 
-      Array.isArray(rec.channels) ? rec.channels : [rec.channels || 'Streaming Video']
-    );
+    const channels = recommendations.map(rec => rec.channels || 'Streaming Video');
     return [...new Set(channels)];
   }, [recommendations]);
 
@@ -51,8 +49,7 @@ export default function ContentRecommendationsTable({
   const filteredRecommendations = useMemo(() => {
     if (selectedChannel === "All") return recommendations;
     return recommendations.filter(rec => {
-      const channels = Array.isArray(rec.channels) ? rec.channels : [rec.channels || 'Streaming Video'];
-      return channels.includes(selectedChannel);
+      return rec.channels === selectedChannel;
     });
   }, [recommendations, selectedChannel]);
 
