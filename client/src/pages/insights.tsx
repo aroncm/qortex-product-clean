@@ -393,51 +393,18 @@ export default function Insights() {
                       : 'border-border hover:border-primary/50'
                   }`}
                 >
-                  <div className="w-24 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg overflow-hidden relative">
-                    {video.url ? (
-                      <>
-                        <video
-                          src={video.url}
-                          className="w-full h-full object-cover"
-                          muted
-                          preload="metadata"
-                          onError={(e) => {
-                            console.log('Video error:', e);
-                            // Hide the video element on error and show fallback
-                            e.currentTarget.style.display = 'none';
-                            const parent = e.currentTarget.parentElement;
-                            if (parent) {
-                              const fallback = parent.querySelector('.video-fallback');
-                              if (fallback) {
-                                fallback.style.display = 'flex';
-                              }
-                            }
-                          }}
-                        />
-                        <div className="video-fallback absolute inset-0 bg-black/20 flex flex-col items-center justify-center text-white" style={{ display: 'none' }}>
-                          <Video className="w-3 h-3 mb-1" />
-                          <div className="text-xs font-bold tracking-wide">N/A</div>
-                        </div>
-                        <div className="absolute inset-0 flex items-center justify-center hover:bg-black/20 transition-colors">
-                          <div className="bg-white/20 backdrop-blur-sm rounded-full p-1">
-                            <Play className="w-2 h-2 text-white fill-white" />
-                          </div>
-                        </div>
-                      </>
-                    ) : (
-                      <>
-                        <div className="absolute inset-0 bg-black/20"></div>
-                        <div className="relative z-10 flex flex-col items-center justify-center text-white h-full">
-                          <Video className="w-3 h-3 mb-1" />
-                          <div className="text-xs font-bold tracking-wide">{index + 1}</div>
-                        </div>
-                        <div className="absolute inset-0 flex items-center justify-center hover:bg-black/20 transition-colors">
-                          <div className="bg-white/20 backdrop-blur-sm rounded-full p-1">
-                            <Play className="w-2 h-2 text-white fill-white" />
-                          </div>
-                        </div>
-                      </>
-                    )}
+                  <div className="w-24 h-16 bg-gradient-to-br from-amber-600 to-orange-700 rounded-lg overflow-hidden relative">
+                    {/* Hershey's Thumbnail */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-amber-600 to-orange-700"></div>
+                    <div className="relative z-10 flex flex-col items-center justify-center text-white h-full">
+                      <div className="text-xs font-bold tracking-wide">HERSHEY'S</div>
+                      <div className="text-xs opacity-80">C&C</div>
+                    </div>
+                    <div className="absolute inset-0 flex items-center justify-center hover:bg-black/20 transition-colors">
+                      <div className="bg-white/20 backdrop-blur-sm rounded-full p-1">
+                        <Play className="w-2 h-2 text-white fill-white" />
+                      </div>
+                    </div>
                   </div>
                   <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 bg-background border border-border rounded px-1 py-0.5 text-xs font-medium truncate max-w-24">
                     {video.fileName?.replace(/\.[^/.]+$/, "").substring(0, 10)}
@@ -450,44 +417,26 @@ export default function Insights() {
           {/* Main Video Display */}
           <div className="flex items-start space-x-6">
             <div className="flex-shrink-0 flex flex-col items-center">
-              <div className="w-64 h-36 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg overflow-hidden relative">
-                {currentVideo?.url ? (
-                  <>
-                    <video
-                      src={currentVideo.url}
-                      className="w-full h-full object-cover"
-                      controls
-                      preload="metadata"
-                      poster=""
-                      onError={(e) => {
-                        console.log('Main video error:', e);
-                        // Hide the video element on error and show fallback
-                        e.currentTarget.style.display = 'none';
-                        const fallback = e.currentTarget.parentElement?.querySelector('.video-fallback');
-                        if (fallback) {
-                          fallback.style.display = 'flex';
-                        }
-                      }}
-                    />
-                    <div className="video-fallback absolute inset-0 bg-black/20 flex flex-col items-center justify-center text-white" style={{ display: 'none' }}>
-                      <Video className="w-8 h-8 mb-2" />
-                      <div className="text-sm font-bold tracking-wide">VIDEO UNAVAILABLE</div>
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <div className="absolute inset-0 bg-black/20"></div>
-                    <div className="relative z-10 flex flex-col items-center justify-center text-white h-full">
-                      <Video className="w-8 h-8 mb-2" />
-                      <div className="text-sm font-bold tracking-wide">VIDEO</div>
-                    </div>
-                    <div className="absolute inset-0 flex items-center justify-center hover:bg-black/20 transition-colors">
-                      <div className="bg-white/20 backdrop-blur-sm rounded-full p-3">
-                        <Play className="w-6 h-6 text-white fill-white" />
-                      </div>
-                    </div>
-                  </>
-                )}
+              <div className="w-64 h-36 bg-gradient-to-br from-amber-600 to-orange-700 rounded-lg overflow-hidden relative">
+                {/* Hershey's Branded Video Placeholder */}
+                <div className="absolute inset-0 bg-gradient-to-br from-amber-600 to-orange-700"></div>
+                <div className="relative z-10 flex flex-col items-center justify-center text-white h-full p-4">
+                  <div className="text-center mb-2">
+                    <div className="text-2xl font-bold tracking-wider mb-1">HERSHEY'S</div>
+                    <div className="text-sm font-medium">COOKIES & CREAM</div>
+                  </div>
+                  <div className="text-xs opacity-80 text-center">
+                    "This is what happens when cookies catch the creamiest wave"
+                  </div>
+                </div>
+                <div className="absolute inset-0 flex items-center justify-center hover:bg-black/20 transition-colors">
+                  <div className="bg-white/20 backdrop-blur-sm rounded-full p-3">
+                    <Play className="w-6 h-6 text-white fill-white" />
+                  </div>
+                </div>
+                <div className="absolute bottom-2 right-2 text-xs text-white/80 bg-black/30 rounded px-2 py-1">
+                  0:30
+                </div>
               </div>
               
               {/* File name and duration below video */}
