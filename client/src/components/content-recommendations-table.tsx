@@ -222,10 +222,10 @@ export default function ContentRecommendationsTable({
                             {recommendation.premiumRating && (
                               <div className="text-center">
                                 <h4 className="font-medium text-sm mb-3 text-muted-foreground text-center">Premium Rating</h4>
-                                <div className={`inline-flex items-center justify-center w-16 h-16 rounded-lg text-lg font-semibold ${getPremiumRatingColor(recommendation.premiumRating)}`}>
-                                  {recommendation.premiumRating}
+                                <div className={`inline-flex items-center justify-center w-16 h-16 rounded-lg text-lg font-semibold ${getPremiumRatingColor(recommendation.premiumRating || 0)}`}>
+                                  {recommendation.premiumRating || "—"}
                                 </div>
-                                <p className="text-xs text-muted-foreground mt-2 text-center">{getPremiumLevel(recommendation.premiumRating)} - Supporting Metric</p>
+                                <p className="text-xs text-muted-foreground mt-2 text-center">{getPremiumLevel(recommendation.premiumRating || 0)} - Supporting Metric</p>
                               </div>
                             )}
                             <div className="text-center">
@@ -252,7 +252,7 @@ export default function ContentRecommendationsTable({
                           <div>
                             <h4 className="font-medium mb-2">Recommended Platforms (Top 5 by Premium Rating)</h4>
                             <div className="flex flex-wrap gap-2">
-                              {recommendation.platforms.slice(0, 5).map((platform, idx) => (
+                              {(recommendation.platforms || []).slice(0, 5).map((platform, idx) => (
                                 <Badge key={idx} variant="secondary" className="mb-1">
                                   {platform}
                                 </Badge>
@@ -287,10 +287,10 @@ export default function ContentRecommendationsTable({
                     <div className="flex flex-col items-center">
                       {recommendation.premiumRating ? (
                         <>
-                          <div className={`inline-flex items-center justify-center w-10 h-10 rounded-md text-sm font-semibold ${getPremiumRatingColor(recommendation.premiumRating)}`}>
-                            {recommendation.premiumRating}
+                          <div className={`inline-flex items-center justify-center w-10 h-10 rounded-md text-sm font-semibold ${getPremiumRatingColor(recommendation.premiumRating || 0)}`}>
+                            {recommendation.premiumRating || "—"}
                           </div>
-                          <span className="text-xs text-muted-foreground mt-1 font-medium">{getPremiumLevel(recommendation.premiumRating).toUpperCase()}</span>
+                          <span className="text-xs text-muted-foreground mt-1 font-medium">{getPremiumLevel(recommendation.premiumRating || 0).toUpperCase()}</span>
                         </>
                       ) : (
                         <div className="text-gray-400">—</div>
