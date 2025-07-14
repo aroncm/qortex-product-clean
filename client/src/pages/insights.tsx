@@ -518,7 +518,7 @@ export default function Insights() {
                     <div className="text-sm font-medium">{getBrandDisplay(campaign?.advertiser || '').sub}</div>
                   </div>
                   <div className="text-xs opacity-90 text-center px-2 leading-tight mb-2">
-                    {getBrandTagline(campaign?.advertiser || '', selectedVideo?.transcript || '')}
+                    {getBrandTagline(campaign?.advertiser || '', currentVideo?.transcript || '')}
                   </div>
                   <div className="flex items-center justify-center">
                     <div className="bg-white/20 backdrop-blur-sm rounded-full p-3 hover:bg-white/30 transition-colors">
