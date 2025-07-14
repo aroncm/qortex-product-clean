@@ -401,8 +401,23 @@ export default function Insights() {
                           className="w-full h-full object-cover"
                           muted
                           preload="metadata"
-                          onError={(e) => console.log('Video error:', e)}
+                          onError={(e) => {
+                            console.log('Video error:', e);
+                            // Hide the video element on error and show fallback
+                            e.currentTarget.style.display = 'none';
+                            const parent = e.currentTarget.parentElement;
+                            if (parent) {
+                              const fallback = parent.querySelector('.video-fallback');
+                              if (fallback) {
+                                fallback.style.display = 'flex';
+                              }
+                            }
+                          }}
                         />
+                        <div className="video-fallback absolute inset-0 bg-black/20 flex flex-col items-center justify-center text-white" style={{ display: 'none' }}>
+                          <Video className="w-3 h-3 mb-1" />
+                          <div className="text-xs font-bold tracking-wide">N/A</div>
+                        </div>
                         <div className="absolute inset-0 flex items-center justify-center hover:bg-black/20 transition-colors">
                           <div className="bg-white/20 backdrop-blur-sm rounded-full p-1">
                             <Play className="w-2 h-2 text-white fill-white" />
@@ -437,14 +452,28 @@ export default function Insights() {
             <div className="flex-shrink-0 flex flex-col items-center">
               <div className="w-64 h-36 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg overflow-hidden relative">
                 {currentVideo?.url ? (
-                  <video
-                    src={currentVideo.url}
-                    className="w-full h-full object-cover"
-                    controls
-                    preload="metadata"
-                    poster=""
-                    onError={(e) => console.log('Main video error:', e)}
-                  />
+                  <>
+                    <video
+                      src={currentVideo.url}
+                      className="w-full h-full object-cover"
+                      controls
+                      preload="metadata"
+                      poster=""
+                      onError={(e) => {
+                        console.log('Main video error:', e);
+                        // Hide the video element on error and show fallback
+                        e.currentTarget.style.display = 'none';
+                        const fallback = e.currentTarget.parentElement?.querySelector('.video-fallback');
+                        if (fallback) {
+                          fallback.style.display = 'flex';
+                        }
+                      }}
+                    />
+                    <div className="video-fallback absolute inset-0 bg-black/20 flex flex-col items-center justify-center text-white" style={{ display: 'none' }}>
+                      <Video className="w-8 h-8 mb-2" />
+                      <div className="text-sm font-bold tracking-wide">VIDEO UNAVAILABLE</div>
+                    </div>
+                  </>
                 ) : (
                   <>
                     <div className="absolute inset-0 bg-black/20"></div>
