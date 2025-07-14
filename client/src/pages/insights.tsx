@@ -11,6 +11,64 @@ import ContentProfileTable from "@/components/content-profile-table";
 import ContentRecommendationsTable from "@/components/content-recommendations-table";
 import { useState } from "react";
 
+// Helper functions for dynamic brand styling
+function getBrandGradient(advertiser: string): string {
+  const advertiserLower = advertiser.toLowerCase();
+  if (advertiserLower.includes('hershey')) return 'bg-gradient-to-br from-amber-600 to-orange-700';
+  if (advertiserLower.includes('dove') || advertiserLower.includes('unilever')) return 'bg-gradient-to-br from-blue-500 to-blue-700';
+  if (advertiserLower.includes('allstate')) return 'bg-gradient-to-br from-blue-600 to-blue-800';
+  if (advertiserLower.includes('nike')) return 'bg-gradient-to-br from-gray-800 to-black';
+  if (advertiserLower.includes('coca') || advertiserLower.includes('coke')) return 'bg-gradient-to-br from-red-600 to-red-800';
+  return 'bg-gradient-to-br from-slate-600 to-slate-800'; // Default
+}
+
+function getBrandDisplay(advertiser: string): { main: string; sub: string } {
+  const advertiserLower = advertiser.toLowerCase();
+  if (advertiserLower.includes('hershey')) return { main: "HERSHEY'S", sub: "C&C" };
+  if (advertiserLower.includes('dove')) return { main: "DOVE", sub: "BEAUTY" };
+  if (advertiserLower.includes('unilever')) return { main: "DOVE", sub: "BEAUTY" };
+  if (advertiserLower.includes('allstate')) return { main: "ALLSTATE", sub: "INSURANCE" };
+  if (advertiserLower.includes('nike')) return { main: "NIKE", sub: "JUST DO IT" };
+  if (advertiserLower.includes('coca') || advertiserLower.includes('coke')) return { main: "COCA-COLA", sub: "CLASSIC" };
+  const brandName = advertiser.toUpperCase().substring(0, 8);
+  return { main: brandName, sub: "BRAND" };
+}
+
+function getBrandTagline(advertiser: string, transcript: string): string {
+  const advertiserLower = advertiser.toLowerCase();
+  const transcriptLower = transcript.toLowerCase();
+  
+  if (advertiserLower.includes('hershey') || transcriptLower.includes('chocolate')) {
+    return '"This is what happens when cookies catch the creamiest wave"';
+  }
+  if (advertiserLower.includes('dove') || transcriptLower.includes('moisturizing') || transcriptLower.includes('beauty')) {
+    return '"Shaped by your beauty since 1957"';
+  }
+  if (advertiserLower.includes('unilever') && (transcriptLower.includes('dove') || transcriptLower.includes('beauty'))) {
+    return '"Real beauty inside and out"';
+  }
+  if (advertiserLower.includes('allstate') || transcriptLower.includes('insurance')) {
+    return '"You\'re in good hands"';
+  }
+  if (advertiserLower.includes('nike') || transcriptLower.includes('just do it')) {
+    return '"Just Do It"';
+  }
+  if (advertiserLower.includes('coca') || advertiserLower.includes('coke')) {
+    return '"Taste the Feeling"';
+  }
+  
+  // Extract key phrase from transcript if available
+  if (transcript && transcript.length > 20) {
+    const sentences = transcript.split('.').filter(s => s.trim().length > 10);
+    if (sentences.length > 0) {
+      const keyPhrase = sentences[0].trim().substring(0, 60) + (sentences[0].length > 60 ? '...' : '');
+      return `"${keyPhrase}"`;
+    }
+  }
+  
+  return '"Experience the difference"';
+}
+
 export default function Insights() {
   const [location] = useLocation();
   const campaignId = location.split('/')[2]; // Extract from /insights/:campaignId
@@ -393,12 +451,12 @@ export default function Insights() {
                       : 'border-border hover:border-primary/50'
                   }`}
                 >
-                  <div className="w-24 h-16 bg-gradient-to-br from-amber-600 to-orange-700 rounded-lg overflow-hidden relative cursor-pointer hover:scale-105 transition-transform">
-                    {/* Interactive Hershey's Thumbnail */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-amber-600 to-orange-700"></div>
+                  <div className={`w-24 h-16 rounded-lg overflow-hidden relative cursor-pointer hover:scale-105 transition-transform ${getBrandGradient(campaign?.advertiser || '')}`}>
+                    {/* Dynamic Brand Thumbnail */}
+                    <div className={`absolute inset-0 ${getBrandGradient(campaign?.advertiser || '')}`}></div>
                     <div className="relative z-10 flex flex-col items-center justify-center text-white h-full">
-                      <div className="text-xs font-bold tracking-wide">HERSHEY'S</div>
-                      <div className="text-xs opacity-80">C&C</div>
+                      <div className="text-xs font-bold tracking-wide">{getBrandDisplay(campaign?.advertiser || '').main}</div>
+                      <div className="text-xs opacity-80">{getBrandDisplay(campaign?.advertiser || '').sub}</div>
                     </div>
                     <div className="absolute inset-0 flex items-center justify-center hover:bg-black/20 transition-colors">
                       <div className="bg-white/20 backdrop-blur-sm rounded-full p-1 hover:bg-white/30 transition-colors">
@@ -417,20 +475,17 @@ export default function Insights() {
           {/* Main Video Display */}
           <div className="flex items-start space-x-6">
             <div className="flex-shrink-0 flex flex-col items-center">
-              <div className="w-64 h-36 bg-gradient-to-br from-amber-600 to-orange-700 rounded-lg overflow-hidden relative">
-                {/* Functional Hershey's Video Player */}
+              <div className={`w-64 h-36 rounded-lg overflow-hidden relative ${getBrandGradient(campaign?.advertiser || '')}`}>
+                {/* Dynamic Brand Video Player */}
                 <video
                   className="w-full h-full object-cover"
                   controls
-                  poster="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjU2IiBoZWlnaHQ9IjE0NCIgdmlld0JveD0iMCAwIDI1NiAxNDQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyNTYiIGhlaWdodD0iMTQ0IiBmaWxsPSJ1cmwoI2dyYWRpZW50KSIvPgo8ZGVmcz4KPGJ1bmVhckdyYWRpZW50IGlkPSJncmFkaWVudCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgo8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNENTkxMEQiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRUE1ODBDIi8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPHN2ZyB4PSI1MCUiIHk9IjUwJSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTUwLCAtMzUpIj4KPHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjcwIiBmaWxsPSJub25lIj4KPHN2ZyB4PSI1MCUiIHk9IjQwJSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTUwLCAtMjUpIj4KPHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjUwIiBmaWxsPSJub25lIj4KPHN2ZyB4PSI1MCUiIHk9IjIwJSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTUwLCAtMTApIj4KPHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjIwIiBmaWxsPSJub25lIj4KPHN2ZyB4PSI1MCUiIHk9IjUwJSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTI1LCAtOCkiPgo8dGV4dCB4PSIyNSIgeT0iMTIiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5IRVJTSEVZJ1M8L3RleHQ+CjwvdGV4dD4KPC9zdmc+CjwvdGV4dD4KPC9zdmc+CjwvdGV4dD4KPC9zdmc+CjwvdGV4dD4KPC9zdmc+CjwvdGV4dD4KPC9zdmc+CjwvdGV4dD4KPC9zdmc+CjwvdGV4dD4KPC9zdWdn"
                   preload="metadata"
                   onLoadedData={() => {
-                    // Create a custom play experience for the demo
-                    console.log('Hershey\'s video loaded');
+                    console.log(`${campaign?.advertiser || 'Brand'} video loaded`);
                   }}
                   onPlay={() => {
-                    // Show custom overlay during playback
-                    const overlay = document.querySelector('.hersheys-overlay');
+                    const overlay = document.querySelector('.brand-overlay');
                     if (overlay) {
                       overlay.classList.add('active');
                     }
@@ -440,9 +495,9 @@ export default function Insights() {
                   Your browser does not support the video tag.
                 </video>
                 
-                {/* Interactive Hershey's Video Overlay */}
+                {/* Dynamic Brand Video Overlay */}
                 <div 
-                  className="hersheys-overlay absolute inset-0 bg-gradient-to-br from-amber-600 to-orange-700 flex flex-col items-center justify-center text-white transition-all duration-500 cursor-pointer hover:bg-opacity-90"
+                  className={`brand-overlay absolute inset-0 ${getBrandGradient(campaign?.advertiser || '')} flex flex-col items-center justify-center text-white transition-all duration-500 cursor-pointer hover:bg-opacity-90`}
                   onClick={(e) => {
                     e.currentTarget.style.opacity = '0';
                     setTimeout(() => {
@@ -459,11 +514,11 @@ export default function Insights() {
                   }}
                 >
                   <div className="text-center mb-3">
-                    <div className="text-2xl font-bold tracking-wider mb-1">HERSHEY'S</div>
-                    <div className="text-sm font-medium">COOKIES & CREAM</div>
+                    <div className="text-2xl font-bold tracking-wider mb-1">{getBrandDisplay(campaign?.advertiser || '').main}</div>
+                    <div className="text-sm font-medium">{getBrandDisplay(campaign?.advertiser || '').sub}</div>
                   </div>
                   <div className="text-xs opacity-90 text-center px-2 leading-tight mb-2">
-                    "This is what happens when cookies catch the creamiest wave"
+                    {getBrandTagline(campaign?.advertiser || '', selectedVideo?.transcript || '')}
                   </div>
                   <div className="flex items-center justify-center">
                     <div className="bg-white/20 backdrop-blur-sm rounded-full p-3 hover:bg-white/30 transition-colors">

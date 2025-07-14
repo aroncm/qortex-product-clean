@@ -690,6 +690,76 @@ async function processInsights(campaignId: string, campaign: any, broadcastProgr
             }
           ]
         };
+      } else if (transcriptsLower.includes('dove') || transcriptsLower.includes('beauty') || transcriptsLower.includes('moisturizing') || brandLower.includes('dove') || brandLower.includes('unilever') || brandLower.includes('beauty')) {
+        // Beauty/Personal Care Brand Insights
+        insights = {
+          audiences: [
+            {
+              name: "Beauty Enthusiasts",
+              rationale: "Individuals passionate about skincare and beauty products who prioritize quality and effectiveness",
+              demographics: { age: "18-45", interests: ["skincare", "beauty", "self-care", "wellness"], behavior: ["product research", "brand loyalty", "social sharing"] },
+              matchLevel: "High Match",
+              icon: "user-graduate"
+            },
+            {
+              name: "Self-Care Advocates",
+              rationale: "Consumers who prioritize personal wellness and invest in self-care routines and products",
+              demographics: { age: "25-50", interests: ["wellness", "self-care", "healthy living", "premium products"], behavior: ["routine-oriented", "quality-focused", "recommendation seeking"] },
+              matchLevel: "High Match",
+              icon: "wallet"
+            },
+            {
+              name: "Sensitive Skin Solutions",
+              rationale: "Individuals with sensitive skin actively seeking gentle, effective personal care solutions",
+              demographics: { age: "20-60", interests: ["sensitive skin care", "dermatology", "gentle products"], behavior: ["ingredient research", "careful product selection", "review reading"] },
+              matchLevel: "Medium Match",
+              icon: "user-graduate"
+            }
+          ],
+          content: [
+            {
+              audienceName: "Beauty Enthusiasts",
+              resonanceScore: 89,
+              premiumRating: 82,
+              contentProfiles: ["Beauty Tutorials", "Skincare Education", "Self-Care Content"],
+              category: "Health and Fitness",
+              placements: [
+                "Netflix: 'Queer Eye' + 'Glow Up' show targeting, Lifestyle/Beauty Genre, Evening (7-10PM) daypart, 18-45 Beauty Interested demo (15-second pre-roll ads) - Premium Rating: 85",
+                "Hulu: 'The Kardashians' + 'Real Housewives' show targeting, Reality/Lifestyle Genre, Prime Time (8-10PM) daypart, Female 25-45 demo (30-second mid-roll ads) - Premium Rating: 87"
+              ],
+              channels: "Streaming Video",
+              platforms: ["Netflix", "Hulu", "Prime Video", "Peacock", "Disney+"],
+              rationale: "Beauty enthusiasts actively consume lifestyle and beauty-focused content, making targeted show placements highly effective."
+            },
+            {
+              audienceName: "Self-Care Advocates",
+              resonanceScore: 86,
+              contentProfiles: ["Wellness Content", "Self-Care Routines", "Mindfulness Programming"],
+              category: "Health and Fitness",
+              placements: [
+                "YouTube: https://youtube.com/@JamesWelsh - James Welsh Skincare Reviews, Beauty Genre, Evening (6-8PM) daypart, Skincare Enthusiasts demo (15-second pre-roll ads)",
+                "YouTube: https://youtube.com/@Hyram - Hyram Skincare Education, Beauty Genre, Weekend (12-4PM) daypart, Beauty Education Seekers demo (15-second pre-roll ads)"
+              ],
+              channels: "Online Video",
+              platforms: ["YouTube", "Beauty YouTube Channels", "Wellness Platforms"],
+              rationale: "Self-care advocates seek authentic beauty advice from trusted influencers and educational content creators."
+            },
+            {
+              audienceName: "Sensitive Skin Solutions",
+              resonanceScore: 84,
+              premiumRating: 79,
+              contentProfiles: ["Dermatology Content", "Sensitive Skin Education", "Product Recommendations"],
+              category: "Health and Fitness", 
+              placements: [
+                "Tubi: 'Dr. Pimple Popper' + 'The Good Doctor' show targeting, Medical/Health Genre, Evening (7-9PM) daypart, Health-Conscious demo (15-second pre-roll ads) - Premium Rating: 74",
+                "Fubo: 'Today Show Health Segments' + 'Good Morning America Beauty' show targeting, Health/Lifestyle Genre, Morning (7-10AM) daypart, Health & Beauty demo (30-second mid-roll ads) - Premium Rating: 76"
+              ],
+              channels: "Streaming Video",
+              platforms: ["Tubi", "Fubo", "Peacock", "Hulu", "Netflix"],
+              rationale: "Sensitive skin consumers respond to health and medical content that validates their skin concerns with professional authority."
+            }
+          ]
+        };
       } else if (transcriptsLower.includes('insurance') || transcriptsLower.includes('allstate') || brandLower.includes('insurance')) {
         // Insurance Brand Insights  
         insights = {
