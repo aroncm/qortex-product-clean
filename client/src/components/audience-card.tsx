@@ -209,10 +209,10 @@ export default function AudienceCard({
                     </div>
                     <div className="text-center">
                       <h4 className="font-medium text-sm mb-3 text-muted-foreground text-center">Premium Rating</h4>
-                      <div className={`inline-flex items-center justify-center w-16 h-16 rounded-lg text-lg font-semibold ${getPremiumRatingColor(contentRecommendation.premiumRating)}`}>
-                        {contentRecommendation.premiumRating}
+                      <div className={`inline-flex items-center justify-center w-16 h-16 rounded-lg text-lg font-semibold ${getPremiumRatingColor(contentRecommendation.premiumRating || 0)}`}>
+                        {contentRecommendation.premiumRating || "—"}
                       </div>
-                      <p className="text-xs text-muted-foreground mt-2 text-center">{getPremiumLevel(contentRecommendation.premiumRating)} - Supporting Metric</p>
+                      <p className="text-xs text-muted-foreground mt-2 text-center">{getPremiumLevel(contentRecommendation.premiumRating || 0)} - Supporting Metric</p>
                     </div>
                     <div className="text-center">
                       <h4 className="font-medium text-sm mb-3 text-center">Content Category (IAB 3.1)</h4>
@@ -228,7 +228,7 @@ export default function AudienceCard({
                     <h4 className="font-medium mb-2">Recommended Channels</h4>
                     <div className="flex flex-wrap gap-2">
                       <Badge variant="secondary" className="mb-1">
-                        Streaming Video
+                        {contentRecommendation.channels || "Streaming Video"}
                       </Badge>
                     </div>
                   </div>
@@ -236,7 +236,7 @@ export default function AudienceCard({
                   <div>
                     <h4 className="font-medium mb-2">Recommended Platforms (Top 5 by Premium Rating)</h4>
                     <div className="flex flex-wrap gap-2">
-                      {contentRecommendation.platforms.slice(0, 5).map((platform, index) => (
+                      {(contentRecommendation.platforms || []).slice(0, 5).map((platform, index) => (
                         <Badge key={index} variant="secondary" className="mb-1">
                           {platform}
                         </Badge>
