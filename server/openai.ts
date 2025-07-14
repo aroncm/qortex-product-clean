@@ -142,7 +142,7 @@ Then, create content recommendation groups that connect audiences to content pro
 - category: content category (Attractions, Automotive, Books and Literature, Business and Finance, Careers, Communication, Crime, Disasters, Education, Entertainment, Events, Family and Relationships, Fine Art, Food & Drink, Genres, Healthy Living)
 - placements: array of EXACTLY 5 specific placement recommendations with detailed targeting (MUST include Show-Level Targeting with actual show names in quotes, plus Genre, Daypart, and other targeting types) and format info. Each placement should include Premium Rating score.
 - channels: one of ["Streaming Video", "Online Video", "Social Video", "DOOH", "Audio", "Display"]
-- platforms: top 5 streaming platforms ranked by Premium Rating (Netflix, Hulu, Prime Video, ESPN+, Disney+, HBO Max, Paramount+, Apple TV+, Peacock, Discovery+)
+- platforms: top 5 streaming platforms ranked by Premium Rating (Netflix, Hulu, Prime Video, ESPN+, Disney+, HBO Max, Paramount+, Apple TV+, Peacock, Discovery+, Fubo, Tubi, Plex)
 - rationale: why this content-audience combination has this resonance score
 
 PLATFORM MATCHING RULES:
@@ -160,7 +160,10 @@ PLACEMENT EXAMPLES BY CHANNEL TYPE:
 STREAMING VIDEO (include Premium Rating and show-level targeting):
 [
   "Netflix: 'Stranger Things' + 'The Umbrella Academy' show targeting, Sci-Fi/Drama Genre, Prime Time (8-10PM) daypart, 18-34 age demo (15-second pre-roll ads) - Premium Rating: 82",
-  "Hulu: 'The Handmaid's Tale' + 'Only Murders in the Building' show targeting, Drama Series Genre, Evening (6-8PM) daypart, HH Income $75K+ (30-second mid-roll ads) - Premium Rating: 85"
+  "Hulu: 'The Handmaid's Tale' + 'Only Murders in the Building' show targeting, Drama Series Genre, Evening (6-8PM) daypart, HH Income $75K+ (30-second mid-roll ads) - Premium Rating: 85",
+  "Fubo: 'NFL RedZone' + 'Premier League Live' show targeting, Sports Genre, Weekend (1-6PM) daypart, Sports Fans demo (30-second mid-roll ads) - Premium Rating: 79",
+  "Tubi: 'Hell's Kitchen' + 'Gordon Ramsay's Road Trip' show targeting, Reality/Food Genre, Evening (7-9PM) daypart, Food Enthusiasts demo (15-second pre-roll ads) - Premium Rating: 72",
+  "Plex: 'Crackle Originals' + 'Classic Movie Collection' show targeting, Movies/Classics Genre, Late Night (9-11PM) daypart, Movie Buffs demo (30-second pre-roll ads) - Premium Rating: 68"
 ]
 
 ONLINE VIDEO (no Premium Rating, include specific URLs and channels):
@@ -201,9 +204,11 @@ CRITICAL TARGETING REQUIREMENTS:
 FOR STREAMING VIDEO CHANNEL:
 - EVERY placement MUST start with specific show names in quotes (e.g., 'The Office', 'Friends', 'Grey's Anatomy')
 - NEVER use only genre targeting - ALWAYS include actual show titles first
-- Popular shows to use: 'The Office', 'Friends', 'Stranger Things', 'The Crown', 'Bridgerton', 'Emily in Paris', 'Ozark', 'The Boys', 'Jack Ryan', 'The Marvelous Mrs. Maisel', 'Monday Night Football', 'SportsCenter', 'The Bachelor', 'Grey's Anatomy', 'This Is Us', 'The Mandalorian', 'Loki', 'WandaVision'
+- Popular shows to use: 'The Office', 'Friends', 'Stranger Things', 'The Crown', 'Bridgerton', 'Emily in Paris', 'Ozark', 'The Boys', 'Jack Ryan', 'The Marvelous Mrs. Maisel', 'Monday Night Football', 'SportsCenter', 'The Bachelor', 'Grey's Anatomy', 'This Is Us', 'The Mandalorian', 'Loki', 'WandaVision', 'NFL RedZone', 'Premier League Live', 'Hell's Kitchen', 'Gordon Ramsay's Road Trip', 'Crackle Originals', 'Classic Movie Collection', 'Fubo Sports Network', 'Tubi Originals', 'The Roku Channel Originals', 'Pluto TV Movies', 'IMDb TV Exclusives'
 - Include Premium Rating score (40-90 range) for each placement
 - Show-Level Targeting increases Premium Rating by 5-15 points vs Genre-only targeting
+- FAST Platform Premium Rating ranges: Fubo (75-85), Tubi (65-75), Plex (60-70), Roku Channel (65-75), Pluto TV (60-70)
+- Traditional Streaming Premium Rating ranges: Netflix (80-95), Hulu (75-90), Prime Video (75-90), HBO Max (80-90), Disney+ (75-85)
 
 FOR ALL OTHER CHANNELS (Online Video, Social Video, Display, Audio, DOOH):
 - Focus on platform-specific targeting (YouTube channels, Instagram influencers, website categories, etc.)
