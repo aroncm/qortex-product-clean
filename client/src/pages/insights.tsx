@@ -346,7 +346,7 @@ export default function Insights() {
           <Card className="bg-card border border-border">
             <CardContent className="p-4 text-center">
               <div className="text-2xl font-bold text-primary">{currentAudiences?.length || 0}</div>
-              <div className="text-sm text-muted-foreground">Audiences</div>
+              <div className="text-sm text-muted-foreground">Inferred Audiences</div>
             </CardContent>
           </Card>
           <Card className="bg-card border border-border">
@@ -549,7 +549,7 @@ export default function Insights() {
             className="text-lg py-3 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-md font-medium rounded-md m-1"
           >
             <Users className="w-5 h-5 mr-2" />
-            Audience Recommendations
+            Inferred Audience Recommendations
           </TabsTrigger>
           <TabsTrigger 
             value="content" 
@@ -563,7 +563,7 @@ export default function Insights() {
         <TabsContent value="audience" className="space-y-6">
           <div className="flex justify-between items-center">
             <div>
-              <h2 className="text-2xl font-semibold text-foreground">Audience Recommendations</h2>
+              <h2 className="text-2xl font-semibold text-foreground">Inferred Audience Recommendations</h2>
               {videos.length > 1 && (
                 <p className="text-sm text-muted-foreground mt-1">
                   Showing insights for: <span className="font-medium">{currentVideo?.fileName?.replace(/\.[^/.]+$/, "") || `Creative ${selectedVideoIndex + 1}`}</span>
