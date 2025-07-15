@@ -22,6 +22,8 @@ function getOpenAIClient() {
 }
 
 export async function transcribeVideo(videoFilePath: string): Promise<{ text: string, duration?: number }> {
+  console.log('[Transcribe] Starting transcription for:', videoFilePath);
+  
   // Check if file exists
   if (!fs.existsSync(videoFilePath)) {
     throw new Error(`Video file not found: ${videoFilePath}`);
@@ -35,16 +37,22 @@ export async function transcribeVideo(videoFilePath: string): Promise<{ text: st
   
   try {
     // Extract audio from video using ffmpeg
-    console.log(`Extracting audio from ${videoFilePath} to ${audioFilePath}`);
+    console.log(`[Transcribe] Extracting audio from ${videoFilePath} to ${audioFilePath}`);
+    const startExtract = Date.now();
     execSync(`ffmpeg -i "${videoFilePath}" -vn -acodec libmp3lame -ar 44100 -ac 2 "${audioFilePath}" -y`, { stdio: 'pipe' });
+    console.log(`[Transcribe] Audio extraction completed in ${Date.now() - startExtract}ms`);
     
     // Now transcribe the audio file
     const audioReadStream = fs.createReadStream(audioFilePath);
     
+    console.log('[Transcribe] Calling OpenAI Whisper API...');
+    const startTranscribe = Date.now();
     const transcription = await openai.audio.transcriptions.create({
       file: audioReadStream,
       model: "whisper-1",
     });
+    console.log(`[Transcribe] Whisper API completed in ${Date.now() - startTranscribe}ms`);
+    console.log(`[Transcribe] Transcript length: ${transcription.text.length} characters`);
     
     // Clean up the temporary audio file
     fs.unlinkSync(audioFilePath);
@@ -54,6 +62,7 @@ export async function transcribeVideo(videoFilePath: string): Promise<{ text: st
       duration: transcription.duration || 0,
     };
   } catch (error) {
+    console.error('[Transcribe] Error:', error.message);
     // Clean up temp file if it exists
     if (fs.existsSync(audioFilePath)) {
       fs.unlinkSync(audioFilePath);
@@ -133,6 +142,10 @@ export async function generateInsights(brandBrief: string, creativeSummary: stri
   audiences: any[];
   content: any[];
 }> {
+  console.log('[GenerateInsights] Starting insights generation');
+  console.log('[GenerateInsights] Brand brief length:', brandBrief.length);
+  console.log('[GenerateInsights] Creative summary length:', creativeSummary.length);
+  
   const prompt = `Analyze the BRAND_BRIEF and CREATIVE_SUMMARY to generate audience recommendations.
 
 BRAND_BRIEF: ${brandBrief}
@@ -328,6 +341,9 @@ Return response as JSON with "audiences" and "content" arrays.`;
 
   try {
     const openai = getOpenAIClient();
+    console.log('[GenerateInsights] Calling OpenAI GPT-4o API...');
+    const startTime = Date.now();
+    
     const response = await openai.chat.completions.create({
       model: "gpt-4o",
       messages: [
@@ -345,7 +361,11 @@ Return response as JSON with "audiences" and "content" arrays.`;
       temperature: 0.7,
     });
 
+    console.log(`[GenerateInsights] GPT-4o API completed in ${Date.now() - startTime}ms`);
+    
     const result = JSON.parse(response.choices[0].message.content || "{}");
+    console.log(`[GenerateInsights] Generated ${result.audiences?.length || 0} audiences and ${result.content?.length || 0} content recommendations`);
+    
     return {
       audiences: result.audiences || [],
       content: result.content || []
