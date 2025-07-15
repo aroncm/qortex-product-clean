@@ -154,7 +154,7 @@ Then, create content recommendation groups that connect audiences to content pro
 - premiumRating: calculated score (40-90) based on streaming platform premium inventory quality and targeting precision. Only include when channels = "Streaming Video"
 - contentProfiles: array of 2-4 related content profile names for this audience
 - category: content category (Attractions, Automotive, Books and Literature, Business and Finance, Careers, Communication, Crime, Disasters, Education, Entertainment, Events, Family and Relationships, Fine Art, Food & Drink, Genres, Healthy Living)
-- placements: array of EXACTLY 5 specific placement recommendations with detailed targeting (MUST include Show-Level Targeting with actual show names in quotes, plus Genre, Daypart, and other targeting types) and format info. Each placement should include Premium Rating score.
+- placements: array of EXACTLY 5 OR MORE specific placement recommendations with detailed targeting (MUST include Show-Level Targeting with actual show names in quotes, plus Genre, Daypart, and other targeting types) and format info. Each placement should include Premium Rating score. MINIMUM 5 PLACEMENTS REQUIRED - DO NOT PROVIDE FEWER THAN 5.
 - channels: one of ["Streaming Video", "Online Video", "Social Video", "DOOH", "Audio", "Display"]
 - platforms: top 5 streaming platforms ranked by Premium Rating (Netflix, Hulu, Prime Video, ESPN+, Disney+, HBO Max, Paramount+, Apple TV+, Peacock, Discovery+, Fubo, Tubi, Plex)
 - rationale: why this content-audience combination has this resonance score
@@ -171,28 +171,37 @@ PLATFORM MATCHING RULES:
 
 PLACEMENT EXAMPLES BY CHANNEL TYPE:
 
-STREAMING VIDEO (include Premium Rating and show-level targeting):
+STREAMING VIDEO (include Premium Rating and show-level targeting - MUST PROVIDE AT LEAST 5 PLACEMENTS):
 [
   "Netflix: 'Stranger Things' + 'The Umbrella Academy' show targeting, Sci-Fi/Drama Genre, Prime Time (8-10PM) daypart, 18-34 age demo (15-second pre-roll ads) - Premium Rating: 82",
   "Hulu: 'The Handmaid's Tale' + 'Only Murders in the Building' show targeting, Drama Series Genre, Evening (6-8PM) daypart, HH Income $75K+ (30-second mid-roll ads) - Premium Rating: 85",
+  "Prime Video: 'The Boys' + 'Jack Ryan' show targeting, Action/Thriller Genre, Prime Time (8-11PM) daypart, 25-45 Male demo (30-second mid-roll ads) - Premium Rating: 87",
+  "Disney+: 'The Mandalorian' + 'Loki' show targeting, Sci-Fi/Adventure Genre, Evening (7-10PM) daypart, Family/Adult demo (15-second pre-roll ads) - Premium Rating: 83",
   "Fubo: 'NFL RedZone' + 'Premier League Live' show targeting, Sports Genre, Weekend (1-6PM) daypart, Sports Fans demo (30-second mid-roll ads) - Premium Rating: 79",
   "Tubi: 'Hell's Kitchen' + 'Gordon Ramsay's Road Trip' show targeting, Reality/Food Genre, Evening (7-9PM) daypart, Food Enthusiasts demo (15-second pre-roll ads) - Premium Rating: 72",
   "Plex: 'Crackle Originals' + 'Classic Movie Collection' show targeting, Movies/Classics Genre, Late Night (9-11PM) daypart, Movie Buffs demo (30-second pre-roll ads) - Premium Rating: 68"
 ]
 
-ONLINE VIDEO (no Premium Rating, include specific URLs and channels):
+ONLINE VIDEO (no Premium Rating, include specific URLs and channels - MUST PROVIDE AT LEAST 5 PLACEMENTS):
 [
   "YouTube: https://youtube.com/@MKBHD - Marques Brownlee Tech Reviews, Technology Genre, Evening (6-8PM) daypart, 18-34 tech enthusiasts demo (15-second pre-roll ads)",
   "Website: https://techcrunch.com/video - TechCrunch Video Content, Technology Genre, Workday targeting (9AM-5PM), Tech Professionals demo (30-second in-stream video)",
   "YouTube: https://youtube.com/@BingingwithBabish - Binging with Babish Cooking Channel, Food & Drink Genre, Weekend (12-3PM) daypart, 25-45 demo (15-second pre-roll ads)",
   "Website: https://cnn.com/videos - CNN Video News Content, News Genre, Prime Time (6-9PM) daypart, News Consumers demo (15-second pre-roll ads)",
-  "YouTube: https://youtube.com/@UnboxTherapy - Unbox Therapy Product Reviews, Consumer Tech Genre, Afternoon (3-6PM) daypart, Product Researchers demo (6-second bumper ads)"
+  "YouTube: https://youtube.com/@UnboxTherapy - Unbox Therapy Product Reviews, Consumer Tech Genre, Afternoon (3-6PM) daypart, Product Researchers demo (6-second bumper ads)",
+  "Website: https://espn.com/video - ESPN Sports Video Content, Sports Genre, Evening (7-10PM) daypart, Sports Fans demo (15-second pre-roll ads)",
+  "YouTube: https://youtube.com/@MrBeast - MrBeast Entertainment Content, Entertainment Genre, Prime Time (8-10PM) daypart, 13-25 demo (15-second pre-roll ads)"
 ]
 
-SOCIAL VIDEO (no Premium Rating):
+SOCIAL VIDEO (no Premium Rating - MUST PROVIDE AT LEAST 5 PLACEMENTS):
 [
   "Instagram Stories: Lifestyle influencers, Fashion/Beauty Genre, Mobile-first, 18-34 Female demo (15-second vertical video)",
-  "TikTok: Comedy creators, Entertainment Genre, Prime Time (7-9PM), Gen Z demo (9-second native video)"
+  "TikTok: Comedy creators, Entertainment Genre, Prime Time (7-9PM), Gen Z demo (9-second native video)",
+  "Instagram Reels: Beauty creators, Skincare Genre, Afternoon (2-5PM), 18-35 Beauty Enthusiasts demo (15-second vertical video)",
+  "Facebook Video: Lifestyle pages, Home/Family Genre, Evening (6-8PM), 25-45 Parents demo (30-second square video)",
+  "YouTube Shorts: Tutorial creators, How-to Genre, Weekend (10AM-2PM), 16-35 DIY Enthusiasts demo (15-second vertical video)",
+  "Snapchat: Brand partnerships, Youth Genre, After School (3-6PM), 13-24 Students demo (10-second full-screen video)",
+  "Pinterest Video: Inspiration content, Home Decor Genre, Weekend browsing (11AM-3PM), 25-45 Female demo (15-second vertical video)"
 ]
 
 DISPLAY (no Premium Rating):
@@ -248,6 +257,8 @@ You MUST generate content recommendations across ALL channels. This is not optio
 
 CRITICAL: If you do not include Online Video and Social Video channels, the analysis will fail.
 
+**MANDATORY PLACEMENT REQUIREMENT**: EVERY content recommendation MUST include AT LEAST 5 placement recommendations in the placements array. This is non-negotiable. Providing fewer than 5 placements per audience will result in analysis failure.
+
 REQUIRED EXAMPLE OUTPUT FORMAT:
 {
   "audiences": [...],
@@ -257,19 +268,37 @@ REQUIRED EXAMPLE OUTPUT FORMAT:
       "resonanceScore": 85,
       "premiumRating": 88,
       "channels": "Streaming Video",
-      "placements": ["Netflix: 'Show Name' + 'Show Name' show targeting..."]
+      "placements": [
+        "Netflix: 'Show Name' + 'Show Name' show targeting...",
+        "Hulu: 'Show Name' + 'Show Name' show targeting...",
+        "Prime Video: 'Show Name' + 'Show Name' show targeting...",
+        "Disney+: 'Show Name' + 'Show Name' show targeting...",
+        "Fubo: 'Show Name' + 'Show Name' show targeting..."
+      ]
     },
     {
       "audienceName": "Audience 2", 
       "resonanceScore": 90,
       "channels": "Online Video",
-      "placements": ["YouTube: https://youtube.com/@MKBHD - Tech Reviews..."]
+      "placements": [
+        "YouTube: https://youtube.com/@MKBHD - Tech Reviews...",
+        "Website: https://techcrunch.com/video - Tech Content...",
+        "YouTube: https://youtube.com/@UnboxTherapy - Product Reviews...",
+        "Website: https://cnn.com/videos - News Content...",
+        "YouTube: https://youtube.com/@BingingwithBabish - Cooking Content..."
+      ]
     },
     {
       "audienceName": "Audience 3",
       "resonanceScore": 88,
       "channels": "Social Video", 
-      "placements": ["Instagram Stories: Finance influencers..."]
+      "placements": [
+        "Instagram Stories: Beauty influencers...",
+        "TikTok: Comedy creators...",
+        "Instagram Reels: Lifestyle creators...",
+        "Facebook Video: Family pages...",
+        "YouTube Shorts: Tutorial creators..."
+      ]
     }
   ]
 }
