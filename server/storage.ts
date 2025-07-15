@@ -119,11 +119,26 @@ export class DatabaseStorage implements IStorage {
 
   async createInsight(insight: InsertInsight): Promise<Insight> {
     const id = `insight_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
-    const [newInsight] = await db
-      .insert(insights)
-      .values({ ...insight, id })
-      .returning();
-    return newInsight;
+    try {
+      console.log('Creating insight with:', JSON.stringify({
+        id,
+        campaignId: insight.campaignId,
+        audienceCount: insight.audiences?.length,
+        contentCount: insight.content?.length
+      }));
+      
+      const [newInsight] = await db
+        .insert(insights)
+        .values({ ...insight, id })
+        .returning();
+      
+      console.log('Insight created successfully:', id);
+      return newInsight;
+    } catch (error) {
+      console.error('Database insert failed:', error);
+      console.error('Insight data:', JSON.stringify(insight, null, 2));
+      throw error;
+    }
   }
 
   async updateInsight(campaignId: string, insight: Partial<InsertInsight>): Promise<Insight> {
