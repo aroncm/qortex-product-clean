@@ -276,38 +276,50 @@ REQUIRED EXAMPLE OUTPUT FORMAT:
       "audienceName": "Audience 1",
       "resonanceScore": 85,
       "premiumRating": 88,
+      "contentProfiles": ["Content Type 1", "Content Type 2"],
+      "category": "Style & Fashion",
       "channels": "Streaming Video",
+      "platforms": ["Netflix", "Hulu", "Prime Video", "Disney+", "Fubo"],
       "placements": [
         "Netflix: 'Show Name' + 'Show Name' show targeting...",
         "Hulu: 'Show Name' + 'Show Name' show targeting...",
         "Prime Video: 'Show Name' + 'Show Name' show targeting...",
         "Disney+: 'Show Name' + 'Show Name' show targeting...",
         "Fubo: 'Show Name' + 'Show Name' show targeting..."
-      ]
+      ],
+      "rationale": "Reasoning for this recommendation"
     },
     {
       "audienceName": "Audience 2", 
       "resonanceScore": 90,
+      "contentProfiles": ["Content Type 1", "Content Type 2"],
+      "category": "Technology & Computing",
       "channels": "Online Video",
+      "platforms": ["YouTube", "TechCrunch", "CNN", "ESPN", "Bloomberg"],
       "placements": [
         "YouTube: https://youtube.com/@MKBHD - Tech Reviews...",
         "Website: https://techcrunch.com/video - Tech Content...",
         "YouTube: https://youtube.com/@UnboxTherapy - Product Reviews...",
         "Website: https://cnn.com/videos - News Content...",
         "YouTube: https://youtube.com/@BingingwithBabish - Cooking Content..."
-      ]
+      ],
+      "rationale": "Reasoning for this recommendation"
     },
     {
       "audienceName": "Audience 3",
       "resonanceScore": 88,
-      "channels": "Social Video", 
+      "contentProfiles": ["Content Type 1", "Content Type 2"],
+      "category": "Style & Fashion",
+      "channels": "Social Video",
+      "platforms": ["Instagram", "TikTok", "Facebook", "YouTube Shorts", "Snapchat"],
       "placements": [
         "Instagram Stories: Beauty influencers...",
         "TikTok: Comedy creators...",
         "Instagram Reels: Lifestyle creators...",
         "Facebook Video: Family pages...",
         "YouTube Shorts: Tutorial creators..."
-      ]
+      ],
+      "rationale": "Reasoning for this recommendation"
     }
   ]
 }

@@ -634,21 +634,37 @@ async function processInsights(campaignId: string, campaign: any, broadcastProgr
       console.log('- Content count before filter:', insights.content.length);
       console.log('- Content count after filter:', filteredContent.length);
       
+      // Log first audience to check format
+      if (insights.audiences.length > 0) {
+        console.log('First audience format:', JSON.stringify(insights.audiences[0], null, 2));
+      }
+      
+      // Log first content to check format
+      if (filteredContent.length > 0) {
+        console.log('First content format:', JSON.stringify(filteredContent[0], null, 2));
+      }
+      
       // Log any content items missing required fields
       const invalidContent = filteredContent.filter((item: any) => !item.category);
       if (invalidContent.length > 0) {
-        console.error('Content items missing category:', invalidContent);
+        console.error('Content items missing category:', JSON.stringify(invalidContent, null, 2));
       }
       
-      await storage.createInsight({
+      const insightData = {
         campaignId,
         audiences: insights.audiences,
         content: filteredContent
-      });
+      };
+      
+      console.log('Creating insight with campaignId:', campaignId);
+      await storage.createInsight(insightData);
       
       console.log('Insights saved successfully');
     } catch (saveError) {
       console.error('Failed to save insights:', saveError);
+      console.error('Error type:', saveError.constructor.name);
+      console.error('Error message:', saveError.message);
+      console.error('Error stack:', saveError.stack);
       console.error('Audiences sample:', JSON.stringify(insights.audiences[0], null, 2));
       console.error('Content sample:', JSON.stringify(filteredContent[0], null, 2));
       throw saveError;
