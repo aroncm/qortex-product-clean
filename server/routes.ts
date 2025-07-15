@@ -636,7 +636,7 @@ async function processInsights(campaignId: string, campaign: any, broadcastProgr
     let insights;
     try {
       const timeoutPromise = new Promise((_, reject) => 
-        setTimeout(() => reject(new Error('Insights generation timeout')), 1000)
+        setTimeout(() => reject(new Error('Insights generation timeout')), 60000)
       );
       
       insights = await Promise.race([

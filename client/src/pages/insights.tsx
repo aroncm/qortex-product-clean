@@ -491,7 +491,9 @@ export default function Insights() {
                     }
                   }}
                 >
-                  <source src="data:video/mp4;base64," type="video/mp4" />
+                  {currentVideo?.url && (
+                    <source src={currentVideo.url} type="video/mp4" />
+                  )}
                   Your browser does not support the video tag.
                 </video>
                 
@@ -499,18 +501,27 @@ export default function Insights() {
                 <div 
                   className={`brand-overlay absolute inset-0 ${getBrandGradient(campaign?.advertiser || '')} flex flex-col items-center justify-center text-white transition-all duration-500 cursor-pointer hover:bg-opacity-90`}
                   onClick={(e) => {
-                    e.currentTarget.style.opacity = '0';
+                    const overlay = e.currentTarget;
+                    if (!overlay) return;
+                    
+                    overlay.style.opacity = '0';
                     setTimeout(() => {
-                      e.currentTarget.style.display = 'none';
+                      overlay.style.display = 'none';
                     }, 500);
+                    
                     // Start a simple progress simulation
-                    const progressBar = document.createElement('div');
-                    progressBar.className = 'absolute bottom-0 left-0 h-1 bg-white transition-all duration-[30s] ease-linear';
-                    progressBar.style.width = '0%';
-                    e.currentTarget.parentElement?.appendChild(progressBar);
-                    setTimeout(() => {
-                      progressBar.style.width = '100%';
-                    }, 100);
+                    const parentElement = overlay.parentElement;
+                    if (parentElement) {
+                      const progressBar = document.createElement('div');
+                      progressBar.className = 'absolute bottom-0 left-0 h-1 bg-white transition-all duration-[30s] ease-linear';
+                      progressBar.style.width = '0%';
+                      parentElement.appendChild(progressBar);
+                      setTimeout(() => {
+                        if (progressBar.style) {
+                          progressBar.style.width = '100%';
+                        }
+                      }, 100);
+                    }
                   }}
                 >
                   <div className="text-center mb-3">
