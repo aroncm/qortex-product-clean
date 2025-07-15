@@ -628,11 +628,31 @@ async function processInsights(campaignId: string, campaign: any, broadcastProgr
     console.log(`Applied resonance threshold of ${RESONANCE_THRESHOLD}: ${insights.content.length} -> ${filteredContent.length} content recommendations`);
 
     // Save insights
-    await storage.createInsight({
-      campaignId,
-      audiences: insights.audiences,
-      content: filteredContent
-    });
+    try {
+      console.log('Attempting to save insights:');
+      console.log('- Audiences count:', insights.audiences.length);
+      console.log('- Content count before filter:', insights.content.length);
+      console.log('- Content count after filter:', filteredContent.length);
+      
+      // Log any content items missing required fields
+      const invalidContent = filteredContent.filter((item: any) => !item.category);
+      if (invalidContent.length > 0) {
+        console.error('Content items missing category:', invalidContent);
+      }
+      
+      await storage.createInsight({
+        campaignId,
+        audiences: insights.audiences,
+        content: filteredContent
+      });
+      
+      console.log('Insights saved successfully');
+    } catch (saveError) {
+      console.error('Failed to save insights:', saveError);
+      console.error('Audiences sample:', JSON.stringify(insights.audiences[0], null, 2));
+      console.error('Content sample:', JSON.stringify(filteredContent[0], null, 2));
+      throw saveError;
+    }
 
     broadcastProgress(campaignId, {
       step: "complete",
