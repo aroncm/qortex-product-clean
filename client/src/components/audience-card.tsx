@@ -199,7 +199,7 @@ export default function AudienceCard({
               </DialogHeader>
               <ScrollArea className="max-h-[500px] pr-4">
                 <div className="space-y-4">
-                  <div className="grid grid-cols-3 gap-6">
+                  <div className={`grid gap-6 ${contentRecommendation.channels === "Streaming Video" ? "grid-cols-3" : "grid-cols-2"}`}>
                     <div className="text-center">
                       <h4 className="font-bold text-lg mb-3 text-foreground text-center">RESONANCE SCORE</h4>
                       <div className={`inline-flex items-center justify-center w-24 h-24 rounded-2xl text-3xl font-black shadow-lg border-4 border-white/30 ${getResonanceColor(contentRecommendation.resonanceScore)}`}>
@@ -207,13 +207,15 @@ export default function AudienceCard({
                       </div>
                       <p className="text-sm text-muted-foreground mt-2 font-medium text-center">{getResonanceLevel(contentRecommendation.resonanceScore)} - Primary Targeting Metric</p>
                     </div>
-                    <div className="text-center">
-                      <h4 className="font-medium text-sm mb-3 text-muted-foreground text-center">Premium Rating</h4>
-                      <div className={`inline-flex items-center justify-center w-16 h-16 rounded-lg text-lg font-semibold ${getPremiumRatingColor(contentRecommendation.premiumRating || 0)}`}>
-                        {contentRecommendation.premiumRating || "—"}
+                    {contentRecommendation.channels === "Streaming Video" && (
+                      <div className="text-center">
+                        <h4 className="font-medium text-sm mb-3 text-muted-foreground text-center">Premium Rating</h4>
+                        <div className={`inline-flex items-center justify-center w-16 h-16 rounded-lg text-lg font-semibold ${getPremiumRatingColor(contentRecommendation.premiumRating || 0)}`}>
+                          {contentRecommendation.premiumRating || "—"}
+                        </div>
+                        <p className="text-xs text-muted-foreground mt-2 text-center">{getPremiumLevel(contentRecommendation.premiumRating || 0)} - Supporting Metric</p>
                       </div>
-                      <p className="text-xs text-muted-foreground mt-2 text-center">{getPremiumLevel(contentRecommendation.premiumRating || 0)} - Supporting Metric</p>
-                    </div>
+                    )}
                     <div className="text-center">
                       <h4 className="font-medium text-sm mb-3 text-center">Content Category (IAB 3.1)</h4>
                       <div className="flex justify-center">
@@ -234,7 +236,9 @@ export default function AudienceCard({
                   </div>
                   
                   <div>
-                    <h4 className="font-medium mb-2">Recommended Platforms (Top 5 by Premium Rating)</h4>
+                    <h4 className="font-medium mb-2">
+                      Recommended Platforms {contentRecommendation.channels === "Streaming Video" ? "(Top 5 by Premium Rating)" : "(Top 5 by Relevance)"}
+                    </h4>
                     <div className="flex flex-wrap gap-2">
                       {(contentRecommendation.platforms || []).slice(0, 5).map((platform, index) => (
                         <Badge key={index} variant="secondary" className="mb-1">
