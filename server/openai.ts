@@ -139,17 +139,17 @@ BRAND_BRIEF: ${brandBrief}
 CREATIVE_SUMMARY: ${creativeSummary}
 
 REQUIREMENTS:
-1. Generate 6-8 audience archetypes with: name, rationale, demographics object (age, interests, behavior), matchLevel ("High/Medium/Low Match"), icon
+1. Generate 6-8 audience archetypes with: name, rationale, demographics object (age, interests, behavior), matchLevel (MUST BE EXACTLY "High Match", "Medium Match", or "Low Match"), icon
 2. Generate 6 content recommendations (2 per channel type) with resonance scores ≥70
 
 CRITICAL: Each content recommendation MUST have EXACTLY 5 placement recommendations in the placements array.
 
-CONTENT STRUCTURE:
+CONTENT STRUCTURE (ALL FIELDS ARE REQUIRED):
 - audienceName: target audience name
 - resonanceScore: 70-95 (alignment score)
 - premiumRating: 40-90 (ONLY for Streaming Video)
 - contentProfiles: 2-4 content types
-- category: IAB category
+- category: REQUIRED - IAB 3.1 Content Category (MUST be one of: Attractions, Automotive, Books and Literature, Business and Finance, Careers, Communication, Crime, Disasters, Education, Entertainment, Events, Family and Relationships, Fine Art, Food & Drink, Genres, Healthy Living)
 - placements: EXACTLY 5 placement strings (see format below)
 - channels: "Streaming Video" OR "Online Video" OR "Social Video"
 - platforms: 5 platforms relevant to channel
