@@ -133,31 +133,40 @@ export async function generateInsights(brandBrief: string, creativeSummary: stri
   audiences: any[];
   content: any[];
 }> {
-  const prompt = `Given the following BRAND_BRIEF and CREATIVE_SUMMARY, analyze and return audience-driven content recommendations with resonance scores.
+  const prompt = `Analyze the BRAND_BRIEF and CREATIVE_SUMMARY to generate audience recommendations.
 
-BRAND_BRIEF:
-${brandBrief}
+BRAND_BRIEF: ${brandBrief}
+CREATIVE_SUMMARY: ${creativeSummary}
 
-CREATIVE_SUMMARY:
-${creativeSummary}
+REQUIREMENTS:
+1. Generate 6-8 audience archetypes with: name, rationale, demographics object (age, interests, behavior), matchLevel ("High/Medium/Low Match"), icon
+2. Generate 6 content recommendations (2 per channel type) with resonance scores ≥70
 
-First, identify 6-8 audience archetypes that are SIMILAR to but NOT exactly the same as those mentioned in the brand brief. Base these on creative elements and implied audiences. For each audience archetype, provide:
-- name: descriptive name (should be distinct from brand brief audiences)
-- rationale: why this audience is relevant based on creative analysis
-- demographics: key demographic info as object with age, interests, behavior
-- matchLevel: "High Match", "Medium Match", or "Low Match"
-- icon: icon name (user-graduate, wallet, car, shield, etc.)
+CRITICAL: Each content recommendation MUST have EXACTLY 5 placement recommendations in the placements array.
 
-Then, create content recommendation groups that connect audiences to content profiles through RESONANCE SCORES and PREMIUM RATINGS. Each group should have:
-- audienceName: which audience this content targets
-- resonanceScore: calculated score (60-95) based on creative-audience alignment. Only include audiences with scores 70 or above.
-- premiumRating: calculated score (40-90) based on streaming platform premium inventory quality and targeting precision. Only include when channels = "Streaming Video"
-- contentProfiles: array of 2-4 related content profile names for this audience
-- category: content category (Attractions, Automotive, Books and Literature, Business and Finance, Careers, Communication, Crime, Disasters, Education, Entertainment, Events, Family and Relationships, Fine Art, Food & Drink, Genres, Healthy Living)
-- placements: array of EXACTLY 5 OR MORE specific placement recommendations with detailed targeting (MUST include Show-Level Targeting with actual show names in quotes, plus Genre, Daypart, and other targeting types) and format info. Each placement should include Premium Rating score. MINIMUM 5 PLACEMENTS REQUIRED - DO NOT PROVIDE FEWER THAN 5.
-- channels: one of ["Streaming Video", "Online Video", "Social Video", "DOOH", "Audio", "Display"]
-- platforms: top 5 streaming platforms ranked by Premium Rating (Netflix, Hulu, Prime Video, ESPN+, Disney+, HBO Max, Paramount+, Apple TV+, Peacock, Discovery+, Fubo, Tubi, Plex)
-- rationale: why this content-audience combination has this resonance score
+CONTENT STRUCTURE:
+- audienceName: target audience name
+- resonanceScore: 70-95 (alignment score)
+- premiumRating: 40-90 (ONLY for Streaming Video)
+- contentProfiles: 2-4 content types
+- category: IAB category
+- placements: EXACTLY 5 placement strings (see format below)
+- channels: "Streaming Video" OR "Online Video" OR "Social Video"
+- platforms: 5 platforms relevant to channel
+- rationale: reasoning
+
+PLACEMENT FORMATS (MUST PROVIDE EXACTLY 5 PER AUDIENCE):
+
+Streaming Video (include Premium Rating):
+"Netflix: 'Stranger Things' + 'The Crown' show targeting, Drama Genre, Prime Time (8-10PM), 18-34 demo (15s pre-roll) - Premium Rating: 85"
+
+Online Video (no Premium Rating):
+"YouTube: https://youtube.com/@MKBHD - Tech Reviews, Technology Genre, Evening (6-8PM), Tech Enthusiasts (15s pre-roll)"
+
+Social Video (no Premium Rating):
+"Instagram Reels: Beauty creators, Skincare Genre, Afternoon (2-5PM), 18-35 Beauty demo (15s vertical)"
+
+DISTRIBUTION: 2 Streaming Video + 2 Online Video + 2 Social Video entries
 
 PLATFORM MATCHING RULES:
 - For web display/open web: The Trade Desk, Google DV360, Amazon DSP

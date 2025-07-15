@@ -599,7 +599,7 @@ async function processInsights(campaignId: string, campaign: any, broadcastProgr
     let insights;
     try {
       const timeoutPromise = new Promise((_, reject) => 
-        setTimeout(() => reject(new Error('Insights generation timeout')), 60000)
+        setTimeout(() => reject(new Error('Insights generation timeout')), 120000) // Increased to 120 seconds for complex 5+ placement requirements
       );
       
       insights = await Promise.race([
