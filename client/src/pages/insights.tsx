@@ -504,13 +504,26 @@ export default function Insights() {
                     const overlay = e.currentTarget;
                     if (!overlay) return;
                     
+                    // Find the video element and play it
+                    const parentElement = overlay.parentElement;
+                    const videoElement = parentElement?.querySelector('video') as HTMLVideoElement;
+                    
+                    // Hide overlay
                     overlay.style.opacity = '0';
                     setTimeout(() => {
                       overlay.style.display = 'none';
                     }, 500);
                     
+                    // Start video playback
+                    if (videoElement) {
+                      videoElement.play().catch((error) => {
+                        console.log('Video playback failed:', error);
+                        // If autoplay fails, just show the video controls
+                        videoElement.controls = true;
+                      });
+                    }
+                    
                     // Start a simple progress simulation
-                    const parentElement = overlay.parentElement;
                     if (parentElement) {
                       const progressBar = document.createElement('div');
                       progressBar.className = 'absolute bottom-0 left-0 h-1 bg-white transition-all duration-[30s] ease-linear';
