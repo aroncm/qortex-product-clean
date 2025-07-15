@@ -95,7 +95,8 @@ export default function ContentRecommendationsTable({
     return "Low";
   };
 
-  const getCategoryColor = (category: string) => {
+  const getCategoryColor = (category: string | undefined) => {
+    if (!category) return "bg-gray-500 text-white border-gray-500";
     switch (category.toLowerCase()) {
       case "attractions":
         return "bg-purple-500 text-white border-purple-500";

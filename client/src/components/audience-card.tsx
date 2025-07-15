@@ -175,6 +175,15 @@ export default function AudienceCard({
             <h4 className="text-sm font-semibold text-muted-foreground mb-2 uppercase tracking-wide">Demographics</h4>
             <p className="text-sm text-foreground leading-relaxed line-clamp-3">{formatDemographics(demographics)}</p>
           </div>
+          
+          {contentRecommendation?.category && (
+            <div>
+              <h4 className="text-sm font-semibold text-muted-foreground mb-2 uppercase tracking-wide">Content Category (IAB 3.1)</h4>
+              <Badge className={`${getCategoryColor(contentRecommendation.category)} h-8 px-3`}>
+                {contentRecommendation.category}
+              </Badge>
+            </div>
+          )}
         </div>
 
         {/* Buttons section - always same height for alignment */}
