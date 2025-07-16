@@ -526,7 +526,8 @@ export default function Insights() {
                     // Start a simple progress simulation
                     if (parentElement) {
                       const progressBar = document.createElement('div');
-                      progressBar.className = 'absolute bottom-0 left-0 h-1 bg-white transition-all duration-[30s] ease-linear';
+                      progressBar.className = 'absolute bottom-0 left-0 h-1 bg-white';
+                      progressBar.style.transition = 'width 30s ease-linear';
                       progressBar.style.width = '0%';
                       parentElement.appendChild(progressBar);
                       setTimeout(() => {
