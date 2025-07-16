@@ -75,17 +75,29 @@ AVIIG is an enterprise-grade web application that analyzes video content and bra
 - Vite dev server with HMR for frontend
 - tsx for TypeScript execution in development
 - Replit cartographer plugin for enhanced development experience
+- Auto-restart on file changes via Replit workflows
 
-### Production Build
-- Frontend: Vite build to static assets
-- Backend: ESBuild bundle to single Node.js file
-- Database: Drizzle migrations for schema deployment
-- Environment: Replit deployments for hosting
+### Production Deployment (via Replit Deployments)
+- **Build Process**: 
+  - Frontend: Vite build to optimized static assets
+  - Backend: ESBuild bundle to single Node.js file
+  - Runs `npm run build` automatically
+- **Runtime**:
+  - Production server via `npm run start`
+  - NODE_ENV=production for optimized performance
+  - Autoscale deployment type for traffic handling
+  - Automatic SSL/TLS termination
+  - Health checks and auto-restart on crashes
+- **To Deploy**:
+  - Click the "Deploy" button in Replit
+  - System handles build, deployment, and hosting
+  - Available at `your-app.replit.app` domain
 
 ### Environment Variables
-- `DATABASE_URL`: Neon PostgreSQL connection string
-- `OPENAI_API_KEY`: OpenAI API authentication
-- `NODE_ENV`: Environment configuration
+- `DATABASE_URL`: Neon PostgreSQL connection string (auto-configured)
+- `OPENAI_API_KEY`: OpenAI API authentication (user-provided)
+- `NODE_ENV`: Environment configuration (auto-set by deployment)
+- `PORT`: Server port (auto-configured by Replit)
 
 ## Changelog
 
