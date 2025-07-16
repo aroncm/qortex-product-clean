@@ -138,9 +138,10 @@ export default function FileUpload({ campaignId, uploadedFiles, onFilesChange }:
         });
       }
     } catch (error) {
+      console.error('Upload error:', error);
       toast({
         title: "Upload failed",
-        description: "Failed to upload video files.",
+        description: error.message || "Failed to upload video files.",
         variant: "destructive",
       });
     } finally {
