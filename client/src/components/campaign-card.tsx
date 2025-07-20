@@ -26,9 +26,15 @@ interface CampaignCardProps {
     objective: string;
     budget: string;
     updatedAt: string;
+    flightStart: string;
+    flightEnd: string;
     insights?: {
       id: string;
     };
+    videos?: Array<{
+      id: string;
+      fileName: string;
+    }>;
   };
 }
 
@@ -136,11 +142,22 @@ export default function CampaignCard({ campaign }: CampaignCardProps) {
           </DropdownMenu>
         </div>
       </CardHeader>
-      <CardContent>
-        <p className="text-sm text-muted-foreground mb-3">
-          {campaign.objective} • ${parseFloat(campaign.budget).toLocaleString()}
+      <CardContent className="space-y-2">
+        {campaign.videos && campaign.videos.length > 0 && (
+          <p className="text-sm">
+            <span className="text-muted-foreground">Creative: </span>
+            <span className="text-foreground">{campaign.videos[0].fileName.replace(/\.[^/.]+$/, "")}</span>
+          </p>
+        )}
+        <p className="text-sm">
+          <span className="text-muted-foreground">Flight: </span>
+          <span className="text-foreground">
+            {dayjs(campaign.flightStart).format('MMM D, YYYY')} - {dayjs(campaign.flightEnd).format('MMM D, YYYY')}
+          </span>
         </p>
-        <Badge variant={statusVariant as any}>{status}</Badge>
+        <div className="pt-2">
+          <Badge variant={statusVariant as any}>{status}</Badge>
+        </div>
       </CardContent>
       <CardFooter className="text-xs text-muted-foreground">
         Updated {dayjs(campaign.updatedAt).fromNow()}

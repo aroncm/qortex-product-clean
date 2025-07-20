@@ -132,13 +132,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
           .slice(0, 10);
       }
       
-      // Include insights relationship to check completion status
+      // Include insights relationship and videos to check completion status
       const campaignsWithInsights = await Promise.all(
         userCampaigns.map(async (campaign) => {
           const insights = await storage.getInsight(campaign.id);
+          const videos = await storage.getCreativeAssetsByCampaign(campaign.id);
           return {
             ...campaign,
-            insights: insights ? { id: insights.id } : null
+            insights: insights ? { id: insights.id } : null,
+            videos: videos || []
           };
         })
       );
