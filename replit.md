@@ -101,6 +101,16 @@ AVIIG is an enterprise-grade web application that analyzes video content and bra
 
 ## Changelog
 
+- July 20, 2025: **Campaigns Dashboard Implementation**
+  - Added comprehensive campaigns dashboard at /dashboard route
+  - Implemented campaign cards showing status (Draft/Done), budget, and last updated time
+  - Created API endpoints for listing user campaigns, duplicating, and deleting campaigns
+  - Added "My Campaigns" navigation link in header for quick access
+  - Integrated campaign insights status checking to show completion state
+  - Added summary statistics showing total campaigns, active campaigns, and total budget
+  - Implemented campaign actions: Open/View Insights, Duplicate, Delete with confirmations
+  - Dashboard fully integrated with authentication system for campaign ownership
+  - Used dayjs for relative time display ("Updated 2 hours ago")
 - July 20, 2025: **Secure User Authentication Implementation**
   - Added complete authentication system with email/password login and JWT tokens
   - Implemented role-based access control (USER/ADMIN roles) with campaign ownership

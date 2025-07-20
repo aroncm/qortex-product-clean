@@ -10,6 +10,7 @@ import Insights from "@/pages/insights";
 import Activation from "@/pages/activation";
 import LoginPage from "@/pages/login";
 import SignupPage from "@/pages/signup";
+import Dashboard from "@/pages/dashboard";
 import NotFound from "@/pages/not-found";
 import { useAuth } from "@/lib/auth";
 import { useEffect } from "react";
@@ -41,6 +42,9 @@ function Router() {
       <Route path="/signup" component={SignupPage} />
       <Route path="/">
         {() => <ProtectedRoute component={Planning} />}
+      </Route>
+      <Route path="/dashboard">
+        {() => <ProtectedRoute component={Dashboard} />}
       </Route>
       <Route path="/analysis/:campaignId">
         {(params) => <ProtectedRoute component={Analysis} campaignId={params.campaignId} />}

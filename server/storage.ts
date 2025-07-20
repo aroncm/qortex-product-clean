@@ -14,6 +14,7 @@ export interface IStorage {
   createCampaign(campaign: InsertCampaign): Promise<Campaign>;
   updateCampaign(id: string, campaign: Partial<InsertCampaign>): Promise<Campaign>;
   getCampaignsByUser(userId: string): Promise<Campaign[]>;
+  deleteCampaign(id: string): Promise<void>;
   
   // Creative Asset methods
   getCreativeAsset(id: string): Promise<CreativeAsset | undefined>;
@@ -26,6 +27,7 @@ export interface IStorage {
   getInsight(campaignId: string): Promise<Insight | undefined>;
   createInsight(insight: InsertInsight): Promise<Insight>;
   updateInsight(campaignId: string, insight: Partial<InsertInsight>): Promise<Insight>;
+  deleteInsight(campaignId: string): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -151,8 +153,16 @@ export class DatabaseStorage implements IStorage {
     return updatedInsight;
   }
 
+  async deleteInsight(campaignId: string): Promise<void> {
+    await db.delete(insights).where(eq(insights.campaignId, campaignId));
+  }
+
   async getCampaignsByUser(userId: string): Promise<Campaign[]> {
     return await db.select().from(campaigns).where(eq(campaigns.userId, userId));
+  }
+
+  async deleteCampaign(id: string): Promise<void> {
+    await db.delete(campaigns).where(eq(campaigns.id, id));
   }
 }
 

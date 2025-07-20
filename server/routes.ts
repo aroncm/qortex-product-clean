@@ -123,10 +123,81 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/campaigns", authenticate, async (req: AuthRequest, res) => {
     try {
       const userCampaigns = await storage.getCampaignsByUser(req.user!.id);
-      res.json(userCampaigns);
+      // Include insights relationship to check completion status
+      const campaignsWithInsights = await Promise.all(
+        userCampaigns.map(async (campaign) => {
+          const insights = await storage.getInsight(campaign.id);
+          return {
+            ...campaign,
+            insights: insights ? { id: insights.id } : null
+          };
+        })
+      );
+      res.json(campaignsWithInsights);
     } catch (error) {
       console.error("Failed to fetch campaigns:", error);
       res.status(500).json({ message: "Failed to fetch campaigns" });
+    }
+  });
+
+  // Duplicate campaign
+  app.post("/api/campaigns/:id/duplicate", authenticate, async (req: AuthRequest, res) => {
+    try {
+      const campaignId = req.params.id;
+      
+      // Check access permissions
+      const hasAccess = await canAccessCampaign(req.user!.id, campaignId);
+      if (!hasAccess) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+
+      // Get original campaign
+      const original = await storage.getCampaign(campaignId);
+      if (!original) {
+        return res.status(404).json({ message: "Campaign not found" });
+      }
+
+      // Create duplicate
+      const duplicate = await storage.createCampaign({
+        ...original,
+        name: `${original.name} (copy)`,
+        userId: req.user!.id,
+      });
+
+      res.json({ id: duplicate.id });
+    } catch (error) {
+      console.error("Failed to duplicate campaign:", error);
+      res.status(500).json({ message: "Failed to duplicate campaign" });
+    }
+  });
+
+  // Delete campaign
+  app.delete("/api/campaigns/:id", authenticate, async (req: AuthRequest, res) => {
+    try {
+      const campaignId = req.params.id;
+      
+      // Check access permissions
+      const hasAccess = await canAccessCampaign(req.user!.id, campaignId);
+      if (!hasAccess) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+
+      // Delete associated data first
+      await storage.deleteInsight(campaignId);
+      const campaign = await storage.getCampaignWithAssets(campaignId);
+      if (campaign?.videos) {
+        for (const video of campaign.videos) {
+          await storage.deleteCreativeAsset(video.id);
+        }
+      }
+
+      // Delete campaign
+      await storage.deleteCampaign(campaignId);
+      
+      res.status(204).end();
+    } catch (error) {
+      console.error("Failed to delete campaign:", error);
+      res.status(500).json({ message: "Failed to delete campaign" });
     }
   });
 

@@ -1,0 +1,170 @@
+BEGIN MY-CAMPAIGNS DASHBOARD PROMPT
+────────────────────────────────────────────────────────────────
+ℹ PREREQS
+• Auth.js already running.
+• Prisma, Postgres (Neon) connected via DATABASE_URL.
+• React-Query & shadcn/ui set up.
+
+────────────────────────────────────────────────────────────────
+STEP 1 – PRISMA INDEX
+1. Open prisma/schema.prisma → in model Campaign add:
+   @@index([userId, updatedAt])
+2. Run:
+   npx prisma migrate dev --name cmp_user_idx
+   npx prisma generate
+
+────────────────────────────────────────────────────────────────
+STEP 2 – API ROUTES
+• mkdir -p src/pages/api/campaigns/[id]
+• Create src/pages/api/campaigns/index.ts
+————————————————
+// GET list for signed-in user
+import { prisma } from "@/server/db";
+import { getServerSession } from "next-auth/next";
+import { authOptions } from "@/pages/api/auth/[...nextauth]";
+export default async function handler(req,res){
+  const s = await getServerSession(req,res,authOptions);
+  if(!s) return res.status(401).end();
+  if(req.method!=="GET") return res.status(405).end();
+  const data = await prisma.campaign.findMany({
+    where:{ userId:s.user.id },
+    orderBy:{ updatedAt:"desc" },
+    include:{ insights:{ select:{ id:true } } }
+  });
+  res.json(data);
+}
+————————————————
+• Create src/pages/api/campaigns/[id]/duplicate.ts
+————————————————
+import { prisma } from "@/server/db";
+import { getServerSession } from "next-auth/next";
+import { authOptions } from "@/pages/api/auth/[...nextauth]";
+export default async function handler(req,res){
+  const s = await getServerSession(req,res,authOptions);
+  if(!s) return res.status(401).end();
+  if(req.method!=="POST") return res.status(405).end();
+  const { id } = req.query;
+  const old = await prisma.campaign.findUnique({ where:{ id:String(id) }});
+  if(!old || (old.userId!==s.user.id && s.user.role!=="ADMIN")) return res.status(403).end();
+  const dup = await prisma.campaign.create({ data:{ ...old, id:undefined, name:`${old.name} (copy)` }});
+  res.json({ id:dup.id });
+}
+————————————————
+• Create src/pages/api/campaigns/[id]/index.ts
+————————————————
+import { prisma } from "@/server/db";
+import { getServerSession } from "next-auth/next";
+import { authOptions } from "@/pages/api/auth/[...nextauth]";
+export default async function handler(req,res){
+  const s = await getServerSession(req,res,authOptions);
+  if(!s) return res.status(401).end();
+  const { id } = req.query;
+  const cmp = await prisma.campaign.findUnique({ where:{ id:String(id) }});
+  if(!cmp || (cmp.userId!==s.user.id && s.user.role!=="ADMIN")) return res.status(403).end();
+  if(req.method==="DELETE"){ await prisma.campaign.delete({ where:{ id:String(id)} }); return res.status(204).end(); }
+  res.status(405).end();
+}
+————————————————
+
+────────────────────────────────────────────────────────────────
+STEP 3 – REACT-QUERY HOOK
+• mkdir -p src/lib/hooks
+• src/lib/hooks/useCampaigns.ts
+————————————————
+import { useQuery } from "@tanstack/react-query";
+export const useCampaigns = ()=>useQuery(["campaigns"],()=>fetch("/api/campaigns").then(r=>r.json()));
+————————————————
+
+────────────────────────────────────────────────────────────────
+STEP 4 – DASHBOARD PAGE & COMPONENTS
+• mkdir -p src/app/dashboard
+• src/app/dashboard/page.tsx
+————————————————
+import { redirect } from "next/navigation";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/pages/api/auth/[...nextauth]";
+import CampaignGrid from "@/components/CampaignGrid";
+export default async function Dashboard(){
+  const s = await getServerSession(authOptions);
+  if(!s) redirect("/auth/signin");
+  return <CampaignGrid/>;
+}
+————————————————
+• mkdir -p src/components
+• src/components/CampaignGrid.tsx
+————————————————
+"use client";
+import { useCampaigns } from "@/lib/hooks/useCampaigns";
+import CampaignCard from "./CampaignCard";
+import { Plus } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
+export default function CampaignGrid(){
+  const { data=[], isLoading } = useCampaigns();
+  if(isLoading) return <p>Loading...</p>;
+  if(!data.length) return (
+    <div className="text-center mt-24">
+      <p className="mb-4 text-muted-foreground">No campaigns yet</p>
+      <Link href="/campaign/new"><Button><Plus className="mr-2" size={16}/>Create first campaign</Button></Link>
+    </div>);
+  return (
+    <>
+      <div className="flex justify-between items-center mb-6">
+        <h1 className="text-xl font-semibold">My campaigns</h1>
+        <Link href="/campaign/new"><Button><Plus className="mr-2" size={16}/>New</Button></Link>
+      </div>
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {data.map(c=><CampaignCard key={c.id} c={c}/>)}
+      </div>
+    </>
+  );
+}
+————————————————
+• src/components/CampaignCard.tsx
+————————————————
+"use client";
+import { Card, CardHeader, CardContent, CardFooter } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { DropdownMenu, DropdownMenuItem } from "@/components/ui/dropdown-menu";
+import { EllipsisVertical } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useRouter } from "next/navigation";
+import dayjs from "dayjs";
+export default function CampaignCard({ c }:{ c:any }){
+  const router = useRouter();
+  const status = c.insights?.id ? "Done" : "Draft";
+  const color = status==="Done" ? "success" : "secondary";
+  return (
+    <Card className="group transition hover:shadow-lg">
+      <CardHeader className="flex justify-between space-y-0 pb-3">
+        <div>
+          <p className="text-sm text-muted-foreground">{c.advertiser}</p>
+          <h3 className="font-semibold leading-tight">{c.name}</h3>
+        </div>
+        <DropdownMenu>
+          <EllipsisVertical className="h-4 w-4 cursor-pointer text-muted-foreground"/>
+          <DropdownMenuItem onSelect={()=>router.push(`/campaign/${c.id}`)}>Open</DropdownMenuItem>
+          <DropdownMenuItem onSelect={()=>fetch(`/api/campaigns/${c.id}/duplicate`,{method:\"POST\"}).then(r=>r.json()).then(d=>router.push(`/campaign/${d.id}`))}>Duplicate</DropdownMenuItem>
+          <DropdownMenuItem className="text-destructive" onSelect={()=>{ if(confirm(\"Delete?\")) fetch(`/api/campaigns/${c.id}`,{method:'DELETE'}).then(()=>router.refresh())}}>Delete</DropdownMenuItem>
+        </DropdownMenu>
+      </CardHeader>
+      <CardContent>
+        <p className="text-xs mb-2">{c.objective} • ${c.budget?.toLocaleString()}</p>
+        <Badge variant={color}>{status}</Badge>
+      </CardContent>
+      <CardFooter className="text-xs text-muted-foreground">
+        Updated {dayjs(c.updatedAt).fromNow()}
+      </CardFooter>
+    </Card>
+  );
+}
+————————————————
+
+────────────────────────────────────────────────────────────────
+STEP 5 – NAVBAR UPDATE
+Edit Header component:
+```tsx
+<nav className="flex gap-4 items-center">
+  <Link href="/dashboard" className="font-medium hover:underline">My Campaigns</Link>
+  <AuthNav/>
+</nav>
