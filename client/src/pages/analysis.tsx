@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useLocation, Link } from "wouter";
 import { useWebSocket } from "@/lib/websocket";
+import { useQuery } from "@tanstack/react-query";
 import { AlertTriangle, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -10,6 +11,20 @@ export default function Analysis() {
   const [location, setLocation] = useLocation();
   const campaignId = location.split('/')[2]; // Extract from /analysis/:campaignId
   const { progress, isConnected } = useWebSocket(campaignId);
+
+  // Check if insights already exist for this campaign
+  const { data: insights } = useQuery({
+    queryKey: [`/api/campaigns/${campaignId}/insights`],
+    enabled: !!campaignId,
+    retry: false,
+  });
+
+  // If insights already exist, redirect to insights page
+  useEffect(() => {
+    if (insights?.id) {
+      setLocation(`/insights/${campaignId}`);
+    }
+  }, [insights, campaignId, setLocation]);
 
   // Show error state if no campaign ID is provided
   if (!campaignId) {
