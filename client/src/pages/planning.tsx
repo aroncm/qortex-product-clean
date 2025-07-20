@@ -169,31 +169,11 @@ export default function Planning() {
     },
   });
 
-  // Auto-save every 5 seconds (disabled for demo)
+  // Auto-save disabled to prevent duplicate campaign creation
   useEffect(() => {
-    if (campaignId === 'demo_campaign_2025') {
-      // Skip auto-save for demo campaign
-      return;
-    }
-    
-    const subscription = form.watch((data) => {
-      const timeout = setTimeout(() => {
-        if (data.name && data.advertiser && currentStep === 1) {
-          // Only auto-save when on step 1 to prevent interference with file uploads
-          if (campaignId) {
-            updateCampaignMutation.mutate(data);
-          } else if (!isCreatingCampaign && !createCampaignMutation.isPending) {
-            // Prevent duplicate campaign creation
-            setIsCreatingCampaign(true);
-            createCampaignMutation.mutate(data);
-          }
-        }
-      }, 5000);
-
-      return () => clearTimeout(timeout);
-    });
-    return () => subscription.unsubscribe();
-  }, [form.watch, campaignId, currentStep, isCreatingCampaign, createCampaignMutation.isPending]);
+    // Auto-save is disabled
+    // Campaigns are only created when user proceeds to next step
+  }, []);
 
   const onNext = async () => {
     if (currentStep === 1) {
