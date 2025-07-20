@@ -297,7 +297,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Generate insights route
-  app.post("/api/campaigns/:id/generate-insights", async (req, res) => {
+  app.post("/api/campaigns/:id/generate-insights", authenticate, async (req: AuthRequest, res) => {
     try {
       const campaignId = req.params.id;
       console.log(`Starting insights generation for campaign: ${campaignId}`);
@@ -307,6 +307,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       if (!campaign) {
         return res.status(404).json({ message: "Campaign not found" });
+      }
+      
+      // Check access permissions
+      const hasAccess = await canAccessCampaign(req.user!.id, campaign.id);
+      if (!hasAccess) {
+        return res.status(403).json({ message: "Access denied" });
       }
 
       // Handle demo campaign

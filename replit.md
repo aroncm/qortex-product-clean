@@ -102,10 +102,13 @@ AVIIG is an enterprise-grade web application that analyzes video content and bra
 ## Changelog
 
 - January 20, 2025: **Analysis Prevention for Already Analyzed Videos**
-  - Added check in generate-insights endpoint to prevent re-analysis of videos with existing transcripts
+  - Added check in generate-insights endpoint to prevent re-analysis of videos across ALL user campaigns
+  - Fixed authentication on generate-insights endpoint to properly identify user campaigns
   - Returns 409 Conflict status when attempting to analyze already processed videos
   - Frontend shows user-friendly message: "A video you are attempting to analyze has already been analyzed"
   - Provides "Go to My Campaigns" button in toast notification to navigate to dashboard
+  - Fixed duplicate campaign creation issue in auto-save functionality
+  - Cleaned up database by removing 54 duplicate draft campaigns
   - Ensures efficient API usage by preventing duplicate OpenAI API calls for same videos
 - January 20, 2025: **My Campaigns Page Enhancements and Default Landing**
   - Made My Campaigns page the default landing page after login (root "/" route)
