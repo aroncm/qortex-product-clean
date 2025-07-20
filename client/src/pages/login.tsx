@@ -62,7 +62,7 @@ export default function LoginPage() {
     <div className="min-h-screen flex items-center justify-center bg-background">
       <div className="max-w-md w-full space-y-8">
         <div className="text-center">
-          <QortexLogo className="mx-auto h-12 w-12 text-primary" />
+          <QortexLogo className="mx-auto h-20 w-20 object-contain" />
           <h2 className="mt-6 text-3xl font-bold text-foreground">
             Sign in to AVIIG
           </h2>

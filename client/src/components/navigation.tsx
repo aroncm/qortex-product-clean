@@ -23,7 +23,7 @@ export default function Navigation() {
         <div className="flex justify-between h-16">
           <div className="flex items-center">
             <div className="flex-shrink-0 flex items-center">
-              <QortexLogo className="h-8 w-8 text-primary mr-3" />
+              <QortexLogo className="h-12 w-12 object-contain mr-3" />
               <div>
                 <h1 className="text-2xl font-bold text-foreground">Agentic Video Intelligence</h1>
                 <p className="text-sm text-muted-foreground">by Qortex</p>
