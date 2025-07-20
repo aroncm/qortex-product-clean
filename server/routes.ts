@@ -122,7 +122,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get user's campaigns
   app.get("/api/campaigns", authenticate, async (req: AuthRequest, res) => {
     try {
-      const userCampaigns = await storage.getCampaignsByUser(req.user!.id);
+      let userCampaigns = await storage.getCampaignsByUser(req.user!.id);
+      
+      // For demo account, limit to most recent 10 campaigns
+      if (req.user!.email === 'demo@aviig.com') {
+        // Sort by updatedAt descending (most recent first) and take top 10
+        userCampaigns = userCampaigns
+          .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
+          .slice(0, 10);
+      }
+      
       // Include insights relationship to check completion status
       const campaignsWithInsights = await Promise.all(
         userCampaigns.map(async (campaign) => {
