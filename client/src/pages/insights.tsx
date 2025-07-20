@@ -674,8 +674,17 @@ export default function Insights() {
               </div>
             </div>
             
-            {/* Right side content area */}
-            <div className="flex-1"></div>
+            {/* Right side content area - Creative Summary */}
+            <div className="flex-1 pl-8">
+              {currentCreativeInsight?.transcriptSummary && (
+                <div>
+                  <h3 className="text-lg font-semibold text-foreground mb-3">Creative Summary</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {currentCreativeInsight.transcriptSummary}
+                  </p>
+                </div>
+              )}
+            </div>
           </div>
         </CardContent>
       </Card>
@@ -708,11 +717,6 @@ export default function Insights() {
                     Showing insights for: <span className="font-medium">{currentVideo?.fileName?.replace(/\.[^/.]+$/, "") || `Creative ${selectedVideoIndex + 1}`}</span>
                   </p>
                 )}
-                {currentCreativeInsight?.transcriptSummary && (
-                  <p className="text-sm text-muted-foreground mt-2 max-w-3xl">
-                    {currentCreativeInsight.transcriptSummary}
-                  </p>
-                )}
               </div>
               <Button variant="outline" onClick={handleExportAudiences}>
                 <Download className="w-4 h-4 mr-2" />
@@ -742,11 +746,6 @@ export default function Insights() {
                 {videos.length > 1 && (
                   <p className="text-sm text-muted-foreground mt-1">
                     Showing insights for: <span className="font-medium">{currentVideo?.fileName?.replace(/\.[^/.]+$/, "") || `Creative ${selectedVideoIndex + 1}`}</span>
-                  </p>
-                )}
-                {currentCreativeInsight?.transcriptSummary && (
-                  <p className="text-sm text-muted-foreground mt-2 max-w-3xl">
-                    {currentCreativeInsight.transcriptSummary}
                   </p>
                 )}
                 <div className="mt-2">
