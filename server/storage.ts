@@ -38,6 +38,8 @@ export interface IStorage {
     analyzedCampaigns: number;
     totalVideos: number;
   }>;
+  updateUser(userId: string, data: Partial<User>): Promise<User | null>;
+  updateUserPassword(userId: string, hashedPassword: string): Promise<boolean>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -136,8 +138,8 @@ export class DatabaseStorage implements IStorage {
       console.log('Creating insight with:', JSON.stringify({
         id,
         campaignId: insight.campaignId,
-        audienceCount: insight.audiences?.length,
-        contentCount: insight.content?.length
+        audienceCount: Array.isArray(insight.audiences) ? insight.audiences.length : 0,
+        contentCount: Array.isArray(insight.content) ? insight.content.length : 0
       }));
       
       const [newInsight] = await db
@@ -217,6 +219,23 @@ export class DatabaseStorage implements IStorage {
       analyzedCampaigns: analyzedCount,
       totalVideos
     };
+  }
+
+  async updateUser(userId: string, data: Partial<User>): Promise<User | null> {
+    const [updated] = await db
+      .update(users)
+      .set({ ...data, updatedAt: new Date() })
+      .where(eq(users.id, userId))
+      .returning();
+    return updated || null;
+  }
+
+  async updateUserPassword(userId: string, hashedPassword: string): Promise<boolean> {
+    const result = await db
+      .update(users)
+      .set({ hashedPassword, updatedAt: new Date() })
+      .where(eq(users.id, userId));
+    return (result.rowCount ?? 0) > 0;
   }
 }
 

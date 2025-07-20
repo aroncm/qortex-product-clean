@@ -101,6 +101,15 @@ AVIIG is an enterprise-grade web application that analyzes video content and bra
 
 ## Changelog
 
+- January 20, 2025: **User Profile Page Implementation**
+  - Added comprehensive user profile page at /profile route with three tabs: Profile, Security, Statistics
+  - Profile tab allows users to view and edit their name, see email, role, and member since date
+  - Security tab provides password change functionality with current password verification
+  - Statistics tab displays user's campaign metrics: total campaigns, analyzed campaigns, and videos
+  - Added backend APIs for fetching profile data, updating user details, and changing passwords
+  - Integrated profile page into navigation - accessible via "Profile" option in user dropdown menu
+  - Form validation with proper error handling and success notifications
+  - Responsive design with proper loading states and error handling
 - January 20, 2025: **Admin User Management System Implementation**
   - Added comprehensive admin user management interface at /admin/users route
   - Created backend APIs for listing users, updating roles, and deleting users with proper authorization

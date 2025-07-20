@@ -11,6 +11,7 @@ import Activation from "@/pages/activation";
 import LoginPage from "@/pages/login";
 import SignupPage from "@/pages/signup";
 import Dashboard from "@/pages/dashboard";
+import Profile from "@/pages/profile";
 import AdminUsers from "@/pages/admin/users";
 import NotFound from "@/pages/not-found";
 import { useAuth } from "@/lib/auth";
@@ -58,6 +59,9 @@ function Router() {
       </Route>
       <Route path="/activation">
         {() => <ProtectedRoute component={Activation} />}
+      </Route>
+      <Route path="/profile">
+        {() => <ProtectedRoute component={Profile} />}
       </Route>
       <Route path="/admin/users">
         {() => <ProtectedRoute component={AdminUsers} />}

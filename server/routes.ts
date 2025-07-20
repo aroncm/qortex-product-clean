@@ -5,7 +5,7 @@ import { WebSocketServer, WebSocket } from "ws";
 import { storage } from "./storage";
 import { insertCampaignSchema, insertCreativeAssetSchema } from "@shared/schema";
 import { transcribeVideo, summarizeCreative, generateInsights } from "./openai";
-import { authenticate, canAccessCampaign, requireAdmin, type AuthRequest } from "./auth";
+import { authenticate, canAccessCampaign, requireAdmin, comparePassword, hashPassword, type AuthRequest } from "./auth";
 import { registerAuthRoutes } from "./authRoutes";
 import multer from "multer";
 import path from "path";
@@ -295,6 +295,80 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Failed to delete user:", error);
       res.status(500).json({ message: "Failed to delete user" });
+    }
+  });
+
+  // User profile routes
+  // Get user profile with stats
+  app.get("/api/users/profile", authenticate, async (req: AuthRequest, res) => {
+    try {
+      const user = req.user!;
+      const stats = await storage.getUserStats(user.id);
+      
+      res.json({
+        ...user,
+        hashedPassword: undefined,
+        ...stats
+      });
+    } catch (error) {
+      console.error("Failed to get user profile:", error);
+      res.status(500).json({ message: "Failed to get user profile" });
+    }
+  });
+
+  // Update user profile
+  app.patch("/api/users/profile", authenticate, async (req: AuthRequest, res) => {
+    try {
+      const { name } = req.body;
+      
+      const updatedUser = await storage.updateUser(req.user!.id, { name });
+      if (!updatedUser) {
+        return res.status(404).json({ message: "User not found" });
+      }
+      
+      res.json({ ...updatedUser, hashedPassword: undefined });
+    } catch (error) {
+      console.error("Failed to update user profile:", error);
+      res.status(500).json({ message: "Failed to update user profile" });
+    }
+  });
+
+  // Change password
+  app.post("/api/users/change-password", authenticate, async (req: AuthRequest, res) => {
+    try {
+      const { currentPassword, newPassword } = req.body;
+      
+      if (!currentPassword || !newPassword) {
+        return res.status(400).json({ message: "Current and new passwords are required" });
+      }
+      
+      if (newPassword.length < 6) {
+        return res.status(400).json({ message: "New password must be at least 6 characters" });
+      }
+      
+      // Verify current password
+      const user = await storage.getUserById(req.user!.id);
+      if (!user || !user.hashedPassword) {
+        return res.status(400).json({ message: "Invalid user" });
+      }
+      
+      const isValidPassword = await comparePassword(currentPassword, user.hashedPassword);
+      if (!isValidPassword) {
+        return res.status(400).json({ message: "Current password is incorrect" });
+      }
+      
+      // Hash and update new password
+      const newHashedPassword = await hashPassword(newPassword);
+      const updated = await storage.updateUserPassword(req.user!.id, newHashedPassword);
+      
+      if (!updated) {
+        return res.status(500).json({ message: "Failed to update password" });
+      }
+      
+      res.json({ message: "Password updated successfully" });
+    } catch (error) {
+      console.error("Failed to change password:", error);
+      res.status(500).json({ message: "Failed to change password" });
     }
   });
 
