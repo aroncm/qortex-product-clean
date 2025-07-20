@@ -1,18 +1,11 @@
 import { Link, useLocation } from "wouter";
 import { Edit, ChartLine, Zap, Bell, User } from "lucide-react";
 import { AuthNav } from "./auth-nav";
+import QortexLogoImg from "@/assets/qortex-logo.png";
 
 // Qortex Q Logo Component
 const QortexLogo = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 40 40" className={className} fill="currentColor">
-    {/* Geometric Q design inspired by Qortex logo */}
-    {/* Outer frame */}
-    <path d="M8 8 L8 28 L20 28 L20 24 L12 24 L12 12 L28 12 L28 24 L24 24 L24 28 L32 28 L32 8 Z" />
-    {/* Inner overlap creating depth */}
-    <path d="M12 12 L12 20 L20 20 L20 16 L16 16 L16 12 Z" opacity="0.3" />
-    {/* Q tail */}
-    <path d="M20 20 L28 28 L32 28 L32 24 L28 24 L24 20 Z" />
-  </svg>
+  <img src={QortexLogoImg} alt="Qortex" className={className} />
 );
 
 export default function Navigation() {
