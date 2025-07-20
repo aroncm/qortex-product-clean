@@ -57,7 +57,7 @@ export default function Navigation() {
             </div>
           </div>
           <div className="flex items-center space-x-4">
-            <Link href="/dashboard">
+            <Link href="/">
               <button className="text-base font-medium text-muted-foreground hover:text-foreground hover:underline">
                 My Campaigns
               </button>
