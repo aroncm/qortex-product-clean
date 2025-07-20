@@ -55,10 +55,7 @@ export default function Dashboard() {
       <div className="mb-8">
         <div className="flex justify-between items-start mb-6">
           <div>
-            <h1 className="text-4xl font-bold text-foreground mb-2">My Campaigns</h1>
-            <p className="text-lg text-muted-foreground">
-              Manage your video intelligence campaigns
-            </p>
+            <h1 className="text-4xl font-bold text-foreground">My Campaigns</h1>
           </div>
           <Link href="/">
             <Button size="lg" className="bg-primary hover:bg-primary/90">
