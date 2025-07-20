@@ -5,7 +5,7 @@ import { WebSocketServer, WebSocket } from "ws";
 import { storage } from "./storage";
 import { insertCampaignSchema, insertCreativeAssetSchema } from "@shared/schema";
 import { transcribeVideo, summarizeCreative, generateInsights } from "./openai";
-import { authenticate, canAccessCampaign, type AuthRequest } from "./auth";
+import { authenticate, canAccessCampaign, requireAdmin, type AuthRequest } from "./auth";
 import { registerAuthRoutes } from "./authRoutes";
 import multer from "multer";
 import path from "path";
@@ -209,6 +209,92 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Failed to delete campaign:", error);
       res.status(500).json({ message: "Failed to delete campaign" });
+    }
+  });
+
+  // Admin routes
+  // Get all users
+  app.get("/api/admin/users", authenticate, requireAdmin, async (req: AuthRequest, res) => {
+    try {
+      const users = await storage.getAllUsers();
+      
+      // Get stats for each user
+      const usersWithStats = await Promise.all(users.map(async (user) => {
+        const stats = await storage.getUserStats(user.id);
+        return {
+          ...user,
+          hashedPassword: undefined, // Remove sensitive data
+          ...stats
+        };
+      }));
+      
+      res.json(usersWithStats);
+    } catch (error) {
+      console.error("Failed to get users:", error);
+      res.status(500).json({ message: "Failed to get users" });
+    }
+  });
+
+  // Update user role
+  app.patch("/api/admin/users/:id/role", authenticate, requireAdmin, async (req: AuthRequest, res) => {
+    try {
+      const { role } = req.body;
+      
+      if (!["USER", "ADMIN"].includes(role)) {
+        return res.status(400).json({ message: "Invalid role" });
+      }
+      
+      // Prevent admin from changing their own role
+      if (req.user!.id === req.params.id) {
+        return res.status(400).json({ message: "Cannot change your own role" });
+      }
+      
+      const updatedUser = await storage.updateUserRole(req.params.id, role);
+      if (!updatedUser) {
+        return res.status(404).json({ message: "User not found" });
+      }
+      
+      res.json({ ...updatedUser, hashedPassword: undefined });
+    } catch (error) {
+      console.error("Failed to update user role:", error);
+      res.status(500).json({ message: "Failed to update user role" });
+    }
+  });
+
+  // Delete user
+  app.delete("/api/admin/users/:id", authenticate, requireAdmin, async (req: AuthRequest, res) => {
+    try {
+      // Prevent admin from deleting themselves
+      if (req.user!.id === req.params.id) {
+        return res.status(400).json({ message: "Cannot delete your own account" });
+      }
+      
+      // Check if user exists
+      const user = await storage.getUserById(req.params.id);
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+      
+      // Delete all user's campaigns first
+      const userCampaigns = await storage.getCampaignsByUser(req.params.id);
+      for (const campaign of userCampaigns) {
+        await storage.deleteInsight(campaign.id);
+        const campaignWithAssets = await storage.getCampaignWithAssets(campaign.id);
+        if (campaignWithAssets?.videos) {
+          for (const video of campaignWithAssets.videos) {
+            await storage.deleteCreativeAsset(video.id);
+          }
+        }
+        await storage.deleteCampaign(campaign.id);
+      }
+      
+      // Delete user
+      await storage.deleteUser(req.params.id);
+      
+      res.status(204).end();
+    } catch (error) {
+      console.error("Failed to delete user:", error);
+      res.status(500).json({ message: "Failed to delete user" });
     }
   });
 

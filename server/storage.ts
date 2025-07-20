@@ -28,6 +28,16 @@ export interface IStorage {
   createInsight(insight: InsertInsight): Promise<Insight>;
   updateInsight(campaignId: string, insight: Partial<InsertInsight>): Promise<Insight>;
   deleteInsight(campaignId: string): Promise<void>;
+  
+  // User management methods
+  getAllUsers(): Promise<User[]>;
+  updateUserRole(userId: string, role: string): Promise<User | null>;
+  deleteUser(userId: string): Promise<void>;
+  getUserStats(userId: string): Promise<{
+    totalCampaigns: number;
+    analyzedCampaigns: number;
+    totalVideos: number;
+  }>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -163,6 +173,50 @@ export class DatabaseStorage implements IStorage {
 
   async deleteCampaign(id: string): Promise<void> {
     await db.delete(campaigns).where(eq(campaigns.id, id));
+  }
+
+  // User management methods
+  async getAllUsers(): Promise<User[]> {
+    return await db.select().from(users).orderBy(users.createdAt);
+  }
+
+  async updateUserRole(userId: string, role: string): Promise<User | null> {
+    const [updated] = await db
+      .update(users)
+      .set({ role, updatedAt: new Date() })
+      .where(eq(users.id, userId))
+      .returning();
+    return updated || null;
+  }
+
+  async deleteUser(userId: string): Promise<void> {
+    await db.delete(users).where(eq(users.id, userId));
+  }
+
+  async getUserStats(userId: string): Promise<{
+    totalCampaigns: number;
+    analyzedCampaigns: number;
+    totalVideos: number;
+  }> {
+    const userCampaigns = await this.getCampaignsByUser(userId);
+    const campaignIds = userCampaigns.map(c => c.id);
+    
+    let analyzedCount = 0;
+    let totalVideos = 0;
+    
+    for (const campaignId of campaignIds) {
+      const insight = await this.getInsight(campaignId);
+      if (insight) analyzedCount++;
+      
+      const videos = await this.getCreativeAssetsByCampaign(campaignId);
+      totalVideos += videos.length;
+    }
+    
+    return {
+      totalCampaigns: userCampaigns.length,
+      analyzedCampaigns: analyzedCount,
+      totalVideos
+    };
   }
 }
 

@@ -101,6 +101,16 @@ AVIIG is an enterprise-grade web application that analyzes video content and bra
 
 ## Changelog
 
+- January 20, 2025: **Admin User Management System Implementation**
+  - Added comprehensive admin user management interface at /admin/users route
+  - Created backend APIs for listing users, updating roles, and deleting users with proper authorization
+  - Implemented role-based access control allowing only ADMIN users to access management features
+  - Added user statistics showing total campaigns, analyzed campaigns, and videos per user  
+  - Integrated "Manage Users" link in navigation dropdown for admin users only
+  - Built responsive admin dashboard with summary cards and user management table
+  - Added safety features: admins cannot change their own role or delete their own account
+  - Updated demo user (demo@aviig.com) to have ADMIN role for testing user management
+  - Cascade deletion properly removes all user data including campaigns, videos, and insights
 - January 20, 2025: **Analysis Prevention for Already Analyzed Videos**
   - Added check in generate-insights endpoint to prevent re-analysis of videos across ALL user campaigns
   - Fixed authentication on generate-insights endpoint to properly identify user campaigns
