@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
+import { ToastAction } from "@/components/ui/toast";
 import { apiRequest } from "@/lib/queryClient";
 import CampaignStepper from "@/components/campaign-stepper";
 import FileUploadSimple from "@/components/file-upload-simple";
@@ -141,12 +142,25 @@ export default function Planning() {
     onSuccess: () => {
       setLocation(`/analysis/${campaignId}`);
     },
-    onError: (error) => {
-      toast({
-        title: "Failed to start analysis",
-        description: "Please try again.",
-        variant: "destructive",
-      });
+    onError: (error: any) => {
+      // Check if this is an "already analyzed" error
+      if (error.response?.status === 409 || error.alreadyAnalyzed) {
+        toast({
+          title: "Video Already Analyzed",
+          description: "A video you are attempting to analyze has already been analyzed. The insights are available in your campaign dashboard.",
+          action: (
+            <ToastAction altText="Go to My Campaigns" onClick={() => setLocation('/')}>
+              Go to My Campaigns
+            </ToastAction>
+          ),
+        });
+      } else {
+        toast({
+          title: "Failed to start analysis",
+          description: "Please try again.",
+          variant: "destructive",
+        });
+      }
     },
   });
 

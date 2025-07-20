@@ -101,14 +101,29 @@ AVIIG is an enterprise-grade web application that analyzes video content and bra
 
 ## Changelog
 
-- July 20, 2025: **Campaigns Dashboard Implementation**
-  - Added comprehensive campaigns dashboard at /dashboard route
-  - Implemented campaign cards showing status (Draft/Done), budget, and last updated time
+- January 20, 2025: **Analysis Prevention for Already Analyzed Videos**
+  - Added check in generate-insights endpoint to prevent re-analysis of videos with existing transcripts
+  - Returns 409 Conflict status when attempting to analyze already processed videos
+  - Frontend shows user-friendly message: "A video you are attempting to analyze has already been analyzed"
+  - Provides "Go to My Campaigns" button in toast notification to navigate to dashboard
+  - Ensures efficient API usage by preventing duplicate OpenAI API calls for same videos
+- January 20, 2025: **My Campaigns Page Enhancements and Default Landing**
+  - Made My Campaigns page the default landing page after login (root "/" route)
+  - Moved campaign creation to new "/new-campaign" route
+  - Streamlined campaign card display to show only: Campaign Name, Advertiser, Creative Name, Flight dates
+  - Removed budget and objective from campaign cards for cleaner interface
+  - Consolidated summary cards to show only "Total Campaigns Analyzed" and "Total Campaign Drafts"
+  - Updated icons: ChartBar for analyzed campaigns, FileEdit for drafts
+  - Removed "Duplicate" option for completed campaigns (Done status)
+  - Fixed navigation links to properly route between My Campaigns and New Campaign pages
+- January 20, 2025: **Campaigns Dashboard Implementation**
+  - Added comprehensive campaigns dashboard at root route (formerly /dashboard)
+  - Implemented campaign cards showing status (Draft/Done) and last updated time
   - Created API endpoints for listing user campaigns, duplicating, and deleting campaigns
   - Added "My Campaigns" navigation link in header for quick access
   - Integrated campaign insights status checking to show completion state
-  - Added summary statistics showing total campaigns, active campaigns, and total budget
-  - Implemented campaign actions: Open/View Insights, Duplicate, Delete with confirmations
+  - Added summary statistics showing total campaigns analyzed and draft campaigns
+  - Implemented campaign actions: Open/View Insights, Continue Editing, Duplicate (drafts only), Delete
   - Dashboard fully integrated with authentication system for campaign ownership
   - Used dayjs for relative time display ("Updated 2 hours ago")
 - July 20, 2025: **Secure User Authentication Implementation**
