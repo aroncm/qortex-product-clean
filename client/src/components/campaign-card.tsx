@@ -123,13 +123,15 @@ export default function CampaignCard({ campaign }: CampaignCardProps) {
                 <Eye className="h-4 w-4 mr-2" />
                 {status === "Done" ? "View Insights" : "Continue Editing"}
               </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => duplicateMutation.mutate()}
-                disabled={duplicateMutation.isPending}
-              >
-                <Copy className="h-4 w-4 mr-2" />
-                Duplicate
-              </DropdownMenuItem>
+              {status === "Draft" && (
+                <DropdownMenuItem
+                  onClick={() => duplicateMutation.mutate()}
+                  disabled={duplicateMutation.isPending}
+                >
+                  <Copy className="h-4 w-4 mr-2" />
+                  Duplicate
+                </DropdownMenuItem>
+              )}
               <DropdownMenuItem
                 onClick={handleDelete}
                 disabled={deleteMutation.isPending}
