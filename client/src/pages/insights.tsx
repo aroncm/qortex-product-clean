@@ -399,9 +399,14 @@ export default function Insights() {
   const creativeInsights = insights?.content || [];
   const isPerCreativeFormat = creativeInsights.length > 0 && creativeInsights[0]?.creativeId;
   
-  // For backward compatibility, handle old format
-  const currentAudiences = isPerCreativeFormat ? [] : (insights?.audiences || []);
-  const currentContentProfiles = isPerCreativeFormat ? [] : creativeInsights;
+  // Get insights for the currently selected video
+  const currentCreativeInsight = isPerCreativeFormat 
+    ? creativeInsights.find((ci: any) => ci.creativeId === currentVideo?.id)
+    : null;
+  
+  // For backward compatibility, handle old format or use current creative's data
+  const currentAudiences = currentCreativeInsight?.audiences || (!isPerCreativeFormat ? (insights?.audiences || []) : []);
+  const currentContentProfiles = currentCreativeInsight?.contentProfiles || (!isPerCreativeFormat ? creativeInsights : []);
   
   // Function to find content recommendation for an audience
   const findContentRecommendation = (audienceName: string) => {
@@ -464,9 +469,7 @@ export default function Insights() {
           <Card className="bg-card border border-border">
             <CardContent className="p-4 text-center">
               <div className="text-2xl font-bold text-primary">
-                {isPerCreativeFormat 
-                  ? creativeInsights.reduce((acc: number, ci: any) => acc + (ci.audiences?.length || 0), 0) 
-                  : currentAudiences?.length || 0}
+                {currentAudiences?.length || 0}
               </div>
               <div className="text-sm text-muted-foreground">Inferred Audiences</div>
             </CardContent>
@@ -474,9 +477,7 @@ export default function Insights() {
           <Card className="bg-card border border-border">
             <CardContent className="p-4 text-center">
               <div className="text-2xl font-bold text-secondary">
-                {isPerCreativeFormat 
-                  ? creativeInsights.reduce((acc: number, ci: any) => acc + (ci.contentProfiles?.length || 0), 0) 
-                  : currentContentProfiles?.length || 0}
+                {currentContentProfiles?.length || 0}
               </div>
               <div className="text-sm text-muted-foreground">Content Profiles</div>
             </CardContent>
@@ -679,11 +680,8 @@ export default function Insights() {
         </CardContent>
       </Card>
 
-      {/* Insights - Show CreativeTabs for per-creative insights, otherwise show old tabs */}
-      {isPerCreativeFormat ? (
-        <CreativeTabs insights={creativeInsights} />
-      ) : (
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+      {/* Insights - Always show tabs structure */}
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="grid w-full grid-cols-2 mb-8 bg-muted rounded-lg h-auto">
             <TabsTrigger 
               value="audience" 
@@ -708,6 +706,11 @@ export default function Insights() {
                 {videos.length > 1 && (
                   <p className="text-sm text-muted-foreground mt-1">
                     Showing insights for: <span className="font-medium">{currentVideo?.fileName?.replace(/\.[^/.]+$/, "") || `Creative ${selectedVideoIndex + 1}`}</span>
+                  </p>
+                )}
+                {currentCreativeInsight?.transcriptSummary && (
+                  <p className="text-sm text-muted-foreground mt-2 max-w-3xl">
+                    {currentCreativeInsight.transcriptSummary}
                   </p>
                 )}
               </div>
@@ -739,6 +742,11 @@ export default function Insights() {
                 {videos.length > 1 && (
                   <p className="text-sm text-muted-foreground mt-1">
                     Showing insights for: <span className="font-medium">{currentVideo?.fileName?.replace(/\.[^/.]+$/, "") || `Creative ${selectedVideoIndex + 1}`}</span>
+                  </p>
+                )}
+                {currentCreativeInsight?.transcriptSummary && (
+                  <p className="text-sm text-muted-foreground mt-2 max-w-3xl">
+                    {currentCreativeInsight.transcriptSummary}
                   </p>
                 )}
                 <div className="mt-2">
@@ -779,7 +787,6 @@ export default function Insights() {
             )}
           </TabsContent>
         </Tabs>
-      )}
     </main>
   );
 }
