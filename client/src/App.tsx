@@ -41,10 +41,10 @@ function Router() {
       <Route path="/login" component={LoginPage} />
       <Route path="/signup" component={SignupPage} />
       <Route path="/">
-        {() => <ProtectedRoute component={Planning} />}
-      </Route>
-      <Route path="/dashboard">
         {() => <ProtectedRoute component={Dashboard} />}
+      </Route>
+      <Route path="/new-campaign">
+        {() => <ProtectedRoute component={Planning} />}
       </Route>
       <Route path="/analysis/:campaignId">
         {(params) => <ProtectedRoute component={Analysis} campaignId={params.campaignId} />}

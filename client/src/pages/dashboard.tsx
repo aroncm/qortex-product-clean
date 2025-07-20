@@ -57,7 +57,7 @@ export default function Dashboard() {
           <div>
             <h1 className="text-4xl font-bold text-foreground">My Campaigns</h1>
           </div>
-          <Link href="/">
+          <Link href="/new-campaign">
             <Button size="lg" className="bg-primary hover:bg-primary/90">
               <Plus className="w-5 h-5 mr-2" />
               New Campaign
@@ -102,7 +102,7 @@ export default function Dashboard() {
               <p className="text-muted-foreground mb-6 max-w-md mx-auto">
                 Create your first campaign to start generating AI-powered audience insights from your video content.
               </p>
-              <Link href="/">
+              <Link href="/new-campaign">
                 <Button size="lg" className="bg-primary hover:bg-primary/90">
                   <Plus className="w-5 h-5 mr-2" />
                   Create First Campaign

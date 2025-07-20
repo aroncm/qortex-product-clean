@@ -57,7 +57,7 @@ export default function CampaignCard({ campaign }: CampaignCardProps) {
       });
       queryClient.invalidateQueries({ queryKey: ['/api/campaigns'] });
       // Navigate to planning page with the new campaign
-      setLocation(`/`);
+      setLocation(`/new-campaign`);
     },
     onError: () => {
       toast({
@@ -116,7 +116,7 @@ export default function CampaignCard({ campaign }: CampaignCardProps) {
                   } else {
                     // Store campaign ID for the planning page to load
                     localStorage.setItem('editingCampaignId', campaign.id);
-                    setLocation('/');
+                    setLocation('/new-campaign');
                   }
                 }}
               >
