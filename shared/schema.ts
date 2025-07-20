@@ -98,6 +98,8 @@ export const users = pgTable("users", {
   image: text("image"),
   hashedPassword: text("hashed_password"),
   role: varchar("role", { length: 50 }).notNull().default("USER"),
+  companyName: varchar("company_name", { length: 255 }),
+  jobRole: varchar("job_role", { length: 255 }),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
 });
@@ -166,6 +168,8 @@ export const insertUserSchema = createInsertSchema(users).omit({
   email: z.string().email(),
   password: z.string().min(8, "Password must be at least 8 characters"),
   name: z.string().optional(),
+  companyName: z.string().optional(),
+  jobRole: z.string().optional(),
   role: z.enum(["USER", "ADMIN"]).default("USER"),
 });
 

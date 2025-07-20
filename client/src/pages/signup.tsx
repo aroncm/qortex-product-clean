@@ -24,6 +24,8 @@ import { Loader2 } from "lucide-react";
 const signupSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   email: z.string().email("Invalid email address"),
+  companyName: z.string().min(2, "Company name must be at least 2 characters"),
+  jobRole: z.string().min(2, "Role must be at least 2 characters"),
   password: z.string().min(8, "Password must be at least 8 characters"),
   confirmPassword: z.string(),
 }).refine((data) => data.password === data.confirmPassword, {
@@ -121,6 +123,32 @@ export default function SignupPage() {
                 />
                 {errors.email && (
                   <p className="text-sm text-destructive">{errors.email.message}</p>
+                )}
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="companyName">Company Name</Label>
+                <Input
+                  id="companyName"
+                  placeholder="Acme Inc."
+                  {...register("companyName")}
+                  disabled={signupMutation.isPending}
+                />
+                {errors.companyName && (
+                  <p className="text-sm text-destructive">{errors.companyName.message}</p>
+                )}
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="jobRole">Role</Label>
+                <Input
+                  id="jobRole"
+                  placeholder="Marketing Manager"
+                  {...register("jobRole")}
+                  disabled={signupMutation.isPending}
+                />
+                {errors.jobRole && (
+                  <p className="text-sm text-destructive">{errors.jobRole.message}</p>
                 )}
               </div>
 

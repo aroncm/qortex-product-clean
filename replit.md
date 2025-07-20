@@ -101,6 +101,13 @@ AVIIG is an enterprise-grade web application that analyzes video content and bra
 
 ## Changelog
 
+- January 20, 2025: **Enhanced Signup Form with Company Details**
+  - Added "Company Name" and "Role" fields to signup form for better user identification
+  - Updated database schema to store companyName and jobRole fields in users table
+  - Modified insertUserSchema to include optional companyName and jobRole fields
+  - Updated authentication endpoints to handle and return the new user fields
+  - Enhanced registration response to include company information in user object
+  - Maintained backward compatibility with existing user records
 - January 20, 2025: **User Profile Page Implementation**
   - Added comprehensive user profile page at /profile route with three tabs: Profile, Security, Statistics
   - Profile tab allows users to view and edit their name, see email, role, and member since date

@@ -8,7 +8,7 @@ export function registerAuthRoutes(app: Express) {
   // Register new user
   app.post("/api/auth/register", async (req, res) => {
     try {
-      const { email, password, name } = insertUserSchema.parse(req.body);
+      const { email, password, name, companyName, jobRole } = insertUserSchema.parse(req.body);
       
       // Check if user already exists
       const existingUser = await storage.getUserByEmail(email);
@@ -21,6 +21,8 @@ export function registerAuthRoutes(app: Express) {
       const user = await storage.createUser({
         email,
         name: name || email.split("@")[0],
+        companyName,
+        jobRole,
         hashedPassword,
         role: "USER",
       });
@@ -34,6 +36,8 @@ export function registerAuthRoutes(app: Express) {
           email: user.email,
           name: user.name,
           role: user.role,
+          companyName: user.companyName,
+          jobRole: user.jobRole,
         },
         token,
       });
@@ -72,6 +76,8 @@ export function registerAuthRoutes(app: Express) {
           email: user.email,
           name: user.name,
           role: user.role,
+          companyName: user.companyName,
+          jobRole: user.jobRole,
         },
         token,
       });
@@ -110,6 +116,8 @@ export function registerAuthRoutes(app: Express) {
         email: user.email,
         name: user.name,
         role: user.role,
+        companyName: user.companyName,
+        jobRole: user.jobRole,
       });
     } catch (error) {
       console.error("Get current user error:", error);
