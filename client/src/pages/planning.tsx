@@ -148,8 +148,9 @@ export default function Planning() {
       setLocation(`/analysis/${campaignId}`);
     },
     onError: (error: any) => {
+      console.error('Generate insights error:', error);
       // Check if this is an "already analyzed" error
-      if (error.response?.status === 409 || error.alreadyAnalyzed) {
+      if (error.response?.status === 409 || error.alreadyAnalyzed || error.message?.includes("already been analyzed")) {
         toast({
           title: "Video Already Analyzed",
           description: "A video you are attempting to analyze has already been analyzed. The insights are available in your campaign dashboard.",
@@ -162,7 +163,7 @@ export default function Planning() {
       } else {
         toast({
           title: "Failed to start analysis",
-          description: "Please try again.",
+          description: error.message || "Please try again.",
           variant: "destructive",
         });
       }
