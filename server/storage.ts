@@ -3,16 +3,17 @@ import { db } from "./db";
 import { eq } from "drizzle-orm";
 
 export interface IStorage {
-  // User methods (existing)
-  getUser(id: number): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  // User methods
+  getUserById(id: string): Promise<User | undefined>;
+  getUserByEmail(email: string): Promise<User | undefined>;
+  createUser(user: Omit<InsertUser, "password"> & { hashedPassword: string }): Promise<User>;
   
   // Campaign methods
   getCampaign(id: string): Promise<Campaign | undefined>;
   getCampaignWithAssets(id: string): Promise<(Campaign & { videos: CreativeAsset[] }) | undefined>;
   createCampaign(campaign: InsertCampaign): Promise<Campaign>;
   updateCampaign(id: string, campaign: Partial<InsertCampaign>): Promise<Campaign>;
+  getCampaignsByUser(userId: string): Promise<Campaign[]>;
   
   // Creative Asset methods
   getCreativeAsset(id: string): Promise<CreativeAsset | undefined>;
@@ -29,20 +30,20 @@ export interface IStorage {
 
 export class DatabaseStorage implements IStorage {
   // User methods
-  async getUser(id: number): Promise<User | undefined> {
+  async getUserById(id: string): Promise<User | undefined> {
     const [user] = await db.select().from(users).where(eq(users.id, id));
     return user || undefined;
   }
 
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    const [user] = await db.select().from(users).where(eq(users.username, username));
+  async getUserByEmail(email: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.email, email));
     return user || undefined;
   }
 
-  async createUser(insertUser: InsertUser): Promise<User> {
+  async createUser(userData: Omit<InsertUser, "password"> & { hashedPassword: string }): Promise<User> {
     const [user] = await db
       .insert(users)
-      .values(insertUser)
+      .values(userData)
       .returning();
     return user;
   }
@@ -148,6 +149,10 @@ export class DatabaseStorage implements IStorage {
       .where(eq(insights.campaignId, campaignId))
       .returning();
     return updatedInsight;
+  }
+
+  async getCampaignsByUser(userId: string): Promise<Campaign[]> {
+    return await db.select().from(campaigns).where(eq(campaigns.userId, userId));
   }
 }
 

@@ -1,5 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { Edit, ChartLine, Zap, Bell, User } from "lucide-react";
+import { AuthNav } from "./auth-nav";
 
 // Qortex Q Logo Component
 const QortexLogo = ({ className }: { className?: string }) => (
@@ -59,12 +60,7 @@ export default function Navigation() {
             <button className="text-muted-foreground hover:text-foreground">
               <Bell className="h-5 w-5" />
             </button>
-            <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
-                <span className="text-primary-foreground text-sm font-medium">DT</span>
-              </div>
-              <span className="text-sm font-medium text-foreground">Dave Tarleton</span>
-            </div>
+            <AuthNav />
           </div>
         </div>
       </div>

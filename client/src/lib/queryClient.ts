@@ -15,6 +15,12 @@ export async function apiRequest(
   const headers: Record<string, string> = {};
   let body: BodyInit | undefined;
 
+  // Add auth token if available
+  const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
+  if (token) {
+    headers["Authorization"] = `Bearer ${token}`;
+  }
+
   if (data) {
     if (data instanceof FormData) {
       // Don't set Content-Type for FormData - browser will set it with boundary
@@ -32,6 +38,12 @@ export async function apiRequest(
     credentials: "include",
   });
 
+  if (res.status === 401) {
+    // Token expired or invalid, redirect to login
+    localStorage.removeItem("token");
+    window.location.href = "/login";
+  }
+
   await throwIfResNotOk(res);
   return res;
 }
@@ -42,12 +54,21 @@ export const getQueryFn: <T>(options: {
 }) => QueryFunction<T> =
   ({ on401: unauthorizedBehavior }) =>
   async ({ queryKey }) => {
+    const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
+    const headers: HeadersInit = token ? { Authorization: `Bearer ${token}` } : {};
+    
     const res = await fetch(queryKey[0] as string, {
       credentials: "include",
+      headers,
     });
 
     if (unauthorizedBehavior === "returnNull" && res.status === 401) {
       return null;
+    }
+    
+    if (res.status === 401 && unauthorizedBehavior === "throw") {
+      localStorage.removeItem("token");
+      window.location.href = "/login";
     }
 
     await throwIfResNotOk(res);

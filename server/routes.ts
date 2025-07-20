@@ -5,6 +5,8 @@ import { WebSocketServer, WebSocket } from "ws";
 import { storage } from "./storage";
 import { insertCampaignSchema, insertCreativeAssetSchema } from "@shared/schema";
 import { transcribeVideo, summarizeCreative, generateInsights } from "./openai";
+import { authenticate, canAccessCampaign, type AuthRequest } from "./auth";
+import { registerAuthRoutes } from "./authRoutes";
 import multer from "multer";
 import path from "path";
 import fs from "fs";
@@ -20,6 +22,9 @@ const upload = multer({
 
 export async function registerRoutes(app: Express): Promise<Server> {
   const httpServer = createServer(app);
+  
+  // Register authentication routes
+  registerAuthRoutes(app);
   
   // Serve uploaded files statically
   app.use('/uploads', express.static('uploads'));
@@ -56,22 +61,32 @@ export async function registerRoutes(app: Express): Promise<Server> {
   }
 
   // Campaign routes
-  app.get("/api/campaigns/:id", async (req, res) => {
+  app.get("/api/campaigns/:id", authenticate, async (req: AuthRequest, res) => {
     try {
       const campaign = await storage.getCampaignWithAssets(req.params.id);
       if (!campaign) {
         return res.status(404).json({ message: "Campaign not found" });
       }
+      
+      // Check access permissions
+      const hasAccess = await canAccessCampaign(req.user!.id, campaign.id);
+      if (!hasAccess) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+      
       res.json(campaign);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch campaign" });
     }
   });
 
-  app.post("/api/campaigns", async (req, res) => {
+  app.post("/api/campaigns", authenticate, async (req: AuthRequest, res) => {
     try {
       const campaignData = insertCampaignSchema.parse(req.body);
-      const campaign = await storage.createCampaign(campaignData);
+      const campaign = await storage.createCampaign({
+        ...campaignData,
+        userId: req.user!.id,
+      });
       res.json(campaign);
     } catch (error) {
       console.error("Campaign creation error:", error);
@@ -79,8 +94,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch("/api/campaigns/:id", async (req, res) => {
+  app.patch("/api/campaigns/:id", authenticate, async (req: AuthRequest, res) => {
     try {
+      // Check access permissions
+      const hasAccess = await canAccessCampaign(req.user!.id, req.params.id);
+      if (!hasAccess) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+      
       // Convert string dates to Date objects for timestamp fields
       const updateData = { ...req.body };
       if (updateData.flightStart && typeof updateData.flightStart === 'string') {
@@ -98,8 +119,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get user's campaigns
+  app.get("/api/campaigns", authenticate, async (req: AuthRequest, res) => {
+    try {
+      const userCampaigns = await storage.getCampaignsByUser(req.user!.id);
+      res.json(userCampaigns);
+    } catch (error) {
+      console.error("Failed to fetch campaigns:", error);
+      res.status(500).json({ message: "Failed to fetch campaigns" });
+    }
+  });
+
   // File upload route
-  app.post("/api/campaigns/:id/videos", upload.single('video'), async (req, res) => {
+  app.post("/api/campaigns/:id/videos", authenticate, upload.single('video'), async (req: AuthRequest, res) => {
     try {
       if (!req.file) {
         return res.status(400).json({ message: "No video file uploaded" });

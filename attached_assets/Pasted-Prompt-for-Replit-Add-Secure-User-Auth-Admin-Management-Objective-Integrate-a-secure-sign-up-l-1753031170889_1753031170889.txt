@@ -1,0 +1,247 @@
+Prompt for Replit – Add Secure User Auth & Admin Management
+
+Objective: Integrate a secure sign-up/login system (email + OAuth) into AVIIG, replacing the static “User profile” glyph in the top-right nav with a real authenticated dropdown. Persist user accounts in the existing Replit (Postgres 15 / Neon) database via Prisma. Add role-based access so only the owner of a Campaign (or an Admin) can view/edit it.
+
+Stack Choices
+• Auth.js (v1, formerly NextAuth) for session + OAuth & email-password flows.
+• Prisma Adapter for Postgres.
+• bcrypt for password hashing.
+• next-auth@beta middleware for route protection.
+• Optional: Google OAuth key for social sign-in (easy demo).
+• Use HTTP-only, Secure, SameSite=Lax session cookies; 30-day rolling expiry.
+• CSRF built-in to Auth.js forms.
+
+⸻
+
+1 · Prisma Schema Additions
+
+Append to schema.prisma (after your campaign & catalog models):
+
+model User {
+  id            String   @id @default(cuid())
+  name          String?
+  email         String   @unique
+  emailVerified DateTime?
+  image         String?
+  hashedPassword String?
+  role          Role      @default(USER)
+  campaigns     Campaign[]
+  sessions      Session[]
+  accounts      Account[]
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+model Account {
+  id                 String   @id @default(cuid())
+  userId             String
+  type               String
+  provider           String
+  providerAccountId  String
+  refresh_token      String?  @db.Text
+  access_token       String?  @db.Text
+  expires_at         Int?
+  token_type         String?
+  scope              String?
+  id_token           String?  @db.Text
+  session_state      String?
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+Run:
+
+npx prisma migrate dev --name auth_tables
+npx prisma generate
+
+
+⸻
+
+2 · Install Auth.js & bcrypt
+
+npm i next-auth@beta @auth/prisma-adapter bcrypt
+
+
+⸻
+
+3 · Configure Auth.js
+
+Create src/pages/api/auth/[...nextauth].ts:
+
+import NextAuth, { NextAuthOptions } from "next-auth";
+import { PrismaAdapter } from "@auth/prisma-adapter";
+import { prisma } from "@/server/db";
+import Credentials from "next-auth/providers/credentials";
+import GoogleProvider from "next-auth/providers/google";
+import bcrypt from "bcrypt";
+
+export const authOptions: NextAuthOptions = {
+  adapter: PrismaAdapter(prisma),
+  session: { strategy: "database" },
+  pages: {
+    signIn: "/auth/signin",
+  },
+  providers: [
+    GoogleProvider({
+      clientId: process.env.GOOGLE_CLIENT_ID!,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+      allowDangerousEmailAccountLinking: true,
+    }),
+    Credentials({
+      name: "Email",
+      credentials: {
+        email: { label: "Email", type: "text" },
+        password: { label: "Password", type: "password" },
+      },
+      async authorize(creds) {
+        const user = await prisma.user.findUnique({ where: { email: creds.email } });
+        if (!user || !user.hashedPassword) return null;
+        const ok = await bcrypt.compare(creds.password, user.hashedPassword);
+        return ok ? user : null;
+      },
+    }),
+  ],
+  cookies: {
+    sessionToken: {
+      name: `__Secure-next-auth.session-token`,
+      options: { httpOnly: true, sameSite: "lax", path: "/", secure: true },
+    },
+  },
+  callbacks: {
+    async session({ session, user }) {
+      if (session.user) {
+        session.user.id = user.id;
+        session.user.role = user.role;
+      }
+      return session;
+    },
+  },
+};
+export default NextAuth(authOptions);
+
+Create env.example updates:
+
+NEXTAUTH_SECRET=replace_me
+NEXTAUTH_URL=https://<your-replit-subdomain>.replit.app
+GOOGLE_CLIENT_ID=xxx
+GOOGLE_CLIENT_SECRET=yyy
+
+Set these keys in Replit Secrets.
+
+⸻
+
+4 · Sign-In / Sign-Up UI
+
+4.1 AuthNav Component (replaces static avatar)
+
+src/components/AuthNav.tsx
+
+"use client";
+import { useSession, signIn, signOut } from "next-auth/react";
+import { Avatar, DropdownMenu, DropdownMenuItem } from "@/components/ui";
+
+export default function AuthNav() {
+  const { data: session, status } = useSession();
+  if (status === "loading") return null;
+
+  if (!session) return (
+    <button onClick={()=>signIn()} className="text-sm font-medium">Sign&nbsp;in</button>
+  );
+
+  return (
+    <DropdownMenu>
+      <Avatar src={session.user?.image ?? undefined} />
+      <DropdownMenuItem onSelect={()=>signOut()}>Sign out</DropdownMenuItem>
+    </DropdownMenu>
+  );
+}
+
+Import <AuthNav /> into your Header component, replacing the placeholder avatar.
+
+4.2 Auth Pages
+
+Create /pages/auth/signin.tsx with shadcn/ui form (email/password + “Continue with Google”). Use signIn("credentials",…).
+
+Add /pages/auth/register.tsx to hash password and create user:
+
+const hashed = await bcrypt.hash(password, 12);
+await prisma.user.create({ data: { email, hashedPassword: hashed } });
+
+Redirect into / after registration.
+
+⸻
+
+5 · Protect API Routes & Server Actions
+
+Add middleware src/middleware.ts:
+
+import { withAuth } from "next-auth/middleware";
+export default withAuth({
+  pages: { signIn: "/auth/signin" },
+});
+export const config = { matcher: ["/api/((?!public).*)","/campaign/:path*"] };
+
+Any route not starting with /api/public requires auth.
+
+In placement-expand API handler, check:
+
+import { getServerSession } from "next-auth";
+...
+const session = await getServerSession(req, res, authOptions);
+if (!session) return res.status(401).end();
+
+
+⸻
+
+6 · Row-Level Access in Prisma
+
+When fetching Campaigns:
+
+await prisma.campaign.findMany({ where: { userId: session.user.id } });
+
+When creating:
+
+await prisma.campaign.create({ data: { ..., userId: session.user.id } });
+
+Add userId String FK to Campaign model if not present.
+
+Admin check:
+
+if (session.user.role !== "ADMIN") { ... }
+
+
+⸻
+
+7 · Security Hardening Checklist
+	•	HTTPS only – Replit production URL uses HTTPS; local dev fine.
+	•	NEXTAUTH_SECRET is long, random (32+ bytes).
+	•	bcrypt costFactor 12 adequate.
+	•	2FA: enable email-magic-link or OTP later via NextAuth “email” provider.
+	•	Redis auth set if queue uses Redis Cloud/Upstash.
+	•	CSP Headers: in next.config.js set strict CSP if embedding.
+	•	Rate-limit auth routes with middleware (@edge-rate-limit Upstash).
+	•	Rotate secrets every 6-12 months.
+
+⸻
+
+END OF PROMPT

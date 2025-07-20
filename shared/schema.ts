@@ -1,4 +1,4 @@
-import { pgTable, text, serial, timestamp, decimal, json, varchar, boolean } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, timestamp, decimal, json, varchar, boolean, integer } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 import { relations } from "drizzle-orm";
@@ -41,6 +41,10 @@ export const insights = pgTable("insights", {
 export const campaignRelations = relations(campaigns, ({ many, one }) => ({
   videos: many(creativeAssets),
   insights: one(insights),
+  user: one(users, {
+    fields: [campaigns.userId],
+    references: [users.id],
+  }),
 }));
 
 export const creativeAssetRelations = relations(creativeAssets, ({ one }) => ({
@@ -85,17 +89,90 @@ export type InsertCreativeAsset = z.infer<typeof insertCreativeAssetSchema>;
 export type Insight = typeof insights.$inferSelect;
 export type InsertInsight = z.infer<typeof insertInsightSchema>;
 
-// Keep existing users table for compatibility
+// Enhanced users table with secure authentication
 export const users = pgTable("users", {
-  id: serial("id").primaryKey(),
-  username: text("username").notNull().unique(),
-  password: text("password").notNull(),
+  id: text("id").primaryKey().$defaultFn(() => `user_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`),
+  name: varchar("name", { length: 255 }),
+  email: varchar("email", { length: 255 }).notNull().unique(),
+  emailVerified: timestamp("email_verified", { withTimezone: true }),
+  image: text("image"),
+  hashedPassword: text("hashed_password"),
+  role: varchar("role", { length: 50 }).notNull().default("USER"),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
 });
 
+export const sessions = pgTable("sessions", {
+  id: text("id").primaryKey().$defaultFn(() => `sess_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`),
+  sessionToken: text("session_token").notNull().unique(),
+  userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  expires: timestamp("expires", { withTimezone: true }).notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const accounts = pgTable("accounts", {
+  id: text("id").primaryKey().$defaultFn(() => `acc_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`),
+  userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  type: varchar("type", { length: 255 }).notNull(),
+  provider: varchar("provider", { length: 255 }).notNull(),
+  providerAccountId: text("provider_account_id").notNull(),
+  refreshToken: text("refresh_token"),
+  accessToken: text("access_token"),
+  expiresAt: integer("expires_at"),
+  tokenType: varchar("token_type", { length: 255 }),
+  scope: text("scope"),
+  idToken: text("id_token"),
+  sessionState: text("session_state"),
+});
+
+export const verificationTokens = pgTable("verification_tokens", {
+  identifier: varchar("identifier", { length: 255 }).notNull(),
+  token: text("token").notNull().unique(),
+  expires: timestamp("expires", { withTimezone: true }).notNull(),
+});
+
+// Relations
+export const userRelations = relations(users, ({ many }) => ({
+  campaigns: many(campaigns),
+  sessions: many(sessions),
+  accounts: many(accounts),
+}));
+
+export const sessionRelations = relations(sessions, ({ one }) => ({
+  user: one(users, {
+    fields: [sessions.userId],
+    references: [users.id],
+  }),
+}));
+
+export const accountRelations = relations(accounts, ({ one }) => ({
+  user: one(users, {
+    fields: [accounts.userId],
+    references: [users.id],
+  }),
+}));
+
+// Types and schemas
 export type User = typeof users.$inferSelect;
-export type InsertUser = z.infer<typeof insertUserSchema>;
+export type Session = typeof sessions.$inferSelect;
+export type Account = typeof accounts.$inferSelect;
 
-export const insertUserSchema = createInsertSchema(users).pick({
-  username: true,
-  password: true,
+export const insertUserSchema = createInsertSchema(users).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+  emailVerified: true,
+}).extend({
+  email: z.string().email(),
+  password: z.string().min(8, "Password must be at least 8 characters"),
+  name: z.string().optional(),
+  role: z.enum(["USER", "ADMIN"]).default("USER"),
 });
+
+export const loginSchema = z.object({
+  email: z.string().email(),
+  password: z.string(),
+});
+
+export type InsertUser = z.infer<typeof insertUserSchema>;
+export type LoginData = z.infer<typeof loginSchema>;
