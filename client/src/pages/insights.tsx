@@ -120,29 +120,13 @@ export default function Insights() {
   }
 
   const { data: campaign, isLoading: campaignLoading, error: campaignError } = useQuery({
-    queryKey: ['/api/campaigns', campaignId],
-    queryFn: async () => {
-      const response = await fetch(`/api/campaigns/${campaignId}`);
-      if (!response.ok) {
-        console.error('Failed to fetch campaign:', response.status, response.statusText);
-        throw new Error('Failed to fetch campaign');
-      }
-      return response.json();
-    },
+    queryKey: [`/api/campaigns/${campaignId}`],
     enabled: !!campaignId,
     retry: 3,
   });
 
   const { data: insights, isLoading: insightsLoading, error: insightsError } = useQuery({
-    queryKey: ['/api/campaigns', campaignId, 'insights'],
-    queryFn: async () => {
-      const response = await fetch(`/api/campaigns/${campaignId}/insights`);
-      if (!response.ok) {
-        console.error('Failed to fetch insights:', response.status, response.statusText);
-        throw new Error('Failed to fetch insights');
-      }
-      return response.json();
-    },
+    queryKey: [`/api/campaigns/${campaignId}/insights`],
     enabled: !!campaignId,
     retry: 3,
   });
