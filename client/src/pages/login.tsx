@@ -13,10 +13,14 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Alert, AlertDescription } from "@/components/ui/alert";
 // Qortex Q Logo Component
 const QortexLogo = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 32 32" className={className} fill="currentColor">
-    <path d="M16 2C8.3 2 2 8.3 2 16s6.3 14 14 14 14-6.3 14-14S23.7 2 16 2zm0 24c-5.5 0-10-4.5-10-10S10.5 6 16 6s10 4.5 10 10-4.5 10-10 10z"/>
-    <path d="M20.8 12.2c-.4-.4-1-.4-1.4 0L16 15.6l-3.4-3.4c-.4-.4-1-.4-1.4 0s-.4 1 0 1.4L14.6 17l-3.4 3.4c-.4.4-.4 1 0 1.4.2.2.5.3.7.3s.5-.1.7-.3L16 18.4l3.4 3.4c.2.2.5.3.7.3s.5-.1.7-.3c.4-.4.4-1 0-1.4L17.4 17l3.4-3.4c.4-.4.4-1 0-1.4z"/>
-    <text x="16" y="20" textAnchor="middle" fontSize="8" fontWeight="bold" fill="currentColor">Q</text>
+  <svg viewBox="0 0 40 40" className={className} fill="currentColor">
+    {/* Geometric Q design inspired by Qortex logo */}
+    {/* Outer frame */}
+    <path d="M8 8 L8 28 L20 28 L20 24 L12 24 L12 12 L28 12 L28 24 L24 24 L24 28 L32 28 L32 8 Z" />
+    {/* Inner overlap creating depth */}
+    <path d="M12 12 L12 20 L20 20 L20 16 L16 16 L16 12 Z" opacity="0.3" />
+    {/* Q tail */}
+    <path d="M20 20 L28 28 L32 28 L32 24 L28 24 L24 20 Z" />
   </svg>
 );
 import { Loader2 } from "lucide-react";
