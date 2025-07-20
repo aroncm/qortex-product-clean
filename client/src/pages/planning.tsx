@@ -235,16 +235,6 @@ export default function Planning() {
       return;
     }
 
-    // Check if this is demo data based on form values
-    const formValues = form.getValues();
-    if (formValues.name === "TechFlow Pro Q1 Launch Campaign" && 
-        formValues.advertiser === "TechFlow Inc." &&
-        uploadedFiles.some(f => f.fileName === "TechFlow_User_Testimonials_30s.mp4")) {
-      // This is demo data, redirect directly to demo insights
-      setLocation('/insights/demo_campaign_2025');
-      return;
-    }
-
     generateInsightsMutation.mutate();
   };
 
@@ -260,49 +250,17 @@ export default function Planning() {
 
       <Card className="card-shadow mb-6">
         <CardContent className="p-6">
-          <div className="flex justify-between items-center mb-6">
-            <div>
-              <h3 className="text-xl font-semibold text-foreground">
-                {currentStep === 1 && "Campaign Details"}
-                {currentStep === 2 && "Video Creative Uploads"}
-                {currentStep === 3 && "Generate Insights"}
-              </h3>
-              <p className="text-sm text-muted-foreground">
-                {currentStep === 1 && "Input your campaign details"}
-                {currentStep === 2 && "Upload your video creative files"}
-                {currentStep === 3 && "Generate AI-powered insights for your campaign"}
-              </p>
-            </div>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => {
-                // Load demo campaign data into form
-                form.setValue('name', 'TechFlow Pro Q1 Launch Campaign');
-                form.setValue('advertiser', 'TechFlow Inc.');
-                form.setValue('objective', 'Brand Awareness');
-                form.setValue('flightStart', '2025-02-01');
-                form.setValue('flightEnd', '2025-03-31');
-                form.setValue('budget', '250000');
-                form.setValue('brandBrief', 'TechFlow Pro is a revolutionary productivity platform designed for modern remote teams. Our target audience includes project managers, team leads, and productivity-focused professionals aged 25-45 who work in fast-paced environments.\n\nKey messaging focuses on efficiency, collaboration, and work-life balance. We want to position TechFlow Pro as the essential tool that transforms chaotic workflows into streamlined processes.');
-                // Don't set campaignId here - let it be created normally, then mark it as demo
-                setUploadedFiles([{
-                  id: 'demo_video_001',
-                  fileName: 'TechFlow_User_Testimonials_30s.mp4',
-                  fileSize: '24.4 MB',
-                  duration: '30s',
-                  resolution: '1920x1080',
-                  // Demo video - special handling for preview
-                }]);
-                toast({
-                  title: "Demo data loaded",
-                  description: "Sample campaign data has been loaded into the form.",
-                });
-              }}
-              className="bg-green-500 hover:bg-green-600 text-white border-green-500"
-            >
-              Load Demo Data
-            </Button>
+          <div className="mb-6">
+            <h3 className="text-xl font-semibold text-foreground">
+              {currentStep === 1 && "Campaign Details"}
+              {currentStep === 2 && "Video Creative Uploads"}
+              {currentStep === 3 && "Generate Insights"}
+            </h3>
+            <p className="text-sm text-muted-foreground">
+              {currentStep === 1 && "Input your campaign details"}
+              {currentStep === 2 && "Upload your video creative files"}
+              {currentStep === 3 && "Generate AI-powered insights for your campaign"}
+            </p>
           </div>
           
           <CampaignStepper
