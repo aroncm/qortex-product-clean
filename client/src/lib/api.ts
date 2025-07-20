@@ -29,8 +29,11 @@ export async function apiRequest(method: string, path: string, body?: any) {
   }
 
   if (!response.ok) {
-    const error = await response.json().catch(() => ({ message: 'Request failed' }));
-    throw new Error(error.message || `Request failed: ${response.status}`);
+    const errorData = await response.json().catch(() => ({ message: 'Request failed' }));
+    const error: any = new Error(errorData.message || `Request failed: ${response.status}`);
+    error.response = response;
+    error.alreadyAnalyzed = errorData.alreadyAnalyzed;
+    throw error;
   }
 
   return response;

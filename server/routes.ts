@@ -389,13 +389,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "No videos to analyze" });
       }
 
-      // Check if any video has already been analyzed (has transcript)
-      const analyzedVideos = campaign.videos.filter(video => video.transcript);
-      if (analyzedVideos.length > 0) {
-        return res.status(409).json({ 
-          message: "A video you are attempting to analyze has already been analyzed. The insights are available in your campaign dashboard.",
-          alreadyAnalyzed: true
-        });
+      // Check if any video has already been analyzed across ALL user campaigns
+      const allUserCampaigns = await storage.getCampaignsByUser(req.user!.id);
+      const videoFileNames = campaign.videos.map(v => v.fileName);
+      
+      for (const userCampaign of allUserCampaigns) {
+        const existingVideos = await storage.getCreativeAssetsByCampaign(userCampaign.id);
+        for (const existingVideo of existingVideos) {
+          // Check if same filename exists and has been analyzed (has transcript)
+          if (videoFileNames.includes(existingVideo.fileName) && existingVideo.transcript) {
+            return res.status(409).json({ 
+              message: "A video you are attempting to analyze has already been analyzed. The insights are available in your campaign dashboard.",
+              alreadyAnalyzed: true
+            });
+          }
+        }
       }
 
       res.json({ message: "Analysis started", campaignId });

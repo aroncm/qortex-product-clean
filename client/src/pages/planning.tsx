@@ -32,6 +32,7 @@ export default function Planning() {
   const [currentStep, setCurrentStep] = useState(1);
   const [campaignId, setCampaignId] = useState<string | null>(null);
   const [uploadedFiles, setUploadedFiles] = useState<any[]>([]);
+  const [isCreatingCampaign, setIsCreatingCampaign] = useState(false);
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -113,8 +114,12 @@ export default function Planning() {
     },
     onSuccess: (campaign) => {
       setCampaignId(campaign.id);
+      setIsCreatingCampaign(false);
       queryClient.invalidateQueries({ queryKey: ['/api/campaigns', campaign.id] });
     },
+    onError: () => {
+      setIsCreatingCampaign(false);
+    }
   });
 
   const updateCampaignMutation = useMutation({
@@ -177,7 +182,9 @@ export default function Planning() {
           // Only auto-save when on step 1 to prevent interference with file uploads
           if (campaignId) {
             updateCampaignMutation.mutate(data);
-          } else {
+          } else if (!isCreatingCampaign && !createCampaignMutation.isPending) {
+            // Prevent duplicate campaign creation
+            setIsCreatingCampaign(true);
             createCampaignMutation.mutate(data);
           }
         }
@@ -186,7 +193,7 @@ export default function Planning() {
       return () => clearTimeout(timeout);
     });
     return () => subscription.unsubscribe();
-  }, [form.watch, campaignId, currentStep]);
+  }, [form.watch, campaignId, currentStep, isCreatingCampaign, createCampaignMutation.isPending]);
 
   const onNext = async () => {
     if (currentStep === 1) {
