@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useLocation } from "wouter";
-import { Plus, Calendar, DollarSign } from "lucide-react";
+import { Plus, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import CampaignCard from "@/components/campaign-card";
@@ -69,41 +69,29 @@ export default function Dashboard() {
         </div>
 
         {/* Summary Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8 max-w-2xl">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Campaigns</CardTitle>
+              <CardTitle className="text-sm font-medium">Total Campaigns Analyzed</CardTitle>
               <Calendar className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{campaigns.length}</div>
+              <div className="text-2xl font-bold">{campaigns.filter((c: any) => c.insights?.id).length}</div>
               <p className="text-xs text-muted-foreground">
-                {campaigns.filter((c: any) => c.insights?.id).length} completed
+                Completed with insights
               </p>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Active Campaigns</CardTitle>
+              <CardTitle className="text-sm font-medium">Total Campaign Drafts</CardTitle>
               <Calendar className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">
                 {campaigns.filter((c: any) => !c.insights?.id).length}
               </div>
-              <p className="text-xs text-muted-foreground">In draft or processing</p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Budget</CardTitle>
-              <DollarSign className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">
-                ${campaigns.reduce((sum: number, c: any) => sum + (parseFloat(c.budget) || 0), 0).toLocaleString()}
-              </div>
-              <p className="text-xs text-muted-foreground">Across all campaigns</p>
+              <p className="text-xs text-muted-foreground">Still being drafted</p>
             </CardContent>
           </Card>
         </div>
