@@ -104,10 +104,18 @@ export default function CampaignCard({ campaign }: CampaignCardProps) {
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuItem
-                onClick={() => setLocation(status === "Done" ? `/insights/${campaign.id}` : `/analysis/${campaign.id}`)}
+                onClick={() => {
+                  if (status === "Done") {
+                    setLocation(`/insights/${campaign.id}`);
+                  } else {
+                    // Store campaign ID for the planning page to load
+                    localStorage.setItem('editingCampaignId', campaign.id);
+                    setLocation('/');
+                  }
+                }}
               >
                 <Eye className="h-4 w-4 mr-2" />
-                {status === "Done" ? "View Insights" : "View Analysis"}
+                {status === "Done" ? "View Insights" : "Continue Editing"}
               </DropdownMenuItem>
               <DropdownMenuItem
                 onClick={() => duplicateMutation.mutate()}

@@ -35,6 +35,21 @@ export default function Planning() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
+  // Check if we're editing an existing campaign
+  const editingCampaignId = localStorage.getItem('editingCampaignId');
+  
+  // Load existing campaign data if editing
+  const { data: existingCampaign } = useQuery({
+    queryKey: [`/api/campaigns/${editingCampaignId}`],
+    enabled: !!editingCampaignId,
+  });
+
+  // Load existing campaign files if editing
+  const { data: existingFiles } = useQuery({
+    queryKey: [`/api/campaigns/${editingCampaignId}/videos`],
+    enabled: !!editingCampaignId && currentStep === 2,
+  });
+
   const form = useForm<CampaignFormData>({
     resolver: zodResolver(campaignSchema),
     defaultValues: {
@@ -47,6 +62,42 @@ export default function Planning() {
       brandBrief: "",
     },
   });
+
+  // Load existing campaign data into the form
+  useEffect(() => {
+    if (existingCampaign && editingCampaignId) {
+      // Set campaign ID
+      setCampaignId(existingCampaign.id);
+      
+      // Pre-fill form with existing data
+      form.setValue('name', existingCampaign.name || '');
+      form.setValue('advertiser', existingCampaign.advertiser || '');
+      form.setValue('objective', existingCampaign.objective || '');
+      form.setValue('budget', existingCampaign.budget?.toString() || '');
+      form.setValue('brandBrief', existingCampaign.brandBrief || '');
+      
+      // Format dates for input fields
+      if (existingCampaign.flightStart) {
+        const startDate = new Date(existingCampaign.flightStart);
+        form.setValue('flightStart', startDate.toISOString().split('T')[0]);
+      }
+      if (existingCampaign.flightEnd) {
+        const endDate = new Date(existingCampaign.flightEnd);
+        form.setValue('flightEnd', endDate.toISOString().split('T')[0]);
+      }
+      
+      // Clear the editing ID from localStorage
+      localStorage.removeItem('editingCampaignId');
+      
+      // Determine which step to show based on campaign data
+      if (existingCampaign.videos && existingCampaign.videos.length > 0) {
+        setCurrentStep(3); // If videos exist, go to insights generation step
+        setUploadedFiles(existingCampaign.videos);
+      } else if (existingCampaign.brandBrief) {
+        setCurrentStep(2); // If brief exists but no videos, go to upload step
+      }
+    }
+  }, [existingCampaign, editingCampaignId, form]);
 
   // Auto-save functionality
   const createCampaignMutation = useMutation({
@@ -455,7 +506,32 @@ export default function Planning() {
                   </div>
                   
                   {/* Submit Button */}
-                  <div className="flex justify-center mt-8 pt-6 border-t border-border">
+                  <div className="flex justify-center gap-4 mt-8 pt-6 border-t border-border">
+                    <Button
+                      type="button"
+                      size="lg"
+                      variant="outline"
+                      onClick={async () => {
+                        const formData = form.getValues();
+                        if (campaignId) {
+                          await updateCampaignMutation.mutateAsync(formData);
+                          toast({
+                            title: "Draft saved",
+                            description: "Your campaign has been saved. You can continue editing later from My Campaigns.",
+                          });
+                        } else {
+                          await createCampaignMutation.mutateAsync(formData);
+                          toast({
+                            title: "Draft saved",
+                            description: "Your campaign has been saved. You can continue editing later from My Campaigns.",
+                          });
+                        }
+                      }}
+                      disabled={!form.getValues().name || !form.getValues().advertiser || createCampaignMutation.isPending || updateCampaignMutation.isPending}
+                      className="px-8 py-3 text-lg"
+                    >
+                      {(createCampaignMutation.isPending || updateCampaignMutation.isPending) ? "Saving..." : "Save Draft"}
+                    </Button>
                     <Button
                       type="button"
                       size="lg"
