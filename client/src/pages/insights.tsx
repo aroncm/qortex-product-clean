@@ -12,6 +12,19 @@ import ContentRecommendationsTable from "@/components/content-recommendations-ta
 import CreativeTabs from "@/components/creative-tabs";
 import { useState } from "react";
 
+interface Campaign {
+  id: string;
+  name: string;
+  advertiser: string;
+  videos: any[];
+}
+
+interface Insights {
+  id: string;
+  audiences: any[];
+  content: any[];
+}
+
 // Helper functions for dynamic brand styling
 function getBrandGradient(advertiser: string): string {
   const advertiserLower = advertiser.toLowerCase();
@@ -120,13 +133,13 @@ export default function Insights() {
     );
   }
 
-  const { data: campaign, isLoading: campaignLoading, error: campaignError } = useQuery({
+  const { data: campaign, isLoading: campaignLoading, error: campaignError } = useQuery<Campaign>({
     queryKey: [`/api/campaigns/${campaignId}`],
     enabled: !!campaignId,
     retry: 3,
   });
 
-  const { data: insights, isLoading: insightsLoading, error: insightsError } = useQuery({
+  const { data: insights, isLoading: insightsLoading, error: insightsError } = useQuery<Insights>({
     queryKey: [`/api/campaigns/${campaignId}/insights`],
     enabled: !!campaignId,
     retry: 3,
@@ -452,7 +465,7 @@ export default function Insights() {
             <CardContent className="p-4 text-center">
               <div className="text-2xl font-bold text-primary">
                 {isPerCreativeFormat 
-                  ? creativeInsights.reduce((acc, ci) => acc + (ci.audiences?.length || 0), 0) 
+                  ? creativeInsights.reduce((acc: number, ci: any) => acc + (ci.audiences?.length || 0), 0) 
                   : currentAudiences?.length || 0}
               </div>
               <div className="text-sm text-muted-foreground">Inferred Audiences</div>
@@ -462,7 +475,7 @@ export default function Insights() {
             <CardContent className="p-4 text-center">
               <div className="text-2xl font-bold text-secondary">
                 {isPerCreativeFormat 
-                  ? creativeInsights.reduce((acc, ci) => acc + (ci.contentProfiles?.length || 0), 0) 
+                  ? creativeInsights.reduce((acc: number, ci: any) => acc + (ci.contentProfiles?.length || 0), 0) 
                   : currentContentProfiles?.length || 0}
               </div>
               <div className="text-sm text-muted-foreground">Content Profiles</div>
@@ -496,7 +509,7 @@ export default function Insights() {
           {/* Video Navigation - Only show if multiple videos */}
           {videos.length > 1 && (
             <div className="flex items-center space-x-3 mb-6 overflow-x-auto pb-2">
-              {videos.map((video, index) => (
+              {videos.map((video: any, index: number) => (
                 <div
                   key={video.id}
                   onClick={() => setSelectedVideoIndex(index)}
@@ -753,14 +766,14 @@ export default function Insights() {
                 }}
               />
             ) : (
-              <ContentProfileTable
-                profiles={currentContentProfiles || []}
-                onExportProfile={(profile) => {
+              <ContentRecommendationsTable
+                recommendations={currentContentProfiles || []}
+                onExportRecommendation={(recommendation) => {
                   toast({
                     title: "Profile exported",
-                    description: `${profile.name} profile details copied to clipboard.`,
+                    description: `Profile details copied to clipboard.`,
                   });
-                  navigator.clipboard.writeText(JSON.stringify(profile, null, 2));
+                  navigator.clipboard.writeText(JSON.stringify(recommendation, null, 2));
                 }}
               />
             )}
