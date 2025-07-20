@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useLocation, Link } from "wouter";
 import { useWebSocket } from "@/lib/websocket";
 import { useQuery } from "@tanstack/react-query";
+import { queryClient } from "@/lib/queryClient";
 import { AlertTriangle, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -109,6 +110,8 @@ export default function Analysis() {
   // Redirect to insights when complete
   useEffect(() => {
     if (progress?.step === "complete") {
+      // Invalidate campaigns cache to ensure dashboard shows updated status
+      queryClient.invalidateQueries({ queryKey: ['/api/campaigns'] });
       setTimeout(() => {
         setLocation(`/insights/${campaignId}`);
       }, 2000);

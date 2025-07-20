@@ -17,10 +17,19 @@ export default function Dashboard() {
     }
   }, [authLoading, user, setLocation]);
 
-  const { data: campaigns = [], isLoading: campaignsLoading } = useQuery({
+  const { data: campaigns = [], isLoading: campaignsLoading, refetch } = useQuery({
     queryKey: ['/api/campaigns'],
     enabled: !!user,
+    refetchOnWindowFocus: true,
+    refetchOnMount: 'always',
   });
+
+  // Refetch campaigns when navigating to dashboard
+  useEffect(() => {
+    if (user) {
+      refetch();
+    }
+  }, [user, refetch]);
 
   if (authLoading || campaignsLoading) {
     return (
