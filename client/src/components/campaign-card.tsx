@@ -50,7 +50,8 @@ export default function CampaignCard({ campaign }: CampaignCardProps) {
         description: "Your campaign has been successfully duplicated.",
       });
       queryClient.invalidateQueries({ queryKey: ['/api/campaigns'] });
-      setLocation(`/campaign/${data.id}`);
+      // Navigate to planning page with the new campaign
+      setLocation(`/`);
     },
     onError: () => {
       toast({
@@ -103,10 +104,10 @@ export default function CampaignCard({ campaign }: CampaignCardProps) {
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuItem
-                onClick={() => setLocation(status === "Done" ? `/insights/${campaign.id}` : `/campaign/${campaign.id}`)}
+                onClick={() => setLocation(status === "Done" ? `/insights/${campaign.id}` : `/analysis/${campaign.id}`)}
               >
                 <Eye className="h-4 w-4 mr-2" />
-                {status === "Done" ? "View Insights" : "Open Campaign"}
+                {status === "Done" ? "View Insights" : "View Analysis"}
               </DropdownMenuItem>
               <DropdownMenuItem
                 onClick={() => duplicateMutation.mutate()}
