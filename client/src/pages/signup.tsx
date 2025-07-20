@@ -12,12 +12,6 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Loader2 } from "lucide-react";
-import QortexLogoImg from "@/assets/qortex-logo.png";
-
-// Qortex Q Logo Component
-const QortexLogo = ({ className }: { className?: string }) => (
-  <img src={QortexLogoImg} alt="Qortex" className={className} />
-);
 
 const signupSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -70,8 +64,7 @@ export default function SignupPage() {
     <div className="min-h-screen flex items-center justify-center bg-background">
       <div className="max-w-md w-full space-y-8">
         <div className="text-center">
-          <QortexLogo className="mx-auto h-20 w-20 object-contain" />
-          <h2 className="mt-6 text-3xl font-bold text-foreground">
+          <h2 className="text-3xl font-bold text-foreground">
             Create your account
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
