@@ -810,17 +810,18 @@ async function processInsights(campaignId: string, campaign: any, broadcastProgr
       message: "Starting analysis..." 
     });
 
-    let allTranscripts = "";
-    let allSummaries = "";
-
-    // Process each video
-    for (let i = 0; i < campaign.videos.length; i++) {
+    const creativeInsights: any[] = [];
+    const totalVideos = campaign.videos.length;
+    
+    // Process each video individually to generate per-creative insights
+    for (let i = 0; i < totalVideos; i++) {
       const video = campaign.videos[i];
+      const videoProgress = (i / totalVideos);
       
       broadcastProgress(campaignId, {
         step: "transcribing",
-        progress: (i / campaign.videos.length) * 50,
-        message: `Transcribing video ${i + 1} of ${campaign.videos.length}...`
+        progress: Math.floor(videoProgress * 80), // 0-80% for processing all videos
+        message: `Transcribing video ${i + 1} of ${totalVideos}: ${video.fileName}...`
       });
 
       // Transcribe audio - convert web URL back to file path
@@ -841,12 +842,8 @@ async function processInsights(campaignId: string, campaign: any, broadcastProgr
         console.log(`Transcription successful for ${video.fileName}:`, transcription.text.substring(0, 100) + '...');
       } catch (transcribeError) {
         console.error(`Transcription failed for ${video.fileName}:`, transcribeError);
-        
-        // Only use authentic API-based transcription - no demo content
-        console.error(`Failed to transcribe video ${video.fileName}: ${transcribeError.message}`);
         throw new Error(`Video transcription failed for ${video.fileName}. Please ensure: 1) The video file is valid and not corrupted, 2) OpenAI API key is properly configured, 3) The video format is supported (MP4, MOV, AVI). Error: ${transcribeError.message}`);
       }
-      allTranscripts += transcription.text + "\n\n";
 
       // Update asset with transcript
       await storage.updateCreativeAsset(video.id, {
@@ -856,12 +853,12 @@ async function processInsights(campaignId: string, campaign: any, broadcastProgr
 
       broadcastProgress(campaignId, {
         step: "analyzing",
-        progress: 50 + (i / campaign.videos.length) * 30,
-        message: `Analyzing creative themes for video ${i + 1}...`
+        progress: Math.floor(videoProgress * 80 + 10), // Progress within the 80%
+        message: `Analyzing creative themes for ${video.fileName}...`
       });
 
       // Summarize creative with timeout protection
-      console.log(`Starting creative analysis for video ${i + 1}...`);
+      console.log(`Starting creative analysis for ${video.fileName}...`);
       let summary;
       try {
         const timeoutPromise = new Promise((_, reject) => 
@@ -873,97 +870,85 @@ async function processInsights(campaignId: string, campaign: any, broadcastProgr
           timeoutPromise
         ]);
         
-        console.log(`Creative analysis completed for video ${i + 1}`);
+        console.log(`Creative analysis completed for ${video.fileName}`);
       } catch (timeoutError) {
-        console.error(`Creative analysis timed out for video ${i + 1}: ${timeoutError.message}`);
+        console.error(`Creative analysis timed out for ${video.fileName}: ${timeoutError.message}`);
         throw new Error(`Creative analysis failed for ${video.fileName}. The OpenAI API request timed out. Please try again or check your API quota and connectivity.`);
       }
-      
-      allSummaries += summary + "\n\n";
 
       await storage.updateCreativeAsset(video.id, {
         summary
       });
-    }
 
-    broadcastProgress(campaignId, {
-      step: "generating",
-      progress: 80,
-      message: "Generating audience and content insights..."
-    });
+      broadcastProgress(campaignId, {
+        step: "generating",
+        progress: Math.floor(videoProgress * 80 + 20), // Progress within the 80%
+        message: `Generating insights for ${video.fileName}...`
+      });
 
-    // Generate insights with timeout protection
-    let insights;
-    try {
-      const timeoutPromise = new Promise((_, reject) => 
-        setTimeout(() => reject(new Error('Insights generation timeout')), 120000) // Increased to 120 seconds for complex 5+ placement requirements
+      // Generate insights for this specific video
+      let insights;
+      try {
+        const timeoutPromise = new Promise((_, reject) => 
+          setTimeout(() => reject(new Error('Insights generation timeout')), 120000)
+        );
+        
+        insights = await Promise.race([
+          generateInsights(campaign.brandBrief, summary),
+          timeoutPromise
+        ]);
+        
+        console.log(`Insights generation completed for ${video.fileName}`);
+      } catch (timeoutError) {
+        console.error(`Insights generation failed for ${video.fileName}:`, timeoutError.message);
+        throw new Error(`Insights generation failed for ${video.fileName}. The OpenAI API request timed out or failed. Please ensure: 1) Your OpenAI API key is valid and has available quota, 2) You have a stable internet connection, 3) The OpenAI service is operational. Error: ${timeoutError.message}`);
+      }
+
+      // Filter content recommendations by resonance score threshold (70 or above)
+      const RESONANCE_THRESHOLD = 70;
+      const filteredContent = insights.content.filter((item: any) => 
+        item.resonanceScore && item.resonanceScore >= RESONANCE_THRESHOLD
       );
-      
-      insights = await Promise.race([
-        generateInsights(campaign.brandBrief, allSummaries),
-        timeoutPromise
-      ]);
-      
-      console.log('Insights generation completed successfully');
-    } catch (timeoutError) {
-      console.error('Insights generation failed:', timeoutError.message);
-      throw new Error(`Insights generation failed. The OpenAI API request timed out or failed. Please ensure: 1) Your OpenAI API key is valid and has available quota, 2) You have a stable internet connection, 3) The OpenAI service is operational. Error: ${timeoutError.message}`);
+
+      console.log(`Video ${video.fileName}: Applied resonance threshold of ${RESONANCE_THRESHOLD}: ${insights.content.length} -> ${filteredContent.length} content recommendations`);
+
+      // Store per-creative insights
+      creativeInsights.push({
+        creativeId: video.id,
+        fileName: video.fileName,
+        transcriptSummary: summary,
+        audiences: insights.audiences,
+        contentProfiles: filteredContent
+      });
     }
 
     broadcastProgress(campaignId, {
-      step: "scoring",
+      step: "saving",
       progress: 90,
-      message: "Calculating relevance scores..."
+      message: "Saving insights for all creatives..."
     });
 
-    // Filter content recommendations by resonance score threshold (70 or above)
-    const RESONANCE_THRESHOLD = 70;
-    const filteredContent = insights.content.filter((item: any) => 
-      item.resonanceScore && item.resonanceScore >= RESONANCE_THRESHOLD
-    );
-
-    console.log(`Applied resonance threshold of ${RESONANCE_THRESHOLD}: ${insights.content.length} -> ${filteredContent.length} content recommendations`);
-
-    // Save insights
+    // Save insights with per-creative data
     try {
-      console.log('Attempting to save insights:');
-      console.log('- Audiences count:', insights.audiences.length);
-      console.log('- Content count before filter:', insights.content.length);
-      console.log('- Content count after filter:', filteredContent.length);
-      
-      // Log first audience to check format
-      if (insights.audiences.length > 0) {
-        console.log('First audience format:', JSON.stringify(insights.audiences[0], null, 2));
-      }
-      
-      // Log first content to check format
-      if (filteredContent.length > 0) {
-        console.log('First content format:', JSON.stringify(filteredContent[0], null, 2));
-      }
-      
-      // Log any content items missing required fields
-      const invalidContent = filteredContent.filter((item: any) => !item.category);
-      if (invalidContent.length > 0) {
-        console.error('Content items missing category:', JSON.stringify(invalidContent, null, 2));
-      }
+      console.log('Attempting to save per-creative insights:');
+      console.log('- Total creatives:', creativeInsights.length);
+      console.log('- First creative sample:', JSON.stringify(creativeInsights[0], null, 2).substring(0, 500) + '...');
       
       const insightData = {
         campaignId,
-        audiences: insights.audiences,
-        content: filteredContent
+        audiences: [], // Empty as we're storing per-creative audiences in content
+        content: creativeInsights // Array of per-creative insights
       };
       
       console.log('Creating insight with campaignId:', campaignId);
       await storage.createInsight(insightData);
       
-      console.log('Insights saved successfully');
+      console.log('Per-creative insights saved successfully');
     } catch (saveError) {
-      console.error('Failed to save insights:', saveError);
+      console.error('Failed to save per-creative insights:', saveError);
       console.error('Error type:', saveError.constructor.name);
       console.error('Error message:', saveError.message);
       console.error('Error stack:', saveError.stack);
-      console.error('Audiences sample:', JSON.stringify(insights.audiences[0], null, 2));
-      console.error('Content sample:', JSON.stringify(filteredContent[0], null, 2));
       throw saveError;
     }
 

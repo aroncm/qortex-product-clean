@@ -101,6 +101,15 @@ AVIIG is an enterprise-grade web application that analyzes video content and bra
 
 ## Changelog
 
+- January 20, 2025: **Per-Creative Insights Implementation**
+  - Modified insights generation pipeline to analyze each video creative individually
+  - Each video now gets its own transcript, GPT analysis, audiences, and content profiles
+  - Created CreativeTabs component for tabbed interface to switch between creative insights
+  - Updated insights storage to use content field with array of per-creative insight objects
+  - Each creative insight contains: creativeId, fileName, transcriptSummary, audiences, contentProfiles
+  - Enhanced export functionality to handle per-creative format with CSV generation
+  - Maintained backward compatibility with existing campaign insights format
+  - Progress tracking now shows per-video analysis status during generation
 - January 20, 2025: **Enhanced Signup Form with Company Details**
   - Added "Company Name" and "Role" fields to signup form for better user identification
   - Updated database schema to store companyName and jobRole fields in users table

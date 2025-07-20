@@ -9,6 +9,7 @@ import { useToast } from "@/hooks/use-toast";
 import AudienceCard from "@/components/audience-card";
 import ContentProfileTable from "@/components/content-profile-table";
 import ContentRecommendationsTable from "@/components/content-recommendations-table";
+import CreativeTabs from "@/components/creative-tabs";
 import { useState } from "react";
 
 // Helper functions for dynamic brand styling
@@ -139,23 +140,52 @@ export default function Insights() {
 
   const handleExportAudiences = async () => {
     try {
-      const response = await fetch(`/api/campaigns/${campaignId}/export/audiences`);
-      if (!response.ok) throw new Error('Export failed');
-      
-      const blob = await response.blob();
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.style.display = 'none';
-      a.href = url;
-      a.download = 'audiences.csv';
-      document.body.appendChild(a);
-      a.click();
-      window.URL.revokeObjectURL(url);
-      
-      toast({
-        title: "Export successful",
-        description: "Audiences CSV downloaded successfully.",
-      });
+      // For per-creative format, create CSV from all creative insights
+      if (isPerCreativeFormat) {
+        let csvContent = 'Creative,Name,Rationale,Demographics,Match Level,Icon\n';
+        creativeInsights.forEach((ci: any) => {
+          ci.audiences?.forEach((audience: any) => {
+            const demographics = typeof audience.demographics === 'object' 
+              ? JSON.stringify(audience.demographics).replace(/"/g, '""')
+              : audience.demographics;
+            csvContent += `"${ci.fileName}","${audience.name}","${audience.rationale}","${demographics}","${audience.matchLevel}","${audience.icon}"\n`;
+          });
+        });
+        
+        const blob = new Blob([csvContent], { type: 'text/csv' });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.style.display = 'none';
+        a.href = url;
+        a.download = 'audiences_per_creative.csv';
+        document.body.appendChild(a);
+        a.click();
+        window.URL.revokeObjectURL(url);
+        
+        toast({
+          title: "Export successful",
+          description: "Per-creative audiences CSV downloaded successfully.",
+        });
+      } else {
+        // Original export logic for old format
+        const response = await fetch(`/api/campaigns/${campaignId}/export/audiences`);
+        if (!response.ok) throw new Error('Export failed');
+        
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.style.display = 'none';
+        a.href = url;
+        a.download = 'audiences.csv';
+        document.body.appendChild(a);
+        a.click();
+        window.URL.revokeObjectURL(url);
+        
+        toast({
+          title: "Export successful",
+          description: "Audiences CSV downloaded successfully.",
+        });
+      }
     } catch (error) {
       toast({
         title: "Export failed",
@@ -167,23 +197,52 @@ export default function Insights() {
 
   const handleExportContent = async () => {
     try {
-      const response = await fetch(`/api/campaigns/${campaignId}/export/content`);
-      if (!response.ok) throw new Error('Export failed');
-      
-      const blob = await response.blob();
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.style.display = 'none';
-      a.href = url;
-      a.download = 'content_recommendations.csv';
-      document.body.appendChild(a);
-      a.click();
-      window.URL.revokeObjectURL(url);
-      
-      toast({
-        title: "Export successful",
-        description: "Content recommendations CSV downloaded successfully.",
-      });
+      // For per-creative format, create CSV from all creative insights
+      if (isPerCreativeFormat) {
+        let csvContent = 'Creative,Audience Name,Channel,Platforms,Placements,Content Profiles,Category (IAB 3.1),Resonance Score,Premium Rating,Rationale\n';
+        creativeInsights.forEach((ci: any) => {
+          ci.contentProfiles?.forEach((content: any) => {
+            const platforms = Array.isArray(content.platforms) ? content.platforms.join('; ') : content.platforms;
+            const placements = Array.isArray(content.placements) ? content.placements.join('; ') : content.placements;
+            const profiles = Array.isArray(content.contentProfiles) ? content.contentProfiles.join('; ') : content.contentProfiles;
+            csvContent += `"${ci.fileName}","${content.audienceName}","${content.channels}","${platforms}","${placements}","${profiles}","${content.category}","${content.resonanceScore}","${content.premiumRating || ''}","${content.rationale}"\n`;
+          });
+        });
+        
+        const blob = new Blob([csvContent], { type: 'text/csv' });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.style.display = 'none';
+        a.href = url;
+        a.download = 'content_recommendations_per_creative.csv';
+        document.body.appendChild(a);
+        a.click();
+        window.URL.revokeObjectURL(url);
+        
+        toast({
+          title: "Export successful",
+          description: "Per-creative content recommendations CSV downloaded successfully.",
+        });
+      } else {
+        // Original export logic for old format
+        const response = await fetch(`/api/campaigns/${campaignId}/export/content`);
+        if (!response.ok) throw new Error('Export failed');
+        
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.style.display = 'none';
+        a.href = url;
+        a.download = 'content_recommendations.csv';
+        document.body.appendChild(a);
+        a.click();
+        window.URL.revokeObjectURL(url);
+        
+        toast({
+          title: "Export successful",
+          description: "Content recommendations CSV downloaded successfully.",
+        });
+      }
     } catch (error) {
       toast({
         title: "Export failed",
@@ -323,9 +382,13 @@ export default function Insights() {
   const videos = campaign?.videos || [];
   const currentVideo = videos[selectedVideoIndex];
   
-  // For multi-video campaigns, segment insights by video or show unified insights
-  const currentAudiences = insights?.audiences || [];
-  const currentContentProfiles = insights?.content || [];
+  // Handle new per-creative insights format
+  const creativeInsights = insights?.content || [];
+  const isPerCreativeFormat = creativeInsights.length > 0 && creativeInsights[0]?.creativeId;
+  
+  // For backward compatibility, handle old format
+  const currentAudiences = isPerCreativeFormat ? [] : (insights?.audiences || []);
+  const currentContentProfiles = isPerCreativeFormat ? [] : creativeInsights;
   
   // Function to find content recommendation for an audience
   const findContentRecommendation = (audienceName: string) => {
@@ -387,13 +450,21 @@ export default function Insights() {
           </Card>
           <Card className="bg-card border border-border">
             <CardContent className="p-4 text-center">
-              <div className="text-2xl font-bold text-primary">{currentAudiences?.length || 0}</div>
+              <div className="text-2xl font-bold text-primary">
+                {isPerCreativeFormat 
+                  ? creativeInsights.reduce((acc, ci) => acc + (ci.audiences?.length || 0), 0) 
+                  : currentAudiences?.length || 0}
+              </div>
               <div className="text-sm text-muted-foreground">Inferred Audiences</div>
             </CardContent>
           </Card>
           <Card className="bg-card border border-border">
             <CardContent className="p-4 text-center">
-              <div className="text-2xl font-bold text-secondary">{currentContentProfiles?.length || 0}</div>
+              <div className="text-2xl font-bold text-secondary">
+                {isPerCreativeFormat 
+                  ? creativeInsights.reduce((acc, ci) => acc + (ci.contentProfiles?.length || 0), 0) 
+                  : currentContentProfiles?.length || 0}
+              </div>
               <div className="text-sm text-muted-foreground">Content Profiles</div>
             </CardContent>
           </Card>
@@ -595,103 +666,107 @@ export default function Insights() {
         </CardContent>
       </Card>
 
-      {/* Insights Tabs */}
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <TabsList className="grid w-full grid-cols-2 mb-8 bg-muted rounded-lg h-auto">
-          <TabsTrigger 
-            value="audience" 
-            className="text-lg py-3 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-md font-medium rounded-md m-1"
-          >
-            <Users className="w-5 h-5 mr-2" />
-            Inferred Audience Recommendations
-          </TabsTrigger>
-          <TabsTrigger 
-            value="content" 
-            className="text-lg py-3 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-md font-medium rounded-md m-1"
-          >
-            <FileText className="w-5 h-5 mr-2" />
-            Content Recommendations
-          </TabsTrigger>
-        </TabsList>
+      {/* Insights - Show CreativeTabs for per-creative insights, otherwise show old tabs */}
+      {isPerCreativeFormat ? (
+        <CreativeTabs insights={creativeInsights} />
+      ) : (
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+          <TabsList className="grid w-full grid-cols-2 mb-8 bg-muted rounded-lg h-auto">
+            <TabsTrigger 
+              value="audience" 
+              className="text-lg py-3 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-md font-medium rounded-md m-1"
+            >
+              <Users className="w-5 h-5 mr-2" />
+              Inferred Audience Recommendations
+            </TabsTrigger>
+            <TabsTrigger 
+              value="content" 
+              className="text-lg py-3 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-md font-medium rounded-md m-1"
+            >
+              <FileText className="w-5 h-5 mr-2" />
+              Content Recommendations
+            </TabsTrigger>
+          </TabsList>
 
-        <TabsContent value="audience" className="space-y-6">
-          <div className="flex justify-between items-center">
-            <div>
-              <h2 className="text-2xl font-semibold text-foreground">Inferred Audience Recommendations</h2>
-              {videos.length > 1 && (
-                <p className="text-sm text-muted-foreground mt-1">
-                  Showing insights for: <span className="font-medium">{currentVideo?.fileName?.replace(/\.[^/.]+$/, "") || `Creative ${selectedVideoIndex + 1}`}</span>
-                </p>
-              )}
-            </div>
-            <Button variant="outline" onClick={handleExportAudiences}>
-              <Download className="w-4 h-4 mr-2" />
-              Export CSV
-            </Button>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
-            {currentAudiences?.map((audience: any, index: number) => (
-              <AudienceCard
-                key={index}
-                name={audience.name}
-                rationale={audience.rationale}
-                demographics={audience.demographics}
-                matchLevel={audience.matchLevel}
-                icon={audience.icon}
-                contentRecommendation={findContentRecommendation(audience.name)}
-              />
-            ))}
-          </div>
-        </TabsContent>
-
-        <TabsContent value="content" className="space-y-6">
-          <div className="flex justify-between items-center">
-            <div>
-              <h2 className="text-2xl font-semibold text-foreground">Content Recommendations</h2>
-              {videos.length > 1 && (
-                <p className="text-sm text-muted-foreground mt-1">
-                  Showing insights for: <span className="font-medium">{currentVideo?.fileName?.replace(/\.[^/.]+$/, "") || `Creative ${selectedVideoIndex + 1}`}</span>
-                </p>
-              )}
-              <div className="mt-2">
-                <Badge variant="secondary" className="text-sm">
-                  {currentContentProfiles?.length || 0} Recommendations
-                </Badge>
+          <TabsContent value="audience" className="space-y-6">
+            <div className="flex justify-between items-center">
+              <div>
+                <h2 className="text-2xl font-semibold text-foreground">Inferred Audience Recommendations</h2>
+                {videos.length > 1 && (
+                  <p className="text-sm text-muted-foreground mt-1">
+                    Showing insights for: <span className="font-medium">{currentVideo?.fileName?.replace(/\.[^/.]+$/, "") || `Creative ${selectedVideoIndex + 1}`}</span>
+                  </p>
+                )}
               </div>
+              <Button variant="outline" onClick={handleExportAudiences}>
+                <Download className="w-4 h-4 mr-2" />
+                Export CSV
+              </Button>
             </div>
-            <Button variant="outline" onClick={handleExportContent}>
-              <Download className="w-4 h-4 mr-2" />
-              Export CSV
-            </Button>
-          </div>
-          
-          {/* Check if we have new format content recommendations with resonance scores */}
-          {currentContentProfiles?.some((item: any) => item.resonanceScore !== undefined) ? (
-            <ContentRecommendationsTable
-              recommendations={currentContentProfiles || []}
-              onExportRecommendation={(recommendation) => {
-                toast({
-                  title: "Recommendation exported",
-                  description: `${recommendation.audienceName} content recommendation copied to clipboard.`,
-                });
-                navigator.clipboard.writeText(JSON.stringify(recommendation, null, 2));
-              }}
-            />
-          ) : (
-            <ContentProfileTable
-              profiles={currentContentProfiles || []}
-              onExportProfile={(profile) => {
-                toast({
-                  title: "Profile exported",
-                  description: `${profile.name} profile details copied to clipboard.`,
-                });
-                navigator.clipboard.writeText(JSON.stringify(profile, null, 2));
-              }}
-            />
-          )}
-        </TabsContent>
-      </Tabs>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+              {currentAudiences?.map((audience: any, index: number) => (
+                <AudienceCard
+                  key={index}
+                  name={audience.name}
+                  rationale={audience.rationale}
+                  demographics={audience.demographics}
+                  matchLevel={audience.matchLevel}
+                  icon={audience.icon}
+                  contentRecommendation={findContentRecommendation(audience.name)}
+                />
+              ))}
+            </div>
+          </TabsContent>
+
+          <TabsContent value="content" className="space-y-6">
+            <div className="flex justify-between items-center">
+              <div>
+                <h2 className="text-2xl font-semibold text-foreground">Content Recommendations</h2>
+                {videos.length > 1 && (
+                  <p className="text-sm text-muted-foreground mt-1">
+                    Showing insights for: <span className="font-medium">{currentVideo?.fileName?.replace(/\.[^/.]+$/, "") || `Creative ${selectedVideoIndex + 1}`}</span>
+                  </p>
+                )}
+                <div className="mt-2">
+                  <Badge variant="secondary" className="text-sm">
+                    {currentContentProfiles?.length || 0} Recommendations
+                  </Badge>
+                </div>
+              </div>
+              <Button variant="outline" onClick={handleExportContent}>
+                <Download className="w-4 h-4 mr-2" />
+                Export CSV
+              </Button>
+            </div>
+            
+            {/* Check if we have new format content recommendations with resonance scores */}
+            {currentContentProfiles?.some((item: any) => item.resonanceScore !== undefined) ? (
+              <ContentRecommendationsTable
+                recommendations={currentContentProfiles || []}
+                onExportRecommendation={(recommendation) => {
+                  toast({
+                    title: "Recommendation exported",
+                    description: `${recommendation.audienceName} content recommendation copied to clipboard.`,
+                  });
+                  navigator.clipboard.writeText(JSON.stringify(recommendation, null, 2));
+                }}
+              />
+            ) : (
+              <ContentProfileTable
+                profiles={currentContentProfiles || []}
+                onExportProfile={(profile) => {
+                  toast({
+                    title: "Profile exported",
+                    description: `${profile.name} profile details copied to clipboard.`,
+                  });
+                  navigator.clipboard.writeText(JSON.stringify(profile, null, 2));
+                }}
+              />
+            )}
+          </TabsContent>
+        </Tabs>
+      )}
     </main>
   );
 }
