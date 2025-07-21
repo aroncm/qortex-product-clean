@@ -700,7 +700,7 @@ export default function Insights() {
             
             {/* Right side content area - Creative Insights */}
             <div className="flex-1 pl-8">
-              <div className="h-full flex flex-col pt-2">
+              <div className="h-full flex flex-col pt-2 pr-8">
                 <h3 className="text-xl font-semibold text-foreground mb-3">Creative Insights Summary</h3>
                 <div className="flex-1 overflow-y-auto">
                   {currentCreativeInsight?.transcriptSummary ? (
