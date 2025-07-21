@@ -48,7 +48,11 @@ export default function Navigation() {
           </div>
           <div className="flex items-center space-x-4">
             <Link href="/">
-              <button className="text-base font-medium text-muted-foreground hover:text-foreground hover:underline">
+              <button className={`px-4 py-2 rounded-md text-base font-medium transition-colors ${
+                location === "/" || location.startsWith("/insights/")
+                  ? "text-primary bg-primary/10" 
+                  : "text-muted-foreground hover:text-foreground hover:bg-accent"
+              }`}>
                 My Campaigns
               </button>
             </Link>
