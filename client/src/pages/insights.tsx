@@ -557,9 +557,10 @@ export default function Insights() {
           {/* Main Video Display */}
           <div className="flex items-start space-x-6">
             <div className="flex-shrink-0 flex flex-col items-center">
-              <div className={`w-64 h-36 rounded-lg overflow-hidden relative ${getBrandGradient(campaign?.advertiser || '')}`}>
+              <div key={`video-container-${selectedVideoIndex}`} className={`w-64 h-36 rounded-lg overflow-hidden relative ${getBrandGradient(campaign?.advertiser || '')}`}>
                 {/* Dynamic Brand Video Player */}
                 <video
+                  key={currentVideo?.id || `video-${selectedVideoIndex}`}
                   className="w-full h-full object-cover"
                   controls
                   preload="metadata"
