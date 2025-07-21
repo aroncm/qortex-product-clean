@@ -1,4 +1,4 @@
-import { ArrowUpDown, Eye } from "lucide-react";
+import { ArrowUpDown, Eye, Info } from "lucide-react";
 import { useState, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -13,6 +13,12 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 interface ContentRecommendation {
   audienceName: string;
@@ -294,7 +300,18 @@ export default function ContentRecommendationsTable({
                           <span className="text-xs text-muted-foreground mt-1 font-medium">{getPremiumLevel(recommendation.premiumRating || 0).toUpperCase()}</span>
                         </>
                       ) : (
-                        <div className="text-gray-400">—</div>
+                        <TooltipProvider>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <div className="flex justify-center items-center">
+                                <Info className="h-4 w-4 text-muted-foreground cursor-help" />
+                              </div>
+                            </TooltipTrigger>
+                            <TooltipContent>
+                              <p>Premium Rating is only available for Streaming Video channels</p>
+                            </TooltipContent>
+                          </Tooltip>
+                        </TooltipProvider>
                       )}
                     </div>
                   </TableCell>
