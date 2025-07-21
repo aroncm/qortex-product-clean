@@ -397,10 +397,6 @@ export default function Insights() {
   const videos = campaign?.videos || [];
   const currentVideo = videos[selectedVideoIndex];
   
-  // Debug video URLs
-  console.log('Campaign videos:', videos);
-  console.log('Current video URL:', currentVideo?.url);
-  
   // Handle new per-creative insights format
   const creativeInsights = insights?.content || [];
   const isPerCreativeFormat = creativeInsights.length > 0 && creativeInsights[0]?.creativeId;
