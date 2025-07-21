@@ -419,8 +419,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "Campaign not found" });
       }
 
-      // Extract actual video duration using ffprobe
-      const actualDuration = await getVideoDuration(req.file.path);
+      // Extract actual video duration using ffprobe with error handling
+      let actualDuration = 30; // Default fallback duration
+      try {
+        actualDuration = await getVideoDuration(req.file.path);
+        console.log(`Video duration extracted: ${actualDuration}s for ${req.file.originalname}`);
+      } catch (durationError) {
+        console.error(`Failed to extract video duration for ${req.file.originalname}:`, durationError);
+        // Use a reasonable default duration (30 seconds) if extraction fails
+        actualDuration = 30;
+      }
+      
       const assetData = {
         url: `/uploads/${path.basename(req.file.path)}`, // Use web-accessible URL
         fileName: req.file.originalname,

@@ -93,12 +93,31 @@ export default function FileUpload({ campaignId, uploadedFiles, onFilesChange }:
         // Create preview URL immediately for local preview
         const previewUrl = URL.createObjectURL(file);
         
+        // Try to extract duration client-side
+        let clientDuration: number | undefined;
+        try {
+          const video = document.createElement('video');
+          video.preload = 'metadata';
+          video.src = previewUrl;
+          
+          await new Promise((resolve) => {
+            video.onloadedmetadata = () => {
+              clientDuration = video.duration;
+              resolve(null);
+            };
+            // Timeout after 2 seconds
+            setTimeout(resolve, 2000);
+          });
+        } catch (e) {
+          console.warn('Client-side duration extraction failed:', e);
+        }
+        
         // Add file to UI immediately with preview
         const tempFile = {
           id: `temp_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
           fileName: file.name,
           fileSize: formatFileSize(file.size),
-          duration: undefined,
+          duration: clientDuration ? `${Math.round(clientDuration)}s` : undefined,
           resolution: undefined,
           url: previewUrl,
           uploading: true,

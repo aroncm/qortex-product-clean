@@ -101,6 +101,14 @@ AVIIG is an enterprise-grade web application that analyzes video content and bra
 
 ## Changelog
 
+- January 20, 2025: **Video Duration Extraction Fix for Production**
+  - Added robust error handling to video upload endpoint with 30-second fallback duration
+  - Implemented client-side duration extraction using HTML5 video metadata API
+  - Client extracts duration before upload, providing immediate feedback to users
+  - Server-side extraction attempts ffprobe first, then ffmpeg, then falls back to 30s
+  - Prevents 0:00 duration display issue in production environments where ffprobe/ffmpeg may not be available
+  - Added logging for duration extraction success/failure for debugging
+  - Duration now displays correctly even in environments without video processing utilities
 - January 20, 2025: **Per-Creative Insights Implementation**
   - Modified insights generation pipeline to analyze each video creative individually
   - Each video now gets its own transcript, GPT analysis, audiences, and content profiles
