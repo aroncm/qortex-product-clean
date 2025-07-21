@@ -417,9 +417,9 @@ export default function Insights() {
   
   // Format duration for display
   const formatDuration = (duration: string | number | null) => {
-    if (!duration || duration === "0.00" || duration === "0") return "0:30"; // Default for demo videos
+    if (!duration) return "0:00";
     const seconds = parseFloat(duration.toString());
-    if (isNaN(seconds) || seconds === 0) return "0:30";
+    if (isNaN(seconds)) return "0:00";
     const minutes = Math.floor(seconds / 60);
     const remainingSeconds = Math.floor(seconds % 60);
     return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
@@ -514,18 +514,37 @@ export default function Insights() {
                       : 'border-border hover:border-primary/50'
                   }`}
                 >
-                  <div className={`w-24 h-16 rounded-lg overflow-hidden relative cursor-pointer hover:scale-105 transition-transform ${getBrandGradient(campaign?.advertiser || '')}`}>
-                    {/* Dynamic Brand Thumbnail */}
-                    <div className={`absolute inset-0 ${getBrandGradient(campaign?.advertiser || '')}`}></div>
-                    <div className="relative z-10 flex flex-col items-center justify-center text-white h-full">
-                      <div className="text-xs font-bold tracking-wide">{getBrandDisplay(campaign?.advertiser || '').main}</div>
-                      <div className="text-xs opacity-80">{getBrandDisplay(campaign?.advertiser || '').sub}</div>
-                    </div>
-                    <div className="absolute inset-0 flex items-center justify-center hover:bg-black/20 transition-colors">
-                      <div className="bg-white/20 backdrop-blur-sm rounded-full p-1 hover:bg-white/30 transition-colors">
-                        <Play className="w-2 h-2 text-white fill-white" />
+                  <div className="w-24 h-16 rounded-lg overflow-hidden relative cursor-pointer hover:scale-105 transition-transform">
+                    {/* Video Thumbnail */}
+                    {video.url ? (
+                      <>
+                        <video
+                          src={video.url}
+                          className="w-full h-full object-cover"
+                          muted
+                          preload="metadata"
+                          playsInline
+                          onLoadedMetadata={(e) => {
+                            // Set current time to get first frame as thumbnail
+                            e.currentTarget.currentTime = 0.5;
+                          }}
+                        />
+                        <div className="absolute inset-0 flex items-center justify-center hover:bg-black/20 transition-colors">
+                          <div className="bg-white/20 backdrop-blur-sm rounded-full p-1 hover:bg-white/30 transition-colors">
+                            <Play className="w-2 h-2 text-white fill-white" />
+                          </div>
+                        </div>
+                        {/* Duration badge */}
+                        <div className="absolute bottom-1 right-1 text-[10px] text-white bg-black/60 rounded px-1">
+                          {formatDuration(video.duration)}
+                        </div>
+                      </>
+                    ) : (
+                      // Fallback gradient if no video URL
+                      <div className={`w-full h-full ${getBrandGradient(campaign?.advertiser || '')} flex items-center justify-center`}>
+                        <Video className="w-6 h-6 text-white/60" />
                       </div>
-                    </div>
+                    )}
                   </div>
                   <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 bg-background border border-border rounded px-1 py-0.5 text-xs font-medium truncate max-w-24">
                     {video.fileName?.replace(/\.[^/.]+$/, "").substring(0, 10)}
@@ -619,7 +638,7 @@ export default function Insights() {
                 </div>
                 
                 <div className="absolute bottom-2 right-2 text-xs text-white/80 bg-black/50 rounded px-2 py-1 z-20">
-                  0:30
+                  {formatDuration(currentVideo?.duration)}
                 </div>
               </div>
               
