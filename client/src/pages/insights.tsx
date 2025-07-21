@@ -508,17 +508,18 @@ export default function Insights() {
                 <div
                   key={video.id}
                   onClick={() => setSelectedVideoIndex(index)}
-                  className={`relative cursor-pointer rounded-lg border-2 transition-all flex-shrink-0 ${
+                  className={`relative cursor-pointer rounded-lg border-2 transition-all flex-shrink-0 overflow-hidden ${
                     selectedVideoIndex === index
                       ? 'border-primary shadow-lg scale-105'
                       : 'border-border hover:border-primary/50'
                   }`}
                 >
-                  <div className="w-24 h-16 rounded-lg overflow-hidden relative cursor-pointer hover:scale-105 transition-transform">
+                  <div className="w-24 h-16 rounded overflow-hidden relative">
                     {/* Video Thumbnail */}
                     {video.url ? (
                       <>
                         <video
+                          key={`thumb-${video.id}`}
                           src={video.url}
                           className="w-full h-full object-cover"
                           muted
