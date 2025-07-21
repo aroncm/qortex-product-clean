@@ -145,7 +145,7 @@ export default function FileUpload({ campaignId, uploadedFiles, onFilesChange }:
                 fileSize: formatFileSize(parseInt(uploadedFile.fileSize)),
                 duration: uploadedFile.duration ? `${Math.round(parseFloat(uploadedFile.duration))}s` : undefined,
                 resolution: uploadedFile.resolution,
-                url: previewUrl, // Keep the preview URL
+                url: uploadedFile.url, // Use the server URL, not the blob URL
                 uploading: false,
               }
             : f

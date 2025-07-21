@@ -33,10 +33,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Set content-type for videos, especially files without extensions
       if (!ext || ext === '' || ext === '.mp4') {
         res.setHeader('Content-Type', 'video/mp4');
+        res.setHeader('Accept-Ranges', 'bytes');
+        res.setHeader('Access-Control-Allow-Origin', '*');
       } else if (ext === '.mov') {
         res.setHeader('Content-Type', 'video/quicktime');
+        res.setHeader('Accept-Ranges', 'bytes');
+        res.setHeader('Access-Control-Allow-Origin', '*');
       } else if (ext === '.avi') {
         res.setHeader('Content-Type', 'video/x-msvideo');
+        res.setHeader('Accept-Ranges', 'bytes');
+        res.setHeader('Access-Control-Allow-Origin', '*');
       }
     }
   }));

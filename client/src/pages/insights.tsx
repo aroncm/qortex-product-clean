@@ -596,27 +596,22 @@ export default function Insights() {
                         <video
                           key={`thumb-${video.id}`}
                           className="w-full h-full object-cover"
+                          src={video.url}
                           muted
-                          preload="metadata"
                           playsInline
-                          crossOrigin="anonymous"
-                          onLoadedMetadata={(e) => {
-                            // Set current time to get first frame as thumbnail
-                            e.currentTarget.currentTime = 0.5;
+                          onLoadedData={(e) => {
+                            // Try to seek to get a thumbnail
+                            const videoEl = e.currentTarget;
+                            if (videoEl.duration && videoEl.duration > 0.5) {
+                              videoEl.currentTime = 0.5;
+                            }
                           }}
                           onError={(e) => {
                             console.error('Video thumbnail error:', video.url, e);
-                            const target = e.currentTarget;
-                            console.error('Video error details:', {
-                              error: target.error,
-                              networkState: target.networkState,
-                              readyState: target.readyState,
-                              src: target.src
-                            });
+                            // Hide the video element if it fails to load
+                            e.currentTarget.style.display = 'none';
                           }}
-                        >
-                          <source src={video.url} type="video/mp4" />
-                        </video>
+                        />
                         <div className="absolute inset-0 flex items-center justify-center hover:bg-black/20 transition-colors">
                           <div className="bg-white/20 backdrop-blur-sm rounded-full p-1 hover:bg-white/30 transition-colors">
                             <Play className="w-2 h-2 text-white fill-white" />
@@ -651,9 +646,9 @@ export default function Insights() {
                   <video
                     key={currentVideo?.id || `video-${selectedVideoIndex}`}
                     className="w-full h-full object-cover"
+                    src={currentVideo.url}
                     controls
                     preload="metadata"
-                    crossOrigin="anonymous"
                     onLoadedData={() => {
                       console.log(`${campaign?.advertiser || 'Brand'} video loaded`);
                     }}
@@ -662,16 +657,10 @@ export default function Insights() {
                     }}
                     onError={(e) => {
                       console.error('Main video error:', currentVideo.url, e);
-                      const target = e.currentTarget;
-                      console.error('Main video error details:', {
-                        error: target.error,
-                        networkState: target.networkState,
-                        readyState: target.readyState,
-                        src: target.src
-                      });
+                      // Hide the video element if it fails to load
+                      e.currentTarget.style.display = 'none';
                     }}
                   >
-                    <source src={currentVideo.url} type="video/mp4" />
                     Your browser does not support the video tag.
                   </video>
                 ) : (
