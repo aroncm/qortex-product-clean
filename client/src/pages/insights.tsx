@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useLocation, Link } from "wouter";
-import { Download, Share, Users, FileText, AlertTriangle, ArrowLeft, Play, Video, ChevronLeft, ChevronRight } from "lucide-react";
+import { Download, Share, Users, FileText, AlertTriangle, ArrowLeft, Play, Video, ChevronLeft, ChevronRight, FileSearch } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -352,6 +352,34 @@ export default function Insights() {
     );
   }
 
+  // If no campaign ID in URL, redirect to My Campaigns
+  if (!campaignId || campaignId === 'insights') {
+    return (
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <Card className="card-shadow">
+          <CardContent className="pt-6">
+            <div className="text-center py-12">
+              <div className="mb-6">
+                <FileSearch className="h-16 w-16 text-primary mx-auto mb-4" />
+                <h2 className="text-2xl font-semibold text-foreground mb-2">Select a Campaign</h2>
+                <p className="text-muted-foreground mb-6 max-w-md mx-auto">
+                  Please select a campaign from your campaigns list to view its insights.
+                </p>
+              </div>
+              
+              <Link href="/">
+                <Button size="lg" className="font-medium">
+                  <ArrowLeft className="w-4 h-4 mr-2" />
+                  Go to My Campaigns
+                </Button>
+              </Link>
+            </div>
+          </CardContent>
+        </Card>
+      </main>
+    );
+  }
+
   if (!insights) {
     return (
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -360,20 +388,20 @@ export default function Insights() {
             <div className="text-center py-12">
               <div className="mb-6">
                 <AlertTriangle className="h-16 w-16 text-primary mx-auto mb-4" />
-                <h2 className="text-2xl font-semibold text-foreground mb-2">Insights Not Available</h2>
+                <h2 className="text-2xl font-semibold text-foreground mb-2">Insights Not Generated</h2>
                 <p className="text-muted-foreground mb-6 max-w-md mx-auto">
-                  The insights for this campaign are not available yet. Please complete your campaign setup and generate insights first.
+                  This campaign exists but insights haven't been generated yet. Please generate insights for this campaign first.
                 </p>
               </div>
               
               <div className="space-y-4 mb-8">
                 <div className="flex items-center justify-center text-sm text-muted-foreground">
-                  <div className="w-2 h-2 bg-muted rounded-full mr-3"></div>
-                  Create campaign details
+                  <div className="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
+                  Campaign details created
                 </div>
                 <div className="flex items-center justify-center text-sm text-muted-foreground">
-                  <div className="w-2 h-2 bg-muted rounded-full mr-3"></div>
-                  Upload video creatives
+                  <div className="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
+                  Video creatives uploaded
                 </div>
                 <div className="flex items-center justify-center text-sm text-muted-foreground">
                   <div className="w-2 h-2 bg-muted rounded-full mr-3"></div>
