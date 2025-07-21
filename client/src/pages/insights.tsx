@@ -674,16 +674,20 @@ export default function Insights() {
               </div>
             </div>
             
-            {/* Right side content area - Creative Summary */}
+            {/* Right side content area - Creative Insights */}
             <div className="flex-1 pl-8">
-              {currentCreativeInsight?.transcriptSummary && (
-                <div>
-                  <h3 className="text-lg font-semibold text-foreground mb-3">Creative Summary</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
+              <div className="h-full flex flex-col">
+                <h3 className="text-xl font-semibold text-foreground mb-4">Creative Insights</h3>
+                {currentCreativeInsight?.transcriptSummary ? (
+                  <p className="text-base text-foreground/80 leading-relaxed">
                     {currentCreativeInsight.transcriptSummary}
                   </p>
-                </div>
-              )}
+                ) : (
+                  <p className="text-base text-muted-foreground italic">
+                    Select a video to view its creative insights
+                  </p>
+                )}
+              </div>
             </div>
           </div>
         </CardContent>
