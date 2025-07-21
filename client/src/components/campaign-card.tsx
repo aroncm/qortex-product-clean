@@ -42,8 +42,8 @@ export default function CampaignCard({ campaign }: CampaignCardProps) {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
 
-  const status = campaign.insights?.id ? "Done" : "Draft";
-  const statusVariant = status === "Done" ? "success" : "secondary";
+  const status = campaign.insights?.id ? "Insights Generated" : "Draft";
+  const statusVariant = status === "Insights Generated" ? "success" : "secondary";
 
   const duplicateMutation = useMutation({
     mutationFn: async () => {
@@ -111,7 +111,7 @@ export default function CampaignCard({ campaign }: CampaignCardProps) {
             <DropdownMenuContent align="end">
               <DropdownMenuItem
                 onClick={() => {
-                  if (status === "Done") {
+                  if (status === "Insights Generated") {
                     setLocation(`/insights/${campaign.id}`);
                   } else {
                     // Store campaign ID for the planning page to load
@@ -121,7 +121,7 @@ export default function CampaignCard({ campaign }: CampaignCardProps) {
                 }}
               >
                 <Eye className="h-4 w-4 mr-2" />
-                {status === "Done" ? "View Insights" : "Continue Editing"}
+                {status === "Insights Generated" ? "View Insights" : "Continue Editing"}
               </DropdownMenuItem>
               {status === "Draft" && (
                 <DropdownMenuItem
