@@ -459,7 +459,7 @@ export default function Insights() {
         </div>
         
         {/* Campaign Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-3 gap-4">
           <Card className="bg-card border border-border">
             <CardContent className="p-4 text-center">
               <div className="text-2xl font-bold text-foreground">{videos.length}</div>
@@ -480,12 +480,6 @@ export default function Insights() {
                 {currentContentProfiles?.length || 0}
               </div>
               <div className="text-sm text-muted-foreground">Content Profiles</div>
-            </CardContent>
-          </Card>
-          <Card className="bg-card border border-border">
-            <CardContent className="p-4 text-center">
-              <div className="text-2xl font-bold text-green-600">94%</div>
-              <div className="text-sm text-muted-foreground">AI Confidence</div>
             </CardContent>
           </Card>
         </div>
@@ -677,7 +671,7 @@ export default function Insights() {
             {/* Right side content area - Creative Insights */}
             <div className="flex-1 pl-8">
               <div className="h-full flex flex-col pt-2">
-                <h3 className="text-xl font-semibold text-foreground mb-3">Creative Insights</h3>
+                <h3 className="text-xl font-semibold text-foreground mb-3">Creative Insights Summary</h3>
                 <div className="flex-1 overflow-y-auto">
                   {currentCreativeInsight?.transcriptSummary ? (
                     <p className="text-base text-foreground/80 leading-relaxed pr-4">
