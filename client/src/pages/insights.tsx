@@ -676,17 +676,19 @@ export default function Insights() {
             
             {/* Right side content area - Creative Insights */}
             <div className="flex-1 pl-8">
-              <div className="h-full flex flex-col">
-                <h3 className="text-xl font-semibold text-foreground mb-4">Creative Insights</h3>
-                {currentCreativeInsight?.transcriptSummary ? (
-                  <p className="text-base text-foreground/80 leading-relaxed">
-                    {currentCreativeInsight.transcriptSummary}
-                  </p>
-                ) : (
-                  <p className="text-base text-muted-foreground italic">
-                    Select a video to view its creative insights
-                  </p>
-                )}
+              <div className="h-full flex flex-col pt-2">
+                <h3 className="text-xl font-semibold text-foreground mb-3">Creative Insights</h3>
+                <div className="flex-1 overflow-y-auto">
+                  {currentCreativeInsight?.transcriptSummary ? (
+                    <p className="text-base text-foreground/80 leading-relaxed pr-4">
+                      {currentCreativeInsight.transcriptSummary}
+                    </p>
+                  ) : (
+                    <p className="text-base text-muted-foreground italic">
+                      Select a video to view its creative insights
+                    </p>
+                  )}
+                </div>
               </div>
             </div>
           </div>
