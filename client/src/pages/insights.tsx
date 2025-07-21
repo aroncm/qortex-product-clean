@@ -400,9 +400,17 @@ export default function Insights() {
   const isPerCreativeFormat = creativeInsights.length > 0 && creativeInsights[0]?.creativeId;
   
   // Get insights for the currently selected video
-  const currentCreativeInsight = isPerCreativeFormat 
-    ? creativeInsights.find((ci: any) => ci.creativeId === currentVideo?.id) || creativeInsights[selectedVideoIndex] || creativeInsights[0]
-    : null;
+  let currentCreativeInsight = null;
+  let transcriptSummary = null;
+  
+  if (isPerCreativeFormat) {
+    // New format: insights are per creative
+    currentCreativeInsight = creativeInsights.find((ci: any) => ci.creativeId === currentVideo?.id) || creativeInsights[selectedVideoIndex] || creativeInsights[0];
+    transcriptSummary = currentCreativeInsight?.transcriptSummary;
+  } else {
+    // Old format: check if video has summary field
+    transcriptSummary = currentVideo?.summary || videos[selectedVideoIndex]?.summary || videos[0]?.summary;
+  }
   
   // For backward compatibility, handle old format or use current creative's data
   const currentAudiences = currentCreativeInsight?.audiences || (!isPerCreativeFormat ? (insights?.audiences || []) : []);
@@ -703,18 +711,13 @@ export default function Insights() {
               <div className="h-full flex flex-col pt-2 pr-8">
                 <h3 className="text-xl font-semibold text-foreground mb-3">Creative Insights Summary</h3>
                 <div className="flex-1 overflow-y-auto">
-                  {currentCreativeInsight?.transcriptSummary ? (
+                  {transcriptSummary ? (
                     <p className="text-base text-foreground/80 leading-relaxed pr-4">
-                      {currentCreativeInsight.transcriptSummary}
-                    </p>
-                  ) : creativeInsights.length > 0 ? (
-                    // If we have insights but can't find the current one, show the first available
-                    <p className="text-base text-foreground/80 leading-relaxed pr-4">
-                      {creativeInsights[0]?.transcriptSummary || "No creative insights available"}
+                      {transcriptSummary}
                     </p>
                   ) : (
                     <p className="text-base text-muted-foreground italic">
-                      No creative insights available
+                      No creative insights available for this video
                     </p>
                   )}
                 </div>
