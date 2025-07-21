@@ -401,7 +401,7 @@ export default function Insights() {
   
   // Get insights for the currently selected video
   const currentCreativeInsight = isPerCreativeFormat 
-    ? creativeInsights.find((ci: any) => ci.creativeId === currentVideo?.id)
+    ? creativeInsights.find((ci: any) => ci.creativeId === currentVideo?.id) || creativeInsights[selectedVideoIndex] || creativeInsights[0]
     : null;
   
   // For backward compatibility, handle old format or use current creative's data
@@ -707,9 +707,14 @@ export default function Insights() {
                     <p className="text-base text-foreground/80 leading-relaxed pr-4">
                       {currentCreativeInsight.transcriptSummary}
                     </p>
+                  ) : creativeInsights.length > 0 ? (
+                    // If we have insights but can't find the current one, show the first available
+                    <p className="text-base text-foreground/80 leading-relaxed pr-4">
+                      {creativeInsights[0]?.transcriptSummary || "No creative insights available"}
+                    </p>
                   ) : (
                     <p className="text-base text-muted-foreground italic">
-                      Select a video to view its creative insights
+                      No creative insights available
                     </p>
                   )}
                 </div>
