@@ -542,11 +542,11 @@ export default function Insights() {
                       <>
                         <video
                           key={`thumb-${video.id}`}
-                          src={video.url}
                           className="w-full h-full object-cover"
                           muted
                           preload="metadata"
                           playsInline
+                          crossOrigin="anonymous"
                           onLoadedMetadata={(e) => {
                             // Set current time to get first frame as thumbnail
                             e.currentTarget.currentTime = 0.5;
@@ -561,7 +561,9 @@ export default function Insights() {
                               src: target.src
                             });
                           }}
-                        />
+                        >
+                          <source src={video.url} type="video/mp4" />
+                        </video>
                         <div className="absolute inset-0 flex items-center justify-center hover:bg-black/20 transition-colors">
                           <div className="bg-white/20 backdrop-blur-sm rounded-full p-1 hover:bg-white/30 transition-colors">
                             <Play className="w-2 h-2 text-white fill-white" />
@@ -598,6 +600,7 @@ export default function Insights() {
                     className="w-full h-full object-cover"
                     controls
                     preload="metadata"
+                    crossOrigin="anonymous"
                     onLoadedData={() => {
                       console.log(`${campaign?.advertiser || 'Brand'} video loaded`);
                     }}
