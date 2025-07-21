@@ -26,31 +26,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Register authentication routes
   registerAuthRoutes(app);
   
-  // Serve uploaded files with proper content-type handling
-  app.use('/uploads', (req, res, next) => {
-    const filePath = path.join('uploads', req.path.slice(1));
-    
-    // Check if file exists
-    if (fs.existsSync(filePath)) {
-      // Set content-type based on original filename or assume video/mp4 for extensionless files
+  // Serve uploaded files statically with proper content-type
+  app.use('/uploads', express.static('uploads', {
+    setHeaders: (res, filePath) => {
       const ext = path.extname(filePath).toLowerCase();
-      if (!ext || ext === '') {
-        // For files without extension, assume they are videos
-        res.setHeader('Content-Type', 'video/mp4');
-      } else if (ext === '.mp4') {
+      // Set content-type for videos, especially files without extensions
+      if (!ext || ext === '' || ext === '.mp4') {
         res.setHeader('Content-Type', 'video/mp4');
       } else if (ext === '.mov') {
         res.setHeader('Content-Type', 'video/quicktime');
       } else if (ext === '.avi') {
         res.setHeader('Content-Type', 'video/x-msvideo');
       }
-      
-      // Serve the file
-      res.sendFile(path.resolve(filePath));
-    } else {
-      next();
     }
-  });
+  }));
   
   // WebSocket server for real-time progress updates
   const wss = new WebSocketServer({ server: httpServer, path: '/ws' });

@@ -553,6 +553,13 @@ export default function Insights() {
                           }}
                           onError={(e) => {
                             console.error('Video thumbnail error:', video.url, e);
+                            const target = e.currentTarget;
+                            console.error('Video error details:', {
+                              error: target.error,
+                              networkState: target.networkState,
+                              readyState: target.readyState,
+                              src: target.src
+                            });
                           }}
                         />
                         <div className="absolute inset-0 flex items-center justify-center hover:bg-black/20 transition-colors">
@@ -599,6 +606,13 @@ export default function Insights() {
                     }}
                     onError={(e) => {
                       console.error('Main video error:', currentVideo.url, e);
+                      const target = e.currentTarget;
+                      console.error('Main video error details:', {
+                        error: target.error,
+                        networkState: target.networkState,
+                        readyState: target.readyState,
+                        src: target.src
+                      });
                     }}
                   >
                     <source src={currentVideo.url} type="video/mp4" />
