@@ -59,7 +59,7 @@ export default function Activation() {
               <Link href="/">
                 <Button className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-3" size="lg">
                   <ArrowLeft className="h-4 w-4 mr-2" />
-                  Go to Campaign Inputs
+                  Go to My Campaigns
                 </Button>
               </Link>
             </div>

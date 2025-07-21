@@ -17,6 +17,7 @@ interface Campaign {
   name: string;
   advertiser: string;
   videos: any[];
+  insights?: boolean | null;
 }
 
 interface Insights {
@@ -91,33 +92,86 @@ export default function Insights() {
   const { toast } = useToast();
   const [activeTab, setActiveTab] = useState("audience");
   const [selectedVideoIndex, setSelectedVideoIndex] = useState(0);
+  
+  // Query to check if user has any campaigns with insights
+  const { data: campaigns } = useQuery<Campaign[]>({
+    queryKey: ['/api/campaigns'],
+    enabled: !campaignId,
+  });
+  
+  // Check if user has any campaigns with insights
+  const hasCampaignsWithInsights = campaigns?.some(camp => camp.insights);
 
   // Show error state if no campaign ID is provided
   if (!campaignId) {
-    return (
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <Card className="card-shadow">
-          <CardContent className="pt-6">
-            <div className="text-center py-12">
-              <div className="mb-6">
-                <FileSearch className="h-16 w-16 text-primary mx-auto mb-4" />
-                <h2 className="text-2xl font-semibold text-foreground mb-2">Select a Campaign</h2>
-                <p className="text-muted-foreground mb-6 max-w-md mx-auto">
-                  Please select a campaign from your campaigns list to view its insights.
-                </p>
+    // If user has campaigns with insights, direct to My Campaigns
+    if (hasCampaignsWithInsights) {
+      return (
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <Card className="card-shadow">
+            <CardContent className="pt-6">
+              <div className="text-center py-12">
+                <div className="mb-6">
+                  <FileSearch className="h-16 w-16 text-primary mx-auto mb-4" />
+                  <h2 className="text-2xl font-semibold text-foreground mb-2">Select a Campaign</h2>
+                  <p className="text-muted-foreground mb-6 max-w-md mx-auto">
+                    Please select a campaign from your campaigns list to view its insights.
+                  </p>
+                </div>
+                
+                <Link href="/">
+                  <Button size="lg" className="font-medium">
+                    <ArrowLeft className="w-4 h-4 mr-2" />
+                    Go to My Campaigns
+                  </Button>
+                </Link>
               </div>
-              
-              <Link href="/">
-                <Button size="lg" className="font-medium">
-                  <ArrowLeft className="w-4 h-4 mr-2" />
-                  Go to My Campaigns
-                </Button>
-              </Link>
-            </div>
-          </CardContent>
-        </Card>
-      </main>
-    );
+            </CardContent>
+          </Card>
+        </main>
+      );
+    } else {
+      // If no campaigns with insights, direct to create first campaign
+      return (
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <Card className="card-shadow">
+            <CardContent className="pt-6">
+              <div className="text-center py-12">
+                <div className="mb-6">
+                  <AlertTriangle className="h-16 w-16 text-primary mx-auto mb-4" />
+                  <h2 className="text-2xl font-semibold text-foreground mb-2">Create Your First Campaign</h2>
+                  <p className="text-muted-foreground mb-6 max-w-md mx-auto">
+                    Get started by creating your first campaign and generating AI-powered insights.
+                  </p>
+                </div>
+                
+                <div className="space-y-4 mb-8">
+                  <div className="flex items-center justify-center text-sm text-muted-foreground">
+                    <div className="w-2 h-2 bg-muted rounded-full mr-3"></div>
+                    Create campaign details
+                  </div>
+                  <div className="flex items-center justify-center text-sm text-muted-foreground">
+                    <div className="w-2 h-2 bg-muted rounded-full mr-3"></div>
+                    Upload video creatives
+                  </div>
+                  <div className="flex items-center justify-center text-sm text-muted-foreground">
+                    <div className="w-2 h-2 bg-muted rounded-full mr-3"></div>
+                    Generate insights
+                  </div>
+                </div>
+                
+                <Link href="/new-campaign">
+                  <Button size="lg" className="font-medium">
+                    <ArrowLeft className="w-4 h-4 mr-2" />
+                    Create First Campaign
+                  </Button>
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+        </main>
+      );
+    }
   }
 
   const { data: campaign, isLoading: campaignLoading, error: campaignError } = useQuery<Campaign>({
