@@ -51,9 +51,43 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Helper function to extract video duration using ffprobe
   async function getVideoDuration(filePath: string): Promise<number> {
     try {
-      const { stdout } = await execAsync(`ffprobe -v quiet -show_entries format=duration -of csv=p=0 "${filePath}"`);
-      const duration = parseFloat(stdout.trim());
-      return isNaN(duration) ? 30 : duration; // fallback to 30 if parsing fails
+      // First try ffprobe
+      try {
+        const { stdout } = await execAsync(`ffprobe -v quiet -show_entries format=duration -of csv=p=0 "${filePath}"`);
+        const duration = parseFloat(stdout.trim());
+        if (!isNaN(duration) && duration > 0) {
+          console.log(`Extracted duration: ${duration}s for ${filePath}`);
+          return duration;
+        }
+      } catch (ffprobeError) {
+        console.warn('ffprobe failed, trying ffmpeg:', ffprobeError.message);
+      }
+      
+      // Fallback to ffmpeg if ffprobe fails
+      try {
+        const { stdout } = await execAsync(`ffmpeg -i "${filePath}" 2>&1 | grep "Duration" | cut -d ' ' -f 4 | sed s/,//`);
+        const timeStr = stdout.trim();
+        if (timeStr) {
+          // Convert HH:MM:SS.ms to seconds
+          const parts = timeStr.split(':');
+          if (parts.length === 3) {
+            const hours = parseFloat(parts[0]) || 0;
+            const minutes = parseFloat(parts[1]) || 0;
+            const seconds = parseFloat(parts[2]) || 0;
+            const totalSeconds = hours * 3600 + minutes * 60 + seconds;
+            if (totalSeconds > 0) {
+              console.log(`Extracted duration via ffmpeg: ${totalSeconds}s for ${filePath}`);
+              return totalSeconds;
+            }
+          }
+        }
+      } catch (ffmpegError) {
+        console.warn('ffmpeg duration extraction failed:', ffmpegError.message);
+      }
+      
+      // Default fallback
+      console.warn(`Using fallback duration of 30s for ${filePath}`);
+      return 30;
     } catch (error) {
       console.warn('Failed to extract video duration:', error);
       return 30; // fallback duration
@@ -421,6 +455,48 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ success: true });
     } catch (error) {
       res.status(500).json({ message: "Failed to delete asset" });
+    }
+  });
+
+  // Update video durations for existing videos
+  app.post("/api/campaigns/:id/update-durations", authenticate, async (req: AuthRequest, res) => {
+    try {
+      const campaignId = req.params.id;
+      const campaign = await storage.getCampaignWithAssets(campaignId);
+      
+      if (!campaign) {
+        return res.status(404).json({ message: "Campaign not found" });
+      }
+
+      // Check access permissions
+      const hasAccess = await canAccessCampaign(req.user!.id, campaign.id);
+      if (!hasAccess) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+
+      if (!campaign.videos || campaign.videos.length === 0) {
+        return res.status(400).json({ message: "No videos to update" });
+      }
+
+      const updates = [];
+      for (const video of campaign.videos) {
+        const filePath = video.url.startsWith('/uploads/') 
+          ? path.join(process.cwd(), video.url.substring(1))
+          : video.url;
+          
+        if (fs.existsSync(filePath)) {
+          const duration = await getVideoDuration(filePath);
+          await storage.updateCreativeAsset(video.id, {
+            duration: duration.toString()
+          });
+          updates.push({ id: video.id, fileName: video.fileName, duration });
+        }
+      }
+
+      res.json({ message: "Durations updated", updates });
+    } catch (error) {
+      console.error('Duration update error:', error);
+      res.status(500).json({ message: "Failed to update durations" });
     }
   });
 

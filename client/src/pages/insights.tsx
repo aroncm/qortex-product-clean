@@ -418,7 +418,19 @@ export default function Insights() {
   // Format duration for display
   const formatDuration = (duration: string | number | null) => {
     if (!duration) return "0:00";
-    const seconds = parseFloat(duration.toString());
+    
+    // Handle duration with "s" suffix (e.g., "30s")
+    let seconds = 0;
+    if (typeof duration === 'string') {
+      if (duration.endsWith('s')) {
+        seconds = parseFloat(duration.slice(0, -1));
+      } else {
+        seconds = parseFloat(duration);
+      }
+    } else {
+      seconds = duration;
+    }
+    
     if (isNaN(seconds)) return "0:00";
     const minutes = Math.floor(seconds / 60);
     const remainingSeconds = Math.floor(seconds % 60);
