@@ -33,6 +33,7 @@ function getBrandGradient(advertiser: string): string {
   if (advertiserLower.includes('allstate')) return 'bg-gradient-to-br from-blue-600 to-blue-800';
   if (advertiserLower.includes('nike')) return 'bg-gradient-to-br from-gray-800 to-black';
   if (advertiserLower.includes('coca') || advertiserLower.includes('coke')) return 'bg-gradient-to-br from-red-600 to-red-800';
+  if (advertiserLower.includes('domino')) return 'bg-gradient-to-br from-blue-600 to-red-600';
   return 'bg-gradient-to-br from-slate-600 to-slate-800'; // Default
 }
 
@@ -44,6 +45,7 @@ function getBrandDisplay(advertiser: string): { main: string; sub: string } {
   if (advertiserLower.includes('allstate')) return { main: "ALLSTATE", sub: "INSURANCE" };
   if (advertiserLower.includes('nike')) return { main: "NIKE", sub: "JUST DO IT" };
   if (advertiserLower.includes('coca') || advertiserLower.includes('coke')) return { main: "COCA-COLA", sub: "CLASSIC" };
+  if (advertiserLower.includes('domino')) return { main: "DOMINO'S", sub: "PIZZA" };
   const brandName = advertiser.toUpperCase().substring(0, 8);
   return { main: brandName, sub: "BRAND" };
 }
@@ -395,6 +397,10 @@ export default function Insights() {
   const videos = campaign?.videos || [];
   const currentVideo = videos[selectedVideoIndex];
   
+  // Debug video URLs
+  console.log('Campaign videos:', videos);
+  console.log('Current video URL:', currentVideo?.url);
+  
   // Handle new per-creative insights format
   const creativeInsights = insights?.content || [];
   const isPerCreativeFormat = creativeInsights.length > 0 && creativeInsights[0]?.creativeId;
@@ -425,7 +431,7 @@ export default function Insights() {
   
   // Format duration for display
   const formatDuration = (duration: string | number | null) => {
-    if (!duration) return "0:00";
+    if (!duration && duration !== 0) return "0:30"; // Default to 30 seconds if no duration
     
     // Handle duration with "s" suffix (e.g., "30s")
     let seconds = 0;
@@ -439,7 +445,7 @@ export default function Insights() {
       seconds = duration;
     }
     
-    if (isNaN(seconds)) return "0:00";
+    if (isNaN(seconds) || seconds === 0) return "0:30"; // Default to 30 seconds
     const minutes = Math.floor(seconds / 60);
     const remainingSeconds = Math.floor(seconds % 60);
     return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
@@ -549,6 +555,9 @@ export default function Insights() {
                             // Set current time to get first frame as thumbnail
                             e.currentTarget.currentTime = 0.5;
                           }}
+                          onError={(e) => {
+                            console.error('Video thumbnail error:', video.url, e);
+                          }}
                         />
                         <div className="absolute inset-0 flex items-center justify-center hover:bg-black/20 transition-colors">
                           <div className="bg-white/20 backdrop-blur-sm rounded-full p-1 hover:bg-white/30 transition-colors">
@@ -580,23 +589,31 @@ export default function Insights() {
             <div className="flex-shrink-0 flex flex-col items-center">
               <div key={`video-container-${selectedVideoIndex}`} className={`w-64 h-36 rounded-lg overflow-hidden relative ${getBrandGradient(campaign?.advertiser || '')}`}>
                 {/* Dynamic Brand Video Player */}
-                <video
-                  key={currentVideo?.id || `video-${selectedVideoIndex}`}
-                  className="w-full h-full object-cover"
-                  controls
-                  preload="metadata"
-                  onLoadedData={() => {
-                    console.log(`${campaign?.advertiser || 'Brand'} video loaded`);
-                  }}
-                  onPlay={() => {
-                    // Video is playing, overlay should remain hidden
-                  }}
-                >
-                  {currentVideo?.url && (
+                {currentVideo?.url ? (
+                  <video
+                    key={currentVideo?.id || `video-${selectedVideoIndex}`}
+                    className="w-full h-full object-cover"
+                    controls
+                    preload="metadata"
+                    onLoadedData={() => {
+                      console.log(`${campaign?.advertiser || 'Brand'} video loaded`);
+                    }}
+                    onPlay={() => {
+                      // Video is playing, overlay should remain hidden
+                    }}
+                    onError={(e) => {
+                      console.error('Main video error:', currentVideo.url, e);
+                    }}
+                  >
                     <source src={currentVideo.url} type="video/mp4" />
-                  )}
-                  Your browser does not support the video tag.
-                </video>
+                    Your browser does not support the video tag.
+                  </video>
+                ) : (
+                  // Show brand gradient if no video URL
+                  <div className="w-full h-full flex items-center justify-center">
+                    <Video className="w-8 h-8 text-white/40" />
+                  </div>
+                )}
                 
                 {/* Dynamic Brand Video Overlay - Hidden by default */}
                 <div 
