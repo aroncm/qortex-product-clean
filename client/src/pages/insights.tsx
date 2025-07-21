@@ -569,10 +569,7 @@ export default function Insights() {
                     console.log(`${campaign?.advertiser || 'Brand'} video loaded`);
                   }}
                   onPlay={() => {
-                    const overlay = document.querySelector('.brand-overlay');
-                    if (overlay) {
-                      overlay.classList.add('active');
-                    }
+                    // Video is playing, overlay should remain hidden
                   }}
                 >
                   {currentVideo?.url && (
@@ -581,9 +578,9 @@ export default function Insights() {
                   Your browser does not support the video tag.
                 </video>
                 
-                {/* Dynamic Brand Video Overlay */}
+                {/* Dynamic Brand Video Overlay - Hidden by default */}
                 <div 
-                  className={`brand-overlay absolute inset-0 ${getBrandGradient(campaign?.advertiser || '')} flex flex-col items-center justify-center text-white transition-all duration-500 cursor-pointer hover:bg-opacity-90`}
+                  className={`brand-overlay absolute inset-0 ${getBrandGradient(campaign?.advertiser || '')} flex flex-col items-center justify-center text-white transition-all duration-500 cursor-pointer hover:bg-opacity-90 opacity-0 pointer-events-none`}
                   onClick={(e) => {
                     const overlay = e.currentTarget;
                     if (!overlay) return;
