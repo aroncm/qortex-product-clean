@@ -1,0 +1,49 @@
+To https://github.com/aroncm/qortex-product.git
+ ! [remote rejected] main -> main (push declined due to repository rule violations)
+error: failed to push some refs to 'https://github.com/aroncm/qortex-product.git'
+~/workspace$ git remote remove origin
+git remote add origin https://github.com/aroncm/qortex-product-clean.git
+git push -u origin main
+Enumerating objects: 1781, done.
+Counting objects: 100% (1781/1781), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (1770/1770), done.
+Writing objects: 100% (1781/1781), 15.71 MiB | 5.59 MiB/s, done.
+Total 1781 (delta 1229), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1229/1229), done.
+remote: error: GH013: Repository rule violations found for refs/heads/main.
+remote: 
+remote: - GITHUB PUSH PROTECTION
+remote:   —————————————————————————————————————————
+remote:     Resolve the following violations before pushing again
+remote: 
+remote:     - Push cannot contain secrets
+remote: 
+remote:     
+remote:      (?) Learn how to resolve a blocked push
+remote:      https://docs.github.com/code-security/secret-scanning/working-with-secret-scanning-and-push-protection/working-with-push-protection-from-the-command-line#resolving-a-blocked-push
+remote:     
+remote:     
+remote:       —— OpenAI API Key ————————————————————————————————————
+remote:        locations:
+remote:          - commit: 92aa9548ff21d88d696db84565724f5cf4e94533
+remote:            path: server/api-key-temp.ts:2
+remote:     
+remote:        (?) To push, remove secret from commit(s) or follow this URL to allow the secret.
+remote:        https://github.com/aroncm/qortex-product-clean/security/secret-scanning/unblock-secret/35n2t6Ytcjjwj6wdyFftJZeDEQg
+remote:     
+remote:     
+remote:       —— OpenAI API Key ————————————————————————————————————
+remote:        locations:
+remote:          - commit: 91ae5c5ac5c49661a4c660a49a57acd573bee8a7
+remote:            path: server/api-key-temp.ts:3
+remote:     
+remote:        (?) To push, remove secret from commit(s) or follow this URL to allow the secret.
+remote:        https://github.com/aroncm/qortex-product-clean/security/secret-scanning/unblock-secret/35n2t5tcoDVbF54dCMDKCpGG81A
+remote:     
+remote: 
+remote: 
+To https://github.com/aroncm/qortex-product-clean.git
+ ! [remote rejected] main -> main (push declined due to repository rule violations)
+error: failed to push some refs to 'https://github.com/aroncm/qortex-product-clean.git'
+~/workspace$  
