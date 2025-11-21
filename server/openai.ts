@@ -2,13 +2,11 @@ import OpenAI from "openai";
 import fs from "fs";
 import path from "path";
 import { execSync } from "child_process";
-import { TEMP_API_KEY } from "./api-key-temp";
 
 // the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
 
 function getOpenAIClient() {
-  // Use temporary key if provided, otherwise fallback to environment
-  const apiKey = TEMP_API_KEY !== "YOUR_API_KEY_HERE" ? TEMP_API_KEY : process.env.OPENAI_API_KEY;
+  const apiKey = process.env.OPENAI_API_KEY;
   
   if (!apiKey) {
     throw new Error("OPENAI_API_KEY is not available");
